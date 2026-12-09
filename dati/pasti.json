@@ -1,0 +1,2683 @@
+{
+ "versione": "1.3",
+ "aggiornato": "2026-12-08",
+ "note": "Valori per 100 g di parte edibile, peso crudo per pasta/riso/cereali/carne/pesce, sgocciolato per scatolame. Fonti: tabelle CREA/etichette tipiche, valori arrotondati.",
+ "reparti": [
+  "Frutta e verdura",
+  "Pane e forno",
+  "Pasta, riso e cereali",
+  "Legumi e scatolame",
+  "Carne",
+  "Pesce",
+  "Salumi",
+  "Latticini e uova",
+  "Colazione e frutta secca",
+  "Surgelati",
+  "Dispensa e condimenti",
+  "Integratori (opzionali)"
+ ],
+ "cibi": {
+  "yogurtGreco": {
+   "nome": "Yogurt greco 0%",
+   "reparto": "Latticini e uova",
+   "kcal": 57,
+   "p": 10,
+   "c": 4,
+   "f": 0.2,
+   "conf": 500,
+   "confNome": "vasetto 500 g"
+  },
+  "fiocchiLatte": {
+   "nome": "Fiocchi di latte",
+   "reparto": "Latticini e uova",
+   "kcal": 98,
+   "p": 12,
+   "c": 2.5,
+   "f": 4.5,
+   "conf": 200,
+   "confNome": "vaschetta 200 g"
+  },
+  "latte": {
+   "nome": "Latte parzialmente scremato",
+   "reparto": "Latticini e uova",
+   "kcal": 46,
+   "p": 3.3,
+   "c": 4.9,
+   "f": 1.6,
+   "conf": 1000,
+   "confNome": "brick 1 L"
+  },
+  "uova": {
+   "nome": "Uova",
+   "reparto": "Latticini e uova",
+   "kcal": 143,
+   "p": 12.6,
+   "c": 0.7,
+   "f": 9.5,
+   "conf": 300,
+   "confNome": "confezione da 6",
+   "unitaG": 50,
+   "unitaNome": "uova"
+  },
+  "albume": {
+   "nome": "Albume in brick",
+   "reparto": "Latticini e uova",
+   "kcal": 50,
+   "p": 11,
+   "c": 0.7,
+   "f": 0.2,
+   "conf": 500,
+   "confNome": "brick 500 g"
+  },
+  "parmigiano": {
+   "nome": "Parmigiano Reggiano",
+   "reparto": "Latticini e uova",
+   "kcal": 392,
+   "p": 33,
+   "c": 0,
+   "f": 28,
+   "conf": 200,
+   "confNome": "trancio 200 g"
+  },
+  "avena": {
+   "nome": "Fiocchi d'avena",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 372,
+   "p": 13.5,
+   "c": 59,
+   "f": 7,
+   "conf": 500,
+   "confNome": "sacchetto 500 g"
+  },
+  "noci": {
+   "nome": "Noci sgusciate",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 654,
+   "p": 15,
+   "c": 7,
+   "f": 65,
+   "conf": 200,
+   "confNome": "busta 200 g"
+  },
+  "mandorle": {
+   "nome": "Mandorle",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 600,
+   "p": 22,
+   "c": 5,
+   "f": 52,
+   "conf": 200,
+   "confNome": "busta 200 g"
+  },
+  "gallette": {
+   "nome": "Gallette di riso",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 380,
+   "p": 8,
+   "c": 81,
+   "f": 2.8,
+   "conf": 130,
+   "confNome": "pacco 130 g",
+   "unitaG": 8,
+   "unitaNome": "gallette"
+  },
+  "marmellata": {
+   "nome": "Composta di frutta (senza zuccheri aggiunti)",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 150,
+   "p": 0.5,
+   "c": 37,
+   "f": 0,
+   "conf": 300,
+   "confNome": "vasetto 300 g"
+  },
+  "miele": {
+   "nome": "Miele",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 304,
+   "p": 0.3,
+   "c": 82,
+   "f": 0,
+   "conf": 500,
+   "confNome": "vasetto 500 g"
+  },
+  "fondente": {
+   "nome": "Cioccolato fondente 85%",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 600,
+   "p": 11,
+   "c": 19,
+   "f": 50,
+   "conf": 100,
+   "confNome": "tavoletta 100 g"
+  },
+  "pane": {
+   "nome": "Pane integrale",
+   "reparto": "Pane e forno",
+   "kcal": 240,
+   "p": 9,
+   "c": 44,
+   "f": 2.5,
+   "conf": 500,
+   "confNome": "pagnotta/pacco 500 g (congela a fette)"
+  },
+  "pasta": {
+   "nome": "Pasta di semola (anche integrale)",
+   "reparto": "Pasta, riso e cereali",
+   "kcal": 355,
+   "p": 12.5,
+   "c": 71,
+   "f": 1.5,
+   "conf": 500,
+   "confNome": "pacco 500 g"
+  },
+  "riso": {
+   "nome": "Riso basmati",
+   "reparto": "Pasta, riso e cereali",
+   "kcal": 355,
+   "p": 7.5,
+   "c": 79,
+   "f": 0.6,
+   "conf": 1000,
+   "confNome": "pacco 1 kg"
+  },
+  "farro": {
+   "nome": "Farro perlato",
+   "reparto": "Pasta, riso e cereali",
+   "kcal": 340,
+   "p": 15,
+   "c": 67,
+   "f": 2.5,
+   "conf": 500,
+   "confNome": "pacco 500 g"
+  },
+  "patate": {
+   "nome": "Patate",
+   "reparto": "Frutta e verdura",
+   "kcal": 77,
+   "p": 2,
+   "c": 17,
+   "f": 0.1,
+   "conf": 1500,
+   "confNome": "rete 1,5 kg"
+  },
+  "verdure": {
+   "nome": "Verdure di stagione (broccoli, finocchi, spinaci, cavolfiore, carciofi, insalata, zucchine)",
+   "reparto": "Frutta e verdura",
+   "kcal": 25,
+   "p": 1.8,
+   "c": 4,
+   "f": 0.3,
+   "conf": 1000,
+   "confNome": "circa 1 kg, misto"
+  },
+  "pomodorini": {
+   "nome": "Pomodorini",
+   "reparto": "Frutta e verdura",
+   "kcal": 20,
+   "p": 1,
+   "c": 3,
+   "f": 0.2,
+   "conf": 500,
+   "confNome": "vaschetta 500 g"
+  },
+  "banana": {
+   "nome": "Banane",
+   "reparto": "Frutta e verdura",
+   "kcal": 89,
+   "p": 1.1,
+   "c": 23,
+   "f": 0.3,
+   "conf": 1000,
+   "confNome": "casco circa 1 kg",
+   "unitaG": 120,
+   "unitaNome": "banane"
+  },
+  "frutta": {
+   "nome": "Frutta di stagione (arance, mandarini, kiwi, mele, pere)",
+   "reparto": "Frutta e verdura",
+   "kcal": 50,
+   "p": 0.7,
+   "c": 12,
+   "f": 0.2,
+   "conf": 1000,
+   "confNome": "circa 1 kg",
+   "unitaG": 150,
+   "unitaNome": "frutti"
+  },
+  "fruttiBosco": {
+   "nome": "Frutti di bosco surgelati",
+   "reparto": "Surgelati",
+   "kcal": 45,
+   "p": 1,
+   "c": 8,
+   "f": 0.3,
+   "conf": 300,
+   "confNome": "busta 300 g"
+  },
+  "ceci": {
+   "nome": "Ceci lessati",
+   "reparto": "Legumi e scatolame",
+   "kcal": 120,
+   "p": 7,
+   "c": 16,
+   "f": 2.5,
+   "conf": 240,
+   "confNome": "barattolo 240 g sgocciolato"
+  },
+  "lenticchie": {
+   "nome": "Lenticchie lessate",
+   "reparto": "Legumi e scatolame",
+   "kcal": 116,
+   "p": 9,
+   "c": 20,
+   "f": 0.4,
+   "conf": 240,
+   "confNome": "barattolo 240 g sgocciolato"
+  },
+  "tonno": {
+   "nome": "Tonno al naturale",
+   "reparto": "Legumi e scatolame",
+   "kcal": 103,
+   "p": 24,
+   "c": 0,
+   "f": 0.8,
+   "conf": 56,
+   "confNome": "scatoletta da 80 g (56 g sgocciolato)"
+  },
+  "passata": {
+   "nome": "Passata di pomodoro",
+   "reparto": "Legumi e scatolame",
+   "kcal": 30,
+   "p": 1.4,
+   "c": 5,
+   "f": 0.2,
+   "conf": 700,
+   "confNome": "bottiglia 700 g"
+  },
+  "pollo": {
+   "nome": "Petto di pollo",
+   "reparto": "Carne",
+   "kcal": 110,
+   "p": 23,
+   "c": 0,
+   "f": 1.5,
+   "conf": 500,
+   "confNome": "vaschetta circa 500 g"
+  },
+  "tacchino": {
+   "nome": "Fesa di tacchino a fette",
+   "reparto": "Carne",
+   "kcal": 107,
+   "p": 24,
+   "c": 0,
+   "f": 1.2,
+   "conf": 400,
+   "confNome": "vaschetta circa 400 g"
+  },
+  "manzo": {
+   "nome": "Manzo magro (tagliata, girello o macinato 5%)",
+   "reparto": "Carne",
+   "kcal": 125,
+   "p": 21,
+   "c": 0,
+   "f": 4.5,
+   "conf": 400,
+   "confNome": "vaschetta circa 400 g"
+  },
+  "salmone": {
+   "nome": "Salmone fresco (filetto)",
+   "reparto": "Pesce",
+   "kcal": 208,
+   "p": 20,
+   "c": 0,
+   "f": 13,
+   "conf": 300,
+   "confNome": "filetto circa 300 g"
+  },
+  "merluzzo": {
+   "nome": "Merluzzo o orata (filetti)",
+   "reparto": "Pesce",
+   "kcal": 82,
+   "p": 18,
+   "c": 0,
+   "f": 0.7,
+   "conf": 400,
+   "confNome": "vaschetta circa 400 g (va bene surgelato)"
+  },
+  "gamberi": {
+   "nome": "Gamberi sgusciati",
+   "reparto": "Pesce",
+   "kcal": 85,
+   "p": 18,
+   "c": 0,
+   "f": 1,
+   "conf": 300,
+   "confNome": "busta 300 g (surgelati)"
+  },
+  "bresaola": {
+   "nome": "Bresaola",
+   "reparto": "Salumi",
+   "kcal": 151,
+   "p": 32,
+   "c": 0.4,
+   "f": 2,
+   "conf": 100,
+   "confNome": "vaschetta 100 g"
+  },
+  "cotto": {
+   "nome": "Prosciutto cotto alta qualità o fesa di tacchino affettata",
+   "reparto": "Salumi",
+   "kcal": 120,
+   "p": 20,
+   "c": 1,
+   "f": 4,
+   "conf": 120,
+   "confNome": "vaschetta 120 g"
+  },
+  "olio": {
+   "nome": "Olio extravergine d'oliva",
+   "reparto": "Dispensa e condimenti",
+   "kcal": 884,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "conf": 1000,
+   "confNome": "bottiglia 1 L",
+   "scorta": true
+  },
+  "whey": {
+   "nome": "Proteine del siero (whey), gusto neutro o vaniglia",
+   "reparto": "Integratori (opzionali)",
+   "kcal": 380,
+   "p": 78,
+   "c": 6,
+   "f": 5,
+   "conf": 1000,
+   "confNome": "busta 1 kg",
+   "scorta": true
+  },
+  "pizza": {
+   "nome": "Pizza margherita (in pizzeria)",
+   "reparto": null,
+   "kcal": 250,
+   "p": 10.5,
+   "c": 36,
+   "f": 7.5,
+   "conf": 0,
+   "confNome": "",
+   "fuori": true
+  },
+  "skyr": {
+   "nome": "Skyr",
+   "reparto": "Latticini e uova",
+   "kcal": 63,
+   "p": 11,
+   "c": 4,
+   "f": 0.2,
+   "conf": 450,
+   "confNome": "vasetto 450 g"
+  },
+  "kefir": {
+   "nome": "Kefir di latte",
+   "reparto": "Latticini e uova",
+   "kcal": 60,
+   "p": 3.5,
+   "c": 4.5,
+   "f": 3,
+   "conf": 500,
+   "confNome": "bottiglia 500 g"
+  },
+  "mozzarella": {
+   "nome": "Mozzarella light",
+   "reparto": "Latticini e uova",
+   "kcal": 163,
+   "p": 20,
+   "c": 1,
+   "f": 9,
+   "conf": 125,
+   "confNome": "busta 125 g"
+  },
+  "muesli": {
+   "nome": "Muesli senza zuccheri aggiunti",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 360,
+   "p": 10,
+   "c": 62,
+   "f": 6,
+   "conf": 500,
+   "confNome": "pacco 500 g"
+  },
+  "fetteBiscottate": {
+   "nome": "Fette biscottate integrali",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 400,
+   "p": 12,
+   "c": 72,
+   "f": 6,
+   "conf": 400,
+   "confNome": "pacco 400 g",
+   "unitaG": 10,
+   "unitaNome": "fette"
+  },
+  "burroArachidi": {
+   "nome": "Burro d'arachidi 100%",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 600,
+   "p": 25,
+   "c": 13,
+   "f": 50,
+   "conf": 350,
+   "confNome": "vasetto 350 g",
+   "scorta": true
+  },
+  "datteri": {
+   "nome": "Datteri secchi",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 280,
+   "p": 2.5,
+   "c": 66,
+   "f": 0.4,
+   "conf": 200,
+   "confNome": "confezione 200 g",
+   "unitaG": 8,
+   "unitaNome": "datteri"
+  },
+  "piadina": {
+   "nome": "Piadina integrale",
+   "reparto": "Pane e forno",
+   "kcal": 300,
+   "p": 9,
+   "c": 50,
+   "f": 7,
+   "conf": 300,
+   "confNome": "confezione da 4 (75 g l'una)",
+   "unitaG": 75,
+   "unitaNome": "piadine"
+  },
+  "couscous": {
+   "nome": "Cous cous (anche integrale)",
+   "reparto": "Pasta, riso e cereali",
+   "kcal": 360,
+   "p": 13,
+   "c": 72,
+   "f": 2,
+   "conf": 500,
+   "confNome": "pacco 500 g"
+  },
+  "gnocchi": {
+   "nome": "Gnocchi di patate",
+   "reparto": "Pasta, riso e cereali",
+   "kcal": 165,
+   "p": 4,
+   "c": 35,
+   "f": 0.3,
+   "conf": 500,
+   "confNome": "confezione 500 g"
+  },
+  "fagioli": {
+   "nome": "Fagioli borlotti o cannellini lessati",
+   "reparto": "Legumi e scatolame",
+   "kcal": 104,
+   "p": 7,
+   "c": 16,
+   "f": 0.5,
+   "conf": 240,
+   "confNome": "barattolo 240 g sgocciolato"
+  },
+  "sgombro": {
+   "nome": "Sgombro al naturale",
+   "reparto": "Legumi e scatolame",
+   "kcal": 180,
+   "p": 20,
+   "c": 0,
+   "f": 11,
+   "conf": 90,
+   "confNome": "scatoletta 125 g (90 g sgocciolato)"
+  },
+  "avocado": {
+   "nome": "Avocado",
+   "reparto": "Frutta e verdura",
+   "kcal": 160,
+   "p": 2,
+   "c": 2,
+   "f": 15,
+   "conf": 200,
+   "confNome": "1 avocado medio"
+  },
+  "sushi": {
+   "nome": "Sushi e sashimi misti (al ristorante)",
+   "reparto": null,
+   "kcal": 150,
+   "p": 8,
+   "c": 22,
+   "f": 3,
+   "conf": 0,
+   "confNome": "",
+   "fuori": true
+  },
+  "farinaAvena": {
+   "nome": "Farina d'avena (o avena frullata)",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 375,
+   "p": 13.5,
+   "c": 60,
+   "f": 7,
+   "conf": 500,
+   "confNome": "sacchetto 500 g"
+  },
+  "farinaIntegrale": {
+   "nome": "Farina integrale",
+   "reparto": "Dispensa e condimenti",
+   "kcal": 340,
+   "p": 13,
+   "c": 68,
+   "f": 2.5,
+   "conf": 1000,
+   "confNome": "pacco 1 kg"
+  },
+  "cacao": {
+   "nome": "Cacao amaro in polvere",
+   "reparto": "Colazione e frutta secca",
+   "kcal": 360,
+   "p": 20,
+   "c": 12,
+   "f": 21,
+   "conf": 250,
+   "confNome": "scatola 250 g",
+   "scorta": true
+  },
+  "ricotta": {
+   "nome": "Ricotta vaccina light",
+   "reparto": "Latticini e uova",
+   "kcal": 110,
+   "p": 10,
+   "c": 4,
+   "f": 6,
+   "conf": 250,
+   "confNome": "vaschetta 250 g"
+  }
+ },
+ "budgetCarboPasto": {
+  "_nota": "grammi di carboidrati totali per pasto, per tipo di giornata. La porzione dell'ingrediente 'scala' si calcola per arrivare al budget.",
+  "riposo": {
+   "colazione": 60,
+   "pranzo": 70,
+   "spuntino": 30,
+   "preSport": 0,
+   "cena": 55
+  },
+  "palestra": {
+   "colazione": 70,
+   "pranzo": 85,
+   "spuntino": 50,
+   "preSport": 0,
+   "cena": 75
+  },
+  "sport": {
+   "colazione": 75,
+   "pranzo": 95,
+   "spuntino": 45,
+   "preSport": 45,
+   "cena": 85
+  },
+  "partita": {
+   "colazione": 80,
+   "pranzo": 100,
+   "spuntino": 45,
+   "preSport": 50,
+   "cena": 95
+  },
+  "palestraSport": {
+   "colazione": 85,
+   "pranzo": 110,
+   "spuntino": 55,
+   "preSport": 55,
+   "cena": 105
+  }
+ },
+ "extraGrassiRiposo": {
+  "_nota": "nei giorni di riposo +10 g di grassi: 15 g di noci in più a colazione o un cucchiaio d'olio in più",
+  "noci": 15
+ },
+ "pasti": {
+  "colazione": [
+   {
+    "id": "C1",
+    "nome": "Yogurt greco, avena, frutti di bosco e noci",
+    "prep": "3 min. Avena cruda o ammollata la sera prima (overnight oats).",
+    "ingredienti": [
+     {
+      "cibo": "yogurtGreco",
+      "g": 250
+     },
+     {
+      "cibo": "fruttiBosco",
+      "g": 100
+     },
+     {
+      "cibo": "noci",
+      "g": 15
+     },
+     {
+      "cibo": "avena",
+      "scala": true,
+      "min": 30,
+      "max": 110,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "3 min",
+     "passi": [
+      "Metti lo yogurt greco in una ciotola.",
+      "Aggiungi i fiocchi d'avena: crudi, oppure mescolati allo yogurt la sera prima e lasciati in frigo (overnight oats, più morbidi).",
+      "Unisci i frutti di bosco: se surgelati, scongelali 30 secondi al microonde o lasciali in frigo dalla sera.",
+      "Spezzetta sopra le noci e mangia."
+     ]
+    },
+    "video": "overnight oats yogurt greco frutti di bosco"
+   },
+   {
+    "id": "C2",
+    "nome": "Uova strapazzate, albume e pane integrale tostato, con un frutto",
+    "prep": "8 min in padella antiaderente con un filo d'olio.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "albume",
+      "g": 150
+     },
+     {
+      "cibo": "olio",
+      "g": 3
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 40,
+      "max": 160,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "8 min",
+     "passi": [
+      "Sbatti in una ciotola le uova con l'albume, un pizzico di sale e pepe.",
+      "Scalda una padella antiaderente con l'olio a fuoco medio-basso.",
+      "Versa le uova e mescola piano con una spatola per 2-3 minuti, finché sono rapprese ma ancora morbide.",
+      "Intanto tosta il pane integrale.",
+      "Servi le uova sul pane, con il frutto a parte."
+     ]
+    },
+    "video": "uova strapazzate morbide ricetta"
+   },
+   {
+    "id": "C3",
+    "nome": "Porridge proteico con latte, whey, banana e mandorle",
+    "prep": "5 min. Senza whey: 200 g di yogurt greco accanto al porridge.",
+    "ingredienti": [
+     {
+      "cibo": "latte",
+      "g": 250
+     },
+     {
+      "cibo": "whey",
+      "g": 25
+     },
+     {
+      "cibo": "mandorle",
+      "g": 15
+     },
+     {
+      "cibo": "banana",
+      "g": 100
+     },
+     {
+      "cibo": "avena",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "In un pentolino porta il latte quasi a bollore con l'avena.",
+      "Cuoci 3-4 minuti mescolando, finché si addensa.",
+      "Togli dal fuoco, lascia intiepidire un minuto e incorpora la whey mescolando bene (se la metti sul fuoco fa grumi).",
+      "Aggiungi la banana a rondelle e le mandorle tritate grossolanamente."
+     ]
+    },
+    "video": "porridge proteico whey ricetta"
+   },
+   {
+    "id": "C4",
+    "nome": "Toast integrale con cotto o tacchino, yogurt greco e frutta",
+    "prep": "5 min. Buono anche da portare in ufficio.",
+    "ingredienti": [
+     {
+      "cibo": "cotto",
+      "g": 80
+     },
+     {
+      "cibo": "yogurtGreco",
+      "g": 170
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "noci",
+      "g": 15
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 40,
+      "max": 160,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "Tosta le fette di pane integrale.",
+      "Farciscile con il prosciutto cotto o la fesa di tacchino.",
+      "A parte, yogurt greco con le noci spezzettate.",
+      "Frutto di stagione a fine pasto. Da asporto: toast nella carta, yogurt in un barattolo."
+     ]
+    },
+    "video": "toast integrale prosciutto cotto colazione proteica"
+   },
+   {
+    "id": "C5",
+    "nome": "Pancake proteici di avena, albume e banana",
+    "prep": "10 min: frulla avena, albume e banana, cuoci in padella antiaderente. Sopra frutti di bosco e un filo di miele.",
+    "ingredienti": [
+     {
+      "cibo": "albume",
+      "g": 200
+     },
+     {
+      "cibo": "skyr",
+      "g": 100
+     },
+     {
+      "cibo": "banana",
+      "g": 80
+     },
+     {
+      "cibo": "fruttiBosco",
+      "g": 80
+     },
+     {
+      "cibo": "miele",
+      "g": 10
+     },
+     {
+      "cibo": "avena",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Frulla l'avena con l'albume e metà banana fino a ottenere una pastella liscia.",
+      "Scalda una padella antiaderente (senza olio o con una goccia passata con la carta).",
+      "Versa 2-3 cucchiai di pastella per pancake: cuoci 1-2 minuti finché compaiono le bollicine, poi gira e cuoci 1 minuto.",
+      "Servi con lo skyr sopra, i frutti di bosco, la banana rimasta e il miele."
+     ]
+    },
+    "video": "pancake proteici avena albume banana"
+   },
+   {
+    "id": "C6",
+    "nome": "Skyr con muesli, frutta e mandorle",
+    "prep": "2 min.",
+    "ingredienti": [
+     {
+      "cibo": "skyr",
+      "g": 250
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "mandorle",
+      "g": 10
+     },
+     {
+      "cibo": "muesli",
+      "scala": true,
+      "min": 30,
+      "max": 110,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "2 min",
+     "passi": [
+      "Metti lo skyr in una ciotola.",
+      "Aggiungi il muesli: sopra se lo vuoi croccante, mescolato se lo preferisci morbido.",
+      "Taglia la frutta a pezzi e uniscila con le mandorle."
+     ]
+    },
+    "video": "skyr bowl muesli frutta"
+   },
+   {
+    "id": "C7",
+    "nome": "Latte, fette biscottate, fiocchi di latte e composta",
+    "prep": "3 min. La colazione all'italiana, con le proteine.",
+    "ingredienti": [
+     {
+      "cibo": "latte",
+      "g": 200
+     },
+     {
+      "cibo": "fiocchiLatte",
+      "g": 150
+     },
+     {
+      "cibo": "marmellata",
+      "g": 20
+     },
+     {
+      "cibo": "fetteBiscottate",
+      "scala": true,
+      "min": 20,
+      "max": 90,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "3 min",
+     "passi": [
+      "Scalda il latte (anche per un cappuccino o un caffellatte).",
+      "Spalma i fiocchi di latte sulle fette biscottate.",
+      "Completa con un velo di composta di frutta."
+     ]
+    },
+    "video": "fette biscottate fiocchi di latte colazione proteica"
+   },
+   {
+    "id": "C8",
+    "nome": "Pane integrale con uova in camicia e avocado, più un frutto",
+    "prep": "10 min. Ottima nel weekend.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "albume",
+      "g": 100
+     },
+     {
+      "cibo": "avocado",
+      "g": 50
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 40,
+      "max": 160,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Porta a leggero bollore un pentolino d'acqua con un cucchiaio di aceto.",
+      "Crea un vortice con un cucchiaio e fai scivolare dentro un uovo alla volta: 3 minuti di cottura, poi scola con la schiumarola.",
+      "Cuoci l'albume in padella antiaderente come una frittatina.",
+      "Tosta il pane, schiaccia sopra l'avocado con sale, pepe e limone, aggiungi albume e uova in camicia. Frutto a parte."
+     ]
+    },
+    "video": "uovo in camicia avocado toast"
+   },
+   {
+    "id": "C9",
+    "nome": "Bowl di kefir, avena, frutti di bosco e burro d'arachidi",
+    "prep": "3 min, anche la sera prima.",
+    "ingredienti": [
+     {
+      "cibo": "kefir",
+      "g": 250
+     },
+     {
+      "cibo": "whey",
+      "g": 15
+     },
+     {
+      "cibo": "fruttiBosco",
+      "g": 100
+     },
+     {
+      "cibo": "burroArachidi",
+      "g": 10
+     },
+     {
+      "cibo": "avena",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "3 min",
+     "passi": [
+      "Versa il kefir in una ciotola e mescola la whey fino a scioglierla.",
+      "Aggiungi l'avena e lascia riposare 5 minuti (o tutta la notte in frigo).",
+      "Completa con i frutti di bosco e il burro d'arachidi."
+     ]
+    },
+    "video": "kefir oats bowl burro di arachidi"
+   },
+   {
+    "id": "C10",
+    "nome": "Crêpes proteiche con ricotta e frutti di bosco",
+    "prep": "10 min: sbatti uovo, albume, latte e farina; 3-4 crêpes in padella antiaderente. Ripieno di ricotta, frutti di bosco e un filo di miele.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 50
+     },
+     {
+      "cibo": "albume",
+      "g": 150
+     },
+     {
+      "cibo": "latte",
+      "g": 80
+     },
+     {
+      "cibo": "ricotta",
+      "g": 100
+     },
+     {
+      "cibo": "fruttiBosco",
+      "g": 80
+     },
+     {
+      "cibo": "miele",
+      "g": 8
+     },
+     {
+      "cibo": "farinaIntegrale",
+      "scala": true,
+      "min": 25,
+      "max": 90,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Sbatti uovo, albume e latte, poi aggiungi la farina setacciata a pioggia mescolando con la frusta: la pastella deve essere liquida e senza grumi.",
+      "Scalda una padella antiaderente da 20-24 cm e ungila appena con la carta.",
+      "Versa un mestolino di pastella, ruota la padella per stenderla sottile, cuoci 1 minuto per lato.",
+      "Farcisci ogni crêpe con ricotta, frutti di bosco e un filo di miele, poi piegala a ventaglio."
+     ]
+    },
+    "video": "crepes proteiche albume ricotta"
+   },
+   {
+    "id": "C11",
+    "nome": "Torta in tazza proteica al cacao (mug cake)",
+    "prep": "4 min: mescola in una tazza albume, whey, cacao, banana schiacciata e avena, 2 minuti al microonde. Sopra yogurt greco.",
+    "ingredienti": [
+     {
+      "cibo": "albume",
+      "g": 120
+     },
+     {
+      "cibo": "whey",
+      "g": 20
+     },
+     {
+      "cibo": "cacao",
+      "g": 8
+     },
+     {
+      "cibo": "banana",
+      "g": 60
+     },
+     {
+      "cibo": "yogurtGreco",
+      "g": 100
+     },
+     {
+      "cibo": "farinaAvena",
+      "scala": true,
+      "min": 25,
+      "max": 90,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "4 min",
+     "passi": [
+      "In una tazza grande mescola la farina d'avena, il cacao e la whey.",
+      "Aggiungi l'albume e la banana schiacciata con la forchetta, mescola fino a ottenere un impasto liscio.",
+      "Microonde alla massima potenza per 90-120 secondi: deve gonfiarsi e restare morbida al centro.",
+      "Lascia intiepidire 1 minuto e servi con lo yogurt greco sopra."
+     ]
+    },
+    "video": "mug cake proteica cacao microonde"
+   },
+   {
+    "id": "C12",
+    "nome": "Torta di albumi, avena e mele (una fetta grande)",
+    "prep": "Si prepara la domenica: 35 min in forno, dura 4 giorni in frigo. Dosi indicate per una porzione: moltiplica per 4 la teglia.",
+    "ingredienti": [
+     {
+      "cibo": "albume",
+      "g": 150
+     },
+     {
+      "cibo": "yogurtGreco",
+      "g": 100
+     },
+     {
+      "cibo": "frutta",
+      "g": 120
+     },
+     {
+      "cibo": "mandorle",
+      "g": 10
+     },
+     {
+      "cibo": "avena",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min + 35 min forno (per 4 porzioni)",
+     "passi": [
+      "Per una teglia da 4 porzioni moltiplica per 4 le dosi indicate. Accendi il forno a 180 gradi.",
+      "Mescola albumi, yogurt greco e avena (anche frullata), più un cucchiaino di lievito e un pizzico di cannella.",
+      "Aggiungi le mele a cubetti e versa in una tortiera rivestita di carta forno. Sopra le mandorle a lamelle.",
+      "Cuoci 35 minuti, finché lo stecchino esce asciutto. Lascia raffreddare, taglia in 4 e conserva in frigo fino a 4 giorni."
+     ]
+    },
+    "video": "torta di albumi avena mele"
+   },
+   {
+    "id": "C13",
+    "nome": "Pancake al cacao con yogurt greco e banana",
+    "prep": "10 min. Impasto: avena frullata, albume, un uovo, cacao e un pizzico di lievito.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 50
+     },
+     {
+      "cibo": "albume",
+      "g": 150
+     },
+     {
+      "cibo": "cacao",
+      "g": 8
+     },
+     {
+      "cibo": "yogurtGreco",
+      "g": 120
+     },
+     {
+      "cibo": "banana",
+      "g": 60
+     },
+     {
+      "cibo": "farinaAvena",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Frulla la farina d'avena con uovo, albume, cacao e un pizzico di lievito.",
+      "Scalda una padella antiaderente e cuoci piccoli pancake, 1-2 minuti per lato.",
+      "Impila i pancake con lo yogurt greco tra uno strato e l'altro e la banana a rondelle sopra."
+     ]
+    },
+    "video": "pancake proteici cacao avena"
+   },
+   {
+    "id": "C14",
+    "nome": "Crêpes salate con cotto e mozzarella light, più un frutto",
+    "prep": "12 min. Per chi la mattina preferisce il salato.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 50
+     },
+     {
+      "cibo": "albume",
+      "g": 120
+     },
+     {
+      "cibo": "latte",
+      "g": 80
+     },
+     {
+      "cibo": "cotto",
+      "g": 60
+     },
+     {
+      "cibo": "mozzarella",
+      "g": 50
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "farinaIntegrale",
+      "scala": true,
+      "min": 25,
+      "max": 90,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "12 min",
+     "passi": [
+      "Prepara la pastella come per le crêpes dolci: uovo, albume, latte e farina, più un pizzico di sale.",
+      "Cuoci le crêpes sottili in padella antiaderente, 1 minuto per lato.",
+      "Rimetti ogni crêpe in padella, farcisci metà con cotto e mozzarella, chiudi a mezzaluna e scalda 1 minuto finché la mozzarella fila.",
+      "Frutto a parte."
+     ]
+    },
+    "video": "crepes salate prosciutto e mozzarella"
+   },
+   {
+    "id": "C15",
+    "nome": "Pancake di ricotta e avena con composta",
+    "prep": "10 min: ricotta, uovo, albume e avena frullata. Sopra composta di frutta.",
+    "ingredienti": [
+     {
+      "cibo": "ricotta",
+      "g": 100
+     },
+     {
+      "cibo": "uova",
+      "g": 50
+     },
+     {
+      "cibo": "albume",
+      "g": 100
+     },
+     {
+      "cibo": "marmellata",
+      "g": 20
+     },
+     {
+      "cibo": "frutta",
+      "g": 100
+     },
+     {
+      "cibo": "farinaAvena",
+      "scala": true,
+      "min": 25,
+      "max": 90,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Schiaccia la ricotta con la forchetta e unisci uovo, albume e farina d'avena: impasto morbido.",
+      "Cuoci in padella antiaderente a cucchiaiate, 2 minuti per lato a fuoco medio-basso (sono delicati).",
+      "Servi con la composta e la frutta a pezzi."
+     ]
+    },
+    "video": "pancake di ricotta e avena"
+   }
+  ],
+  "pranzo": [
+   {
+    "id": "P1",
+    "nome": "Pasta al pomodoro e tonno, verdure a parte",
+    "prep": "15 min. Sugo: passata, tonno, aglio, capperi o olive a piacere.",
+    "ingredienti": [
+     {
+      "cibo": "tonno",
+      "g": 112
+     },
+     {
+      "cibo": "passata",
+      "g": 120
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 10
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "verdure",
+      "g": 200
+     },
+     {
+      "cibo": "pasta",
+      "scala": true,
+      "min": 50,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min",
+     "passi": [
+      "Metti sul fuoco l'acqua per la pasta.",
+      "In padella scalda l'olio con uno spicchio d'aglio, aggiungi la passata e cuoci 8-10 minuti con sale, capperi o olive a piacere.",
+      "Spegni e aggiungi il tonno sgocciolato (non va cotto troppo).",
+      "Scola la pasta al dente, saltala nel sugo e completa con il parmigiano.",
+      "Verdure a parte: crude in insalata o cotte al vapore."
+     ]
+    },
+    "video": "pasta al tonno e pomodoro ricetta"
+   },
+   {
+    "id": "P2",
+    "nome": "Riso basmati con pollo e verdure saltate",
+    "prep": "20 min, oppure batch cooking della domenica per 2-3 pranzi.",
+    "ingredienti": [
+     {
+      "cibo": "pollo",
+      "g": 150
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "riso",
+      "scala": true,
+      "min": 50,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "20 min",
+     "passi": [
+      "Cuoci il riso basmati in acqua salata (10-12 minuti) e scolalo.",
+      "Taglia il pollo a cubetti o striscioline.",
+      "In padella larga o wok scalda metà olio, rosola il pollo 5-6 minuti a fuoco vivace, poi toglilo.",
+      "Nella stessa padella salta le verdure a pezzetti 5 minuti con il resto dell'olio e un goccio di salsa di soia.",
+      "Unisci pollo e riso, salta tutto insieme 1 minuto."
+     ]
+    },
+    "video": "riso basmati pollo e verdure saltate in padella"
+   },
+   {
+    "id": "P3",
+    "nome": "Insalata di farro con ceci, tonno e pomodorini",
+    "prep": "Farro cotto in anticipo, si porta in schiscetta.",
+    "ingredienti": [
+     {
+      "cibo": "ceci",
+      "g": 120
+     },
+     {
+      "cibo": "tonno",
+      "g": 80
+     },
+     {
+      "cibo": "pomodorini",
+      "g": 150
+     },
+     {
+      "cibo": "verdure",
+      "g": 100
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "farro",
+      "scala": true,
+      "min": 30,
+      "max": 130,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min (farro già cotto)",
+     "passi": [
+      "Cuoci il farro in anticipo (25-30 minuti in acqua salata) e conservalo in frigo.",
+      "Sciacqua i ceci in barattolo.",
+      "In una ciotola unisci farro, ceci, tonno sgocciolato, pomodorini tagliati e le verdure a pezzetti.",
+      "Condisci con olio, sale, pepe, origano o basilico. In schiscetta si tiene bene fino a pranzo."
+     ]
+    },
+    "video": "insalata di farro ceci tonno"
+   },
+   {
+    "id": "P4",
+    "nome": "Panino integrale con bresaola, rucola e grana, più un frutto",
+    "prep": "5 min, pranzo da asporto.",
+    "ingredienti": [
+     {
+      "cibo": "bresaola",
+      "g": 80
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 15
+     },
+     {
+      "cibo": "verdure",
+      "g": 80
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 60,
+      "max": 220,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "Taglia il pane integrale e condiscilo con un filo d'olio.",
+      "Farcisci con bresaola, rucola (o altra verdura) e scaglie di grana.",
+      "Avvolgi nella carta per portarlo via; frutto a parte."
+     ]
+    },
+    "video": "panino bresaola rucola grana"
+   },
+   {
+    "id": "P5",
+    "nome": "Cous cous con pollo, ceci e verdure",
+    "prep": "10 min: il cous cous si cuoce in 5 minuti con acqua bollente.",
+    "ingredienti": [
+     {
+      "cibo": "pollo",
+      "g": 120
+     },
+     {
+      "cibo": "ceci",
+      "g": 80
+     },
+     {
+      "cibo": "verdure",
+      "g": 200
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "couscous",
+      "scala": true,
+      "min": 40,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Metti il cous cous in una ciotola, versa la stessa quantità d'acqua bollente salata con un filo d'olio, copri e aspetta 5 minuti.",
+      "Intanto cuoci il pollo a pezzetti in padella con poco olio, 6-8 minuti.",
+      "Salta le verdure a cubetti e i ceci sciacquati per 3-4 minuti.",
+      "Sgrana il cous cous con la forchetta e unisci tutto. Ottimo anche freddo."
+     ]
+    },
+    "video": "cous cous pollo ceci verdure"
+   },
+   {
+    "id": "P6",
+    "nome": "Piadina integrale con cotto, mozzarella light e verdure, più un frutto",
+    "prep": "5 min in padella. Da asporto.",
+    "ingredienti": [
+     {
+      "cibo": "cotto",
+      "g": 80
+     },
+     {
+      "cibo": "mozzarella",
+      "g": 60
+     },
+     {
+      "cibo": "verdure",
+      "g": 100
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "piadina",
+      "scala": true,
+      "min": 75,
+      "max": 225,
+      "arrot": 25
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "Scalda la piadina in padella 30 secondi per lato.",
+      "Farciscila con cotto, mozzarella a fette e verdure (rucola, pomodoro o verdure grigliate).",
+      "Chiudila e rimettila in padella 1 minuto per far sciogliere la mozzarella. Frutto a parte."
+     ]
+    },
+    "video": "piadina prosciutto cotto e mozzarella"
+   },
+   {
+    "id": "P7",
+    "nome": "Pasta e fagioli con parmigiano",
+    "prep": "20 min, o pronta dal giorno prima.",
+    "ingredienti": [
+     {
+      "cibo": "fagioli",
+      "g": 150
+     },
+     {
+      "cibo": "passata",
+      "g": 80
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 15
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "verdure",
+      "g": 150
+     },
+     {
+      "cibo": "bresaola",
+      "g": 40
+     },
+     {
+      "cibo": "pasta",
+      "scala": true,
+      "min": 40,
+      "max": 130,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "20 min",
+     "passi": [
+      "In una pentola scalda l'olio con cipolla, carota e sedano tritati (o le verdure che hai) per 3-4 minuti.",
+      "Aggiungi i fagioli sciacquati, la passata e circa 3 volte il loro volume d'acqua; sala e cuoci 10 minuti.",
+      "Schiaccia un mestolo di fagioli per rendere la minestra cremosa.",
+      "Butta la pasta corta (ditalini o mista) direttamente nella pentola e cuocila nel brodo.",
+      "Servi con il parmigiano e la bresaola a striscioline sopra o a parte."
+     ]
+    },
+    "video": "pasta e fagioli ricetta"
+   },
+   {
+    "id": "P8",
+    "nome": "Gnocchi al pomodoro con mozzarella light",
+    "prep": "10 min, gnocchi pronti del banco frigo.",
+    "ingredienti": [
+     {
+      "cibo": "mozzarella",
+      "g": 125
+     },
+     {
+      "cibo": "passata",
+      "g": 120
+     },
+     {
+      "cibo": "olio",
+      "g": 5
+     },
+     {
+      "cibo": "verdure",
+      "g": 200
+     },
+     {
+      "cibo": "gnocchi",
+      "scala": true,
+      "min": 150,
+      "max": 500,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Prepara un sugo veloce: olio, passata, sale e basilico, 6-8 minuti in padella.",
+      "Cuoci gli gnocchi in acqua bollente salata: sono pronti quando salgono a galla.",
+      "Scolali nel sugo, aggiungi la mozzarella a cubetti e mescola a fuoco spento finché fila.",
+      "Verdure a parte."
+     ]
+    },
+    "video": "gnocchi alla sorrentina ricetta"
+   },
+   {
+    "id": "P9",
+    "nome": "Poke fatto in casa: riso, salmone, avocado e verdure",
+    "prep": "15 min. Riso cotto in anticipo.",
+    "ingredienti": [
+     {
+      "cibo": "salmone",
+      "g": 140
+     },
+     {
+      "cibo": "avocado",
+      "g": 40
+     },
+     {
+      "cibo": "verdure",
+      "g": 150
+     },
+     {
+      "cibo": "pomodorini",
+      "g": 80
+     },
+     {
+      "cibo": "riso",
+      "scala": true,
+      "min": 50,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min (riso già cotto)",
+     "passi": [
+      "Cuoci il riso (anche il giorno prima) e lascialo raffreddare.",
+      "Taglia il salmone a cubetti: fresco abbattuto per mangiarlo crudo, oppure scottalo 2 minuti in padella.",
+      "Taglia avocado, pomodorini e le verdure (carote, cetrioli, edamame).",
+      "Componi la ciotola: riso sotto, il resto sopra in spicchi. Condisci con salsa di soia, limone e semi di sesamo."
+     ]
+    },
+    "video": "poke bowl fatta in casa salmone"
+   },
+   {
+    "id": "P10",
+    "nome": "Insalatona di patate, uova, tonno e verdure",
+    "prep": "Patate lessate in anticipo, 10 min.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "tonno",
+      "g": 80
+     },
+     {
+      "cibo": "verdure",
+      "g": 200
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "patate",
+      "scala": true,
+      "min": 150,
+      "max": 600,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min (patate già lessate)",
+     "passi": [
+      "Lessa le patate con la buccia (25 minuti) e le uova per 9 minuti: puoi farlo la sera prima.",
+      "Sbuccia e taglia patate e uova a pezzi.",
+      "Unisci il tonno sgocciolato e le verdure (fagiolini, insalata, pomodori).",
+      "Condisci con olio, sale, pepe e prezzemolo."
+     ]
+    },
+    "video": "insalata di patate uova e tonno"
+   }
+  ],
+  "spuntino": [
+   {
+    "id": "S1",
+    "nome": "Yogurt greco con banana",
+    "prep": "Pronto in 1 min.",
+    "ingredienti": [
+     {
+      "cibo": "yogurtGreco",
+      "g": 250
+     },
+     {
+      "cibo": "mandorle",
+      "g": 10
+     },
+     {
+      "cibo": "banana",
+      "scala": true,
+      "min": 60,
+      "max": 200,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "Metti lo yogurt greco in una ciotola o in un barattolo.",
+      "Aggiungi la banana a rondelle e le mandorle."
+     ]
+    },
+    "video": "yogurt greco banana spuntino proteico"
+   },
+   {
+    "id": "S2",
+    "nome": "Fiocchi di latte con gallette e composta",
+    "prep": "Pronto in 1 min.",
+    "ingredienti": [
+     {
+      "cibo": "fiocchiLatte",
+      "g": 200
+     },
+     {
+      "cibo": "marmellata",
+      "g": 20
+     },
+     {
+      "cibo": "gallette",
+      "scala": true,
+      "min": 8,
+      "max": 60,
+      "arrot": 8
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "Spalma i fiocchi di latte sulle gallette.",
+      "Completa con la composta di frutta."
+     ]
+    },
+    "video": "gallette fiocchi di latte spuntino"
+   },
+   {
+    "id": "S3",
+    "nome": "Frullato latte, whey e banana",
+    "prep": "Shaker o frullatore, 2 min.",
+    "ingredienti": [
+     {
+      "cibo": "latte",
+      "g": 250
+     },
+     {
+      "cibo": "whey",
+      "g": 25
+     },
+     {
+      "cibo": "banana",
+      "scala": true,
+      "min": 60,
+      "max": 200,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "2 min",
+     "passi": [
+      "Metti nel frullatore il latte, la whey e la banana a pezzi.",
+      "Frulla 30 secondi (aggiungi ghiaccio se lo vuoi fresco). Con lo shaker schiaccia prima la banana."
+     ]
+    },
+    "video": "frullato proteico banana latte"
+   },
+   {
+    "id": "S4",
+    "nome": "Pane integrale e bresaola, più un frutto",
+    "prep": "Da portare in borsa.",
+    "ingredienti": [
+     {
+      "cibo": "bresaola",
+      "g": 70
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "noci",
+      "g": 10
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 30,
+      "max": 120,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "2 min",
+     "passi": [
+      "Farcisci il pane integrale con la bresaola.",
+      "Frutto e noci a parte: facile da portare in borsa."
+     ]
+    },
+    "video": "panino bresaola spuntino"
+   },
+   {
+    "id": "S5",
+    "nome": "Skyr con frutta e noci",
+    "prep": "Pronto in 1 min.",
+    "ingredienti": [
+     {
+      "cibo": "skyr",
+      "g": 200
+     },
+     {
+      "cibo": "noci",
+      "g": 10
+     },
+     {
+      "cibo": "frutta",
+      "scala": true,
+      "min": 80,
+      "max": 300,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "Skyr in una ciotola, frutta a pezzi e noci spezzettate sopra."
+     ]
+    },
+    "video": "skyr frutta noci"
+   },
+   {
+    "id": "S6",
+    "nome": "Latte con fette biscottate e burro d'arachidi",
+    "prep": "2 min.",
+    "ingredienti": [
+     {
+      "cibo": "latte",
+      "g": 250
+     },
+     {
+      "cibo": "whey",
+      "g": 15
+     },
+     {
+      "cibo": "burroArachidi",
+      "g": 10
+     },
+     {
+      "cibo": "fetteBiscottate",
+      "scala": true,
+      "min": 10,
+      "max": 60,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "2 min",
+     "passi": [
+      "Agita la whey nel latte (shaker o forchetta).",
+      "Spalma il burro d'arachidi sulle fette biscottate."
+     ]
+    },
+    "video": "fette biscottate burro di arachidi"
+   },
+   {
+    "id": "S7",
+    "nome": "Toast con cotto e mozzarella light",
+    "prep": "5 min nel tostapane o in padella.",
+    "ingredienti": [
+     {
+      "cibo": "cotto",
+      "g": 50
+     },
+     {
+      "cibo": "mozzarella",
+      "g": 50
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 30,
+      "max": 120,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "Farcisci due fette di pane con cotto e mozzarella a fette.",
+      "Tostapane o padella con il coperchio, 2-3 minuti per lato, finché la mozzarella si scioglie."
+     ]
+    },
+    "video": "toast prosciutto e mozzarella in padella"
+   },
+   {
+    "id": "S8",
+    "nome": "Kefir con datteri e mandorle",
+    "prep": "Da portare in borsa.",
+    "ingredienti": [
+     {
+      "cibo": "kefir",
+      "g": 250
+     },
+     {
+      "cibo": "whey",
+      "g": 20
+     },
+     {
+      "cibo": "mandorle",
+      "g": 10
+     },
+     {
+      "cibo": "datteri",
+      "scala": true,
+      "min": 8,
+      "max": 64,
+      "arrot": 8
+     }
+    ],
+    "ricetta": {
+     "tempo": "2 min",
+     "passi": [
+      "Agita il kefir con la whey in una bottiglia o shaker.",
+      "Datteri e mandorle a parte."
+     ]
+    },
+    "video": "kefir proteico datteri"
+   },
+   {
+    "id": "S9",
+    "nome": "Uova sode e fiocchi di latte con gallette e un frutto",
+    "prep": "Uova sode preparate in anticipo, durano 4-5 giorni in frigo.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "fiocchiLatte",
+      "g": 100
+     },
+     {
+      "cibo": "frutta",
+      "g": 150
+     },
+     {
+      "cibo": "gallette",
+      "scala": true,
+      "min": 0,
+      "max": 48,
+      "arrot": 8
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min (uova già sode)",
+     "passi": [
+      "Uova sode preparate in anticipo: 9 minuti dal bollore, poi acqua fredda. Si tengono 4-5 giorni in frigo.",
+      "Mangiale con i fiocchi di latte sulle gallette e il frutto."
+     ]
+    },
+    "video": "uova sode perfette"
+   }
+  ],
+  "preSport": [
+   {
+    "id": "E1",
+    "nome": "Banana e gallette con miele",
+    "prep": "60-90 min prima. Poche fibre e pochi grassi.",
+    "ingredienti": [
+     {
+      "cibo": "banana",
+      "g": 120
+     },
+     {
+      "cibo": "miele",
+      "g": 10
+     },
+     {
+      "cibo": "gallette",
+      "scala": true,
+      "min": 0,
+      "max": 50,
+      "arrot": 8
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "60-90 minuti prima dello sport: banana e gallette con un filo di miele.",
+      "Pochi grassi e poche fibre, così non pesa durante la partita."
+     ]
+    },
+    "video": "spuntino pre allenamento banana"
+   },
+   {
+    "id": "E2",
+    "nome": "Pane con composta di frutta",
+    "prep": "60-90 min prima.",
+    "ingredienti": [
+     {
+      "cibo": "marmellata",
+      "g": 30
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 30,
+      "max": 100,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "Pane (meglio bianco o poco integrale prima dello sport) con la composta di frutta.",
+      "60-90 minuti prima."
+     ]
+    },
+    "video": "pane e marmellata pre allenamento"
+   },
+   {
+    "id": "E3",
+    "nome": "Due banane (o banana e un frutto)",
+    "prep": "La soluzione più semplice in borsa.",
+    "ingredienti": [
+     {
+      "cibo": "banana",
+      "scala": true,
+      "min": 120,
+      "max": 260,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "0 min",
+     "passi": [
+      "Due banane, o una banana e un altro frutto, 60-90 minuti prima. La soluzione più semplice da tenere in borsa."
+     ]
+    },
+    "video": "banana prima dell'allenamento"
+   },
+   {
+    "id": "E4",
+    "nome": "Datteri e gallette",
+    "prep": "60-90 min prima. Pratici in borsa.",
+    "ingredienti": [
+     {
+      "cibo": "gallette",
+      "g": 16
+     },
+     {
+      "cibo": "datteri",
+      "scala": true,
+      "min": 16,
+      "max": 64,
+      "arrot": 8
+     }
+    ],
+    "ricetta": {
+     "tempo": "0 min",
+     "passi": [
+      "Datteri e gallette 60-90 minuti prima: zuccheri veloci, facili da digerire."
+     ]
+    },
+    "video": "datteri pre workout"
+   },
+   {
+    "id": "E5",
+    "nome": "Fette biscottate con miele",
+    "prep": "60-90 min prima.",
+    "ingredienti": [
+     {
+      "cibo": "miele",
+      "g": 15
+     },
+     {
+      "cibo": "fetteBiscottate",
+      "scala": true,
+      "min": 10,
+      "max": 60,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "1 min",
+     "passi": [
+      "Fette biscottate con il miele 60-90 minuti prima."
+     ]
+    },
+    "video": "fette biscottate e miele prima dello sport"
+   }
+  ],
+  "cena": [
+   {
+    "id": "D1",
+    "nome": "Salmone al forno con patate e verdure",
+    "prep": "25 min al forno, tutto sulla stessa teglia.",
+    "ingredienti": [
+     {
+      "cibo": "salmone",
+      "g": 170
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 5
+     },
+     {
+      "cibo": "patate",
+      "scala": true,
+      "min": 100,
+      "max": 600,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "25 min",
+     "passi": [
+      "Accendi il forno a 200 gradi.",
+      "Taglia le patate a spicchi e le verdure a pezzi, condiscile con l'olio, sale e rosmarino su una teglia con carta forno.",
+      "Inforna 10 minuti, poi aggiungi il salmone con sale, pepe e limone.",
+      "Cuoci altri 12-15 minuti: il salmone è pronto quando si sfalda."
+     ]
+    },
+    "video": "salmone al forno con patate"
+   },
+   {
+    "id": "D2",
+    "nome": "Merluzzo o orata con patate e verdure",
+    "prep": "20 min al forno o al cartoccio.",
+    "ingredienti": [
+     {
+      "cibo": "merluzzo",
+      "g": 200
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "patate",
+      "scala": true,
+      "min": 100,
+      "max": 600,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "20 min",
+     "passi": [
+      "Forno a 200 gradi. Patate a spicchi in teglia con metà olio, sale e rosmarino, 15 minuti.",
+      "Metti il pesce su un foglio di carta forno con pomodorini, olive, capperi, limone e il resto dell'olio. Chiudi a cartoccio.",
+      "Inforna il cartoccio accanto alle patate per 12-15 minuti.",
+      "Verdure al vapore o in insalata a parte."
+     ]
+    },
+    "video": "pesce al cartoccio al forno"
+   },
+   {
+    "id": "D3",
+    "nome": "Tagliata o hamburger di manzo con pane e verdure",
+    "prep": "10 min in padella o griglia.",
+    "ingredienti": [
+     {
+      "cibo": "manzo",
+      "g": 160
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 40,
+      "max": 200,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "10 min",
+     "passi": [
+      "Tira fuori la carne dal frigo 15 minuti prima.",
+      "Scalda bene una padella o una griglia, cuoci la tagliata 2-3 minuti per lato (l'hamburger 4 per lato).",
+      "Lascia riposare 2 minuti, taglia a fette e condisci con olio, sale e rosmarino, oppure rucola e grana.",
+      "Verdure grigliate o in insalata, pane a parte."
+     ]
+    },
+    "video": "tagliata di manzo in padella"
+   },
+   {
+    "id": "D4",
+    "nome": "Frittata di uova e albume con verdure e pane",
+    "prep": "15 min, va bene anche al forno.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "albume",
+      "g": 200
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 10
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 40,
+      "max": 200,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min",
+     "passi": [
+      "Cuoci le verdure a pezzetti in padella con metà olio per 5 minuti.",
+      "Sbatti uova, albume, parmigiano, sale e pepe, versali sulle verdure.",
+      "Cuoci con il coperchio a fuoco basso 6-8 minuti, poi gira la frittata aiutandoti con un piatto e cuoci 2 minuti.",
+      "In alternativa: teglia in forno a 180 gradi per 20 minuti. Pane a parte."
+     ]
+    },
+    "video": "frittata di albumi e verdure"
+   },
+   {
+    "id": "D5",
+    "nome": "Zuppa di lenticchie e farro con uovo",
+    "prep": "Legumi in barattolo, 20 min. Ottima da preparare doppia.",
+    "ingredienti": [
+     {
+      "cibo": "lenticchie",
+      "g": 240
+     },
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 10
+     },
+     {
+      "cibo": "verdure",
+      "g": 150
+     },
+     {
+      "cibo": "olio",
+      "g": 10
+     },
+     {
+      "cibo": "farro",
+      "scala": true,
+      "min": 0,
+      "max": 120,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "20 min",
+     "passi": [
+      "Soffriggi nell'olio cipolla, carota e sedano per 3 minuti.",
+      "Aggiungi le lenticchie sciacquate, il farro cotto (o crudo con 25 minuti in più) e acqua o brodo a coprire, cuoci 10-15 minuti.",
+      "Intanto rassoda le uova (9 minuti) o falle in camicia.",
+      "Servi la zuppa con l'uovo sopra e il parmigiano."
+     ]
+    },
+    "video": "zuppa di lenticchie e farro"
+   },
+   {
+    "id": "D6",
+    "nome": "Pollo o gamberi in padella con riso e verdure",
+    "prep": "15 min, stile wok.",
+    "ingredienti": [
+     {
+      "cibo": "pollo",
+      "g": 170
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "riso",
+      "scala": true,
+      "min": 30,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min",
+     "passi": [
+      "Cuoci il riso.",
+      "Taglia il pollo (o usa i gamberi) a pezzi e saltalo nel wok con metà olio a fuoco vivo, 5 minuti (i gamberi 3).",
+      "Aggiungi le verdure a striscioline e il resto dell'olio, salta 4-5 minuti, sfuma con salsa di soia.",
+      "Servi sopra al riso."
+     ]
+    },
+    "video": "pollo saltato nel wok con verdure"
+   },
+   {
+    "id": "D7",
+    "nome": "Pizza margherita in pizzeria, con insalata",
+    "prep": "Una a settimana, meglio in un giorno di sport o di partita. Quel giorno spuntino solo proteico.",
+    "fuori": true,
+    "ingredienti": [
+     {
+      "cibo": "pizza",
+      "g": 330
+     },
+     {
+      "cibo": "verdure",
+      "g": 100
+     }
+    ],
+    "ricetta": {
+     "tempo": "Pizzeria",
+     "passi": [
+      "Una margherita normale (non doppia mozzarella) e un'insalata.",
+      "Quel giorno lo spuntino è solo proteico (yogurt greco o skyr).",
+      "Birra compresa nel budget drink della settimana."
+     ]
+    },
+    "video": "pizza margherita napoletana"
+   },
+   {
+    "id": "D8",
+    "nome": "Tacchino ai ferri con cous cous e verdure",
+    "prep": "15 min.",
+    "ingredienti": [
+     {
+      "cibo": "tacchino",
+      "g": 170
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "couscous",
+      "scala": true,
+      "min": 20,
+      "max": 130,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min",
+     "passi": [
+      "Prepara il cous cous con acqua bollente salata, coperto 5 minuti.",
+      "Batti le fette di tacchino, condiscile con sale, pepe ed erbe, cuocile sulla piastra 2-3 minuti per lato.",
+      "Verdure grigliate o saltate in padella con l'olio.",
+      "Servi tutto insieme con una spruzzata di limone."
+     ]
+    },
+    "video": "fesa di tacchino ai ferri"
+   },
+   {
+    "id": "D9",
+    "nome": "Insalata di sgombro, fagioli e verdure con pane",
+    "prep": "5 min, tutto da scatola.",
+    "ingredienti": [
+     {
+      "cibo": "sgombro",
+      "g": 90
+     },
+     {
+      "cibo": "fagioli",
+      "g": 120
+     },
+     {
+      "cibo": "uova",
+      "g": 50
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 5
+     },
+     {
+      "cibo": "pane",
+      "scala": true,
+      "min": 30,
+      "max": 200,
+      "arrot": 10
+     }
+    ],
+    "ricetta": {
+     "tempo": "5 min",
+     "passi": [
+      "Sgocciola lo sgombro e i fagioli (sciacquali).",
+      "Uovo sodo a spicchi (9 minuti dal bollore).",
+      "Unisci tutto alle verdure (insalata, cipolla rossa, pomodori), condisci con olio, sale, aceto o limone.",
+      "Pane a parte."
+     ]
+    },
+    "video": "insalata di sgombro e fagioli"
+   },
+   {
+    "id": "D10",
+    "nome": "Polpette di manzo al sugo con purè di patate",
+    "prep": "25 min. Purè con un po' di latte, senza burro.",
+    "ingredienti": [
+     {
+      "cibo": "manzo",
+      "g": 160
+     },
+     {
+      "cibo": "passata",
+      "g": 150
+     },
+     {
+      "cibo": "parmigiano",
+      "g": 10
+     },
+     {
+      "cibo": "latte",
+      "g": 50
+     },
+     {
+      "cibo": "verdure",
+      "g": 200
+     },
+     {
+      "cibo": "olio",
+      "g": 5
+     },
+     {
+      "cibo": "patate",
+      "scala": true,
+      "min": 100,
+      "max": 600,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "25 min",
+     "passi": [
+      "Impasta il macinato con parmigiano, sale, pepe e prezzemolo, forma 8-10 polpette.",
+      "Scalda l'olio in padella, rosola le polpette 3 minuti, poi aggiungi la passata e cuoci con il coperchio 12-15 minuti.",
+      "Intanto lessa le patate a pezzi (15 minuti), schiacciale con il latte caldo e un pizzico di sale e noce moscata.",
+      "Verdure a parte."
+     ]
+    },
+    "video": "polpette al sugo e pure di patate"
+   },
+   {
+    "id": "D11",
+    "nome": "Pasta con gamberi e zucchine",
+    "prep": "15 min.",
+    "ingredienti": [
+     {
+      "cibo": "gamberi",
+      "g": 180
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 15
+     },
+     {
+      "cibo": "pasta",
+      "scala": true,
+      "min": 30,
+      "max": 140,
+      "arrot": 5
+     }
+    ],
+    "ricetta": {
+     "tempo": "15 min",
+     "passi": [
+      "Metti sul fuoco l'acqua per la pasta.",
+      "In padella scalda l'olio con l'aglio, aggiungi le zucchine a rondelle o julienne e cuoci 5-6 minuti.",
+      "Aggiungi i gamberi e cuoci 2-3 minuti.",
+      "Scola la pasta al dente, saltala in padella con un mestolo d'acqua di cottura, completa con prezzemolo e scorza di limone."
+     ]
+    },
+    "video": "pasta gamberi e zucchine"
+   },
+   {
+    "id": "D12",
+    "nome": "Omelette con mozzarella light e spinaci, patate al forno",
+    "prep": "25 min con le patate in forno.",
+    "ingredienti": [
+     {
+      "cibo": "uova",
+      "g": 100
+     },
+     {
+      "cibo": "albume",
+      "g": 150
+     },
+     {
+      "cibo": "mozzarella",
+      "g": 60
+     },
+     {
+      "cibo": "verdure",
+      "g": 250
+     },
+     {
+      "cibo": "olio",
+      "g": 5
+     },
+     {
+      "cibo": "patate",
+      "scala": true,
+      "min": 100,
+      "max": 600,
+      "arrot": 50
+     }
+    ],
+    "ricetta": {
+     "tempo": "25 min",
+     "passi": [
+      "Forno a 200 gradi: patate a spicchi in teglia con sale e rosmarino, 25 minuti.",
+      "Salta gli spinaci in padella 2 minuti e mettili da parte.",
+      "Sbatti uova e albume, versali nella padella calda, quando si rapprendono metti spinaci e mozzarella su metà e chiudi a mezzaluna.",
+      "Cuoci 1-2 minuti con il coperchio e servi con le patate."
+     ]
+    },
+    "video": "omelette spinaci e mozzarella"
+   },
+   {
+    "id": "D13",
+    "nome": "Sushi o poke al ristorante",
+    "prep": "Scegli sashimi, nigiri e hosomaki. Pochi uramaki fritti o con maionese.",
+    "fuori": true,
+    "ingredienti": [
+     {
+      "cibo": "sushi",
+      "g": 400
+     },
+     {
+      "cibo": "verdure",
+      "g": 100
+     }
+    ],
+    "ricetta": {
+     "tempo": "Ristorante",
+     "passi": [
+      "Scegli sashimi, nigiri e hosomaki: tanto pesce, riso misurato.",
+      "Pochi uramaki fritti (tempura) o con maionese, niente salse dolci.",
+      "Zuppa di miso o edamame come antipasto aiutano a saziarsi."
+     ]
+    },
+    "video": "sushi scelte sane"
+   }
+  ]
+ },
+ "sostituzioni": [
+  {
+   "da": "Petto di pollo 150 g",
+   "a": "Tacchino 150 g, manzo magro 160 g, merluzzo 190 g, gamberi 190 g, tonno 140 g"
+  },
+  {
+   "da": "Yogurt greco 0% 250 g",
+   "a": "Skyr 250 g, fiocchi di latte 200 g, 30 g whey + 150 g yogurt bianco"
+  },
+  {
+   "da": "Pasta 80 g",
+   "a": "Riso 75 g, farro 85 g, pane integrale 130 g, patate 330 g, gnocchi 180 g"
+  },
+  {
+   "da": "Avena 60 g",
+   "a": "Pane integrale 80 g, muesli senza zucchero 60 g, fette biscottate integrali 55 g"
+  },
+  {
+   "da": "Olio 10 g (un cucchiaio)",
+   "a": "Avocado 50 g, olive 30 g, noci o mandorle 15 g"
+  },
+  {
+   "da": "Salmone 170 g",
+   "a": "Sgombro 170 g, trota salmonata 200 g, orata 230 g + 8 g olio in più"
+  },
+  {
+   "da": "Banana 120 g",
+   "a": "2 kiwi, una mela grande, 4 datteri secchi (pre-sport)"
+  }
+ ],
+ "alcol": {
+  "budgetSettimanaKcal": 600,
+  "drink": [
+   {
+    "nome": "Birra media 40 cl (5%)",
+    "kcal": 170
+   },
+   {
+    "nome": "Birra piccola 33 cl",
+    "kcal": 140
+   },
+   {
+    "nome": "Calice di vino 15 cl",
+    "kcal": 120
+   },
+   {
+    "nome": "Spritz",
+    "kcal": 170
+   },
+   {
+    "nome": "Gin tonic",
+    "kcal": 180
+   },
+   {
+    "nome": "Shot di superalcolico 4 cl",
+    "kcal": 100
+   }
+  ],
+  "regole": [
+   "Fino a 2 serate a settimana, 2-3 drink a serata.",
+   "Nella sera dei drink la cena tiene le proteine e le verdure, e dimezza la porzione di carboidrati.",
+   "Niente alcol nelle 3-4 ore attorno ad allenamento o partita, e niente la sera prima di una partita o della seduta A.",
+   "Un bicchiere d'acqua per ogni drink.",
+   "Dopo la partita: prima il pasto di recupero, poi la birra."
+  ]
+ },
+ "orari": {
+  "standard": {
+   "colazione": "7:30",
+   "pranzo": "13:00",
+   "spuntino": "16:30-17:30 (pre-palestra se ti alleni la sera)",
+   "cena": "20:30-21:00"
+  },
+  "venerdiBeach": {
+   "colazione": "7:30",
+   "preSport": "11:00",
+   "beach": "12:30-14:00",
+   "pranzo": "14:30 (pasto di recupero)",
+   "spuntino": "17:30",
+   "cena": "20:30"
+  },
+  "calcettoSera": {
+   "spuntino": "3 ore prima",
+   "preSport": "60-90 min prima",
+   "cena": "subito dopo, entro 1 ora"
+  },
+  "partita": {
+   "pastoPrincipale": "3 ore prima",
+   "preSport": "60-90 min prima",
+   "durante": "acqua + sali, una banana o gel tra i set se si gioca più di 90 min",
+   "dopo": "pasto principale entro 1-2 ore"
+  }
+ }
+}

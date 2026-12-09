@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piano allenamento e pasti</title>
+<meta name="theme-color" content="#0b4f71">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icone/icona-32.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="Dashboard personale per pianificare la settimana di allenamento e alimentazione. Si scelgono i giorni di calcetto e partita e si ottengono calendario con calorie, scheda palestra a blocchi con diario dei carichi e timer di recupero, menu con porzioni calcolate e lista della spesa per reparto con spunte. Interfaccia mobile in blu oceano e sabbia, simile a un'app di allenamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>Piano settimanale</h1>
+    <div class="wknav">
+      <button class="ico" data-act="wk" data-d="-1" aria-label="Settimana precedente">‹</button>
+      <span id="sett-lbl" class="wklbl">Settimana</span>
+      <button class="ico" data-act="wk" data-d="1" aria-label="Settimana successiva">›</button>
+      <button id="oggi-btn" class="mini" data-act="oggi" hidden>Oggi</button>
+    </div>
+    <span id="sync" class="sync">Salvato su questo dispositivo</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sezioni">
+  <button data-tab="giorno">Giorno</button>
+  <button data-tab="settimana">Settimana</button>
+  <button data-tab="palestra">Palestra</button>
+  <button data-tab="pasti">Pasti</button>
+  <button data-tab="spesa">Spesa</button>
+  <button data-tab="diario">Diario</button>
+</nav>
+<main id="vista" class="band"><p class="mut">Caricamento del piano…</p></main>
+<div id="timer" class="timer" hidden role="status">
+  <span>Recupero</span><b id="timer-t">0:00</b>
+  <button class="mini" data-act="timer-stop">Stop</button>
+</div>
+<script src="data.js"></script>
+<script src="pianifica.js"></script>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  const giaAttivo = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r => {
+    r.addEventListener('updatefound', () => {
+      const n = r.installing;
+      n && n.addEventListener('statechange', () => {
+        if (n.state === 'activated' && giaAttivo) {
+          const b = document.getElementById('sync');
+          if (b) { b.textContent = 'Nuova versione pronta: tocca qui per aggiornare'; b.style.cursor = 'pointer'; b.onclick = () => location.reload(); }
+        }
+      });
+    });
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

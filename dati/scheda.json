@@ -1,0 +1,1138 @@
+{
+ "versione": "1.3",
+ "aggiornato": "2026-12-09",
+ "riscaldamento": {
+  "durataMin": 12,
+  "esercizi": [
+   {
+    "id": "r1",
+    "nome": "Cyclette o vogatore leggero",
+    "nomeEN": "Bike or rower",
+    "serie": 1,
+    "ripetizioni": "4 min",
+    "recuperoSec": 0,
+    "intensita": "ritmo che sale",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r2",
+    "nome": "Mobilità caviglia al muro",
+    "nomeEN": "Knee-to-wall ankle mobility",
+    "serie": 1,
+    "ripetizioni": "10 per lato",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r3",
+    "nome": "Affondo con rotazione",
+    "nomeEN": "World's greatest stretch",
+    "serie": 1,
+    "ripetizioni": "5 per lato",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r4",
+    "nome": "Ponte glutei a una gamba",
+    "nomeEN": "Single-leg glute bridge",
+    "serie": 1,
+    "ripetizioni": "10 per lato",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r5",
+    "nome": "Mostri con elastico",
+    "nomeEN": "Mini-band lateral walk",
+    "serie": 2,
+    "ripetizioni": "10 passi per lato",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r6",
+    "nome": "Rotazione esterna al cavo",
+    "nomeEN": "Cable external rotation",
+    "serie": 2,
+    "ripetizioni": "15 per braccio",
+    "recuperoSec": 0,
+    "intensita": "leggero",
+    "alternativa": "Elastico",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r7",
+    "nome": "Y-T-W su panca inclinata",
+    "nomeEN": "Prone Y-T-W raises",
+    "serie": 1,
+    "ripetizioni": "8 per lettera",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 0,
+    "note": ""
+   },
+   {
+    "id": "r8",
+    "nome": "Salti sul posto bassi",
+    "nomeEN": "Pogo hops",
+    "serie": 2,
+    "ripetizioni": "15",
+    "recuperoSec": 30,
+    "intensita": "",
+    "alternativa": "",
+    "contatti": 30,
+    "note": "saltare nella seduta A"
+   }
+  ]
+ },
+ "prehabCasa": {
+  "frequenzaSettimana": 2,
+  "esercizi": [
+   {
+    "id": "p1",
+    "nome": "Discese lente dal gradino",
+    "nomeEN": "Eccentric heel drops",
+    "serie": 3,
+    "ripetizioni": "12 per gamba",
+    "recuperoSec": 30,
+    "intensita": "3 s in discesa",
+    "alternativa": "Calf raise lento a una gamba",
+    "contatti": 0,
+    "note": "",
+    "alternative": [
+     "Calf raise lento a una gamba",
+     "Discese lente alla leg press"
+    ],
+    "tipo": "controllo",
+    "progr": "reps",
+    "kgInizio": null,
+    "unita": "corpo libero",
+    "incremento": 0
+   },
+   {
+    "id": "p2",
+    "nome": "Spanish squat o wall sit",
+    "nomeEN": "Spanish squat / Wall sit",
+    "serie": 3,
+    "ripetizioni": "40 s",
+    "recuperoSec": 30,
+    "intensita": "",
+    "alternativa": "Wall sit",
+    "contatti": 0,
+    "note": "",
+    "alternative": [
+     "Wall sit",
+     "Leg extension isometrica",
+     "Squat lento con elastico"
+    ],
+    "tipo": "controllo",
+    "progr": "tempo",
+    "kgInizio": null,
+    "unita": "corpo libero",
+    "incremento": 0
+   },
+   {
+    "id": "p3",
+    "nome": "Equilibrio su una gamba a occhi chiusi",
+    "nomeEN": "Single-leg balance",
+    "serie": 3,
+    "ripetizioni": "30 s per gamba",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "Equilibrio su cuscino instabile",
+    "contatti": 0,
+    "note": "",
+    "alternative": [
+     "Equilibrio su cuscino instabile",
+     "Equilibrio su una gamba con lancio della palla"
+    ],
+    "tipo": "controllo",
+    "progr": "tempo",
+    "kgInizio": null,
+    "unita": "corpo libero",
+    "incremento": 0
+   },
+   {
+    "id": "p4",
+    "nome": "Sleeper stretch",
+    "nomeEN": "Sleeper stretch",
+    "serie": 2,
+    "ripetizioni": "30 s per lato",
+    "recuperoSec": 0,
+    "intensita": "",
+    "alternativa": "Stretching incrociato della spalla",
+    "contatti": 0,
+    "note": "dopo la partita",
+    "alternative": [
+     "Stretching incrociato della spalla",
+     "Rotazioni interne con elastico"
+    ],
+    "tipo": "controllo",
+    "progr": "tempo",
+    "kgInizio": null,
+    "unita": "corpo libero",
+    "incremento": 0
+   }
+  ]
+ },
+ "sedute": {
+  "A": {
+   "nome": "Gambe pesanti + salti",
+   "durataMin": 70,
+   "saltaPogoRiscaldamento": true,
+   "esercizi": [
+    {
+     "id": "a1",
+     "nome": "Salto sul box",
+     "nomeEN": "Box jump",
+     "serie": 4,
+     "ripetizioni": "4",
+     "recuperoSec": 90,
+     "intensita": "massima esplosività",
+     "alternativa": "Salto verticale sul posto",
+     "contatti": 16,
+     "note": "scendi camminando, box 50-60 cm",
+     "alternative": [
+      "Salto verticale sul posto",
+      "Squat jump a corpo libero",
+      "Salto con contromovimento e slancio delle braccia",
+      "Salto sul box da una gamba (box basso)"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": null,
+     "unita": "box 50 cm",
+     "incremento": 0
+    },
+    {
+     "id": "a2",
+     "nome": "Salto in lungo da fermo",
+     "nomeEN": "Broad jump",
+     "serie": 3,
+     "ripetizioni": "3",
+     "recuperoSec": 90,
+     "intensita": "massima esplosività",
+     "alternativa": "Squat jump con KB leggero",
+     "contatti": 9,
+     "note": "",
+     "alternative": [
+      "Squat jump con KB leggero",
+      "3 salti in lungo consecutivi",
+      "Salto laterale da fermo (skater jump)"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0
+    },
+    {
+     "id": "a3",
+     "nome": "Rimbalzi a gambe tese",
+     "nomeEN": "Pogo jumps",
+     "serie": 3,
+     "ripetizioni": "10",
+     "recuperoSec": 60,
+     "intensita": "rapidi",
+     "alternativa": "Corda 3 x 30 s",
+     "contatti": 30,
+     "note": "",
+     "alternative": [
+      "Corda 3 x 30 s",
+      "Saltelli avanti-dietro sulla linea",
+      "Pogo su una gamba sola"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0
+    },
+    {
+     "id": "a4",
+     "nome": "Squat con bilanciere",
+     "nomeEN": "Back squat",
+     "serie": 4,
+     "ripetizioni": "5",
+     "recuperoSec": 150,
+     "intensita": "RIR 2",
+     "alternativa": "Goblet squat pesante",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Goblet squat pesante",
+      "Hack squat alla macchina",
+      "Front squat",
+      "Leg press"
+     ],
+     "tipo": "forza",
+     "progr": "carico",
+     "kgInizio": 70,
+     "unita": "bilanciere, peso totale",
+     "incremento": 2.5
+    },
+    {
+     "id": "a5",
+     "nome": "Stacco rumeno",
+     "nomeEN": "Romanian deadlift",
+     "serie": 3,
+     "ripetizioni": "6",
+     "recuperoSec": 120,
+     "intensita": "RIR 2",
+     "alternativa": "Stacco rumeno con manubri",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Stacco rumeno con manubri",
+      "Hip thrust con bilanciere",
+      "Good morning",
+      "Stacco rumeno a una gamba con KB"
+     ],
+     "tipo": "forza",
+     "progr": "carico",
+     "kgInizio": 70,
+     "unita": "bilanciere, peso totale",
+     "incremento": 2.5
+    },
+    {
+     "id": "a6",
+     "nome": "Affondo bulgaro",
+     "nomeEN": "Bulgarian split squat",
+     "serie": 3,
+     "ripetizioni": "8 per gamba",
+     "recuperoSec": 90,
+     "intensita": "RIR 2",
+     "alternativa": "Affondo indietro con manubri",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Affondo indietro con manubri",
+      "Step-up sulla panca",
+      "Split squat al multipower",
+      "Affondo laterale"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 14,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "a7",
+     "nome": "Leg curl sdraiato / Nordic assistito",
+     "nomeEN": "Lying leg curl / Nordic curl",
+     "serie": 3,
+     "ripetizioni": "10",
+     "recuperoSec": 60,
+     "intensita": "RIR 1-2",
+     "alternativa": "Leg curl con slider o asciugamano",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Leg curl con slider o asciugamano",
+      "Leg curl seduto alla macchina",
+      "Ponte femorali con piedi sulla panca",
+      "Swing KB pesante"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 35,
+     "unita": "macchina",
+     "incremento": 2.5
+    },
+    {
+     "id": "a8",
+     "nome": "Polpacci in piedi",
+     "nomeEN": "Standing calf raise",
+     "serie": 3,
+     "ripetizioni": "12",
+     "recuperoSec": 60,
+     "intensita": "RIR 1",
+     "alternativa": "Polpacci su gradino a una gamba",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Polpacci su gradino a una gamba",
+      "Polpacci seduti alla macchina",
+      "Polpacci alla leg press"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 60,
+     "unita": "macchina",
+     "incremento": 5
+    },
+    {
+     "id": "a9",
+     "nome": "Pallof press al cavo",
+     "nomeEN": "Cable Pallof press",
+     "serie": 3,
+     "ripetizioni": "10 per lato",
+     "recuperoSec": 45,
+     "intensita": "controllato",
+     "alternativa": "Plank laterale 3 x 30 s",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Plank laterale 3 x 30 s",
+      "Pallof press con elastico",
+      "Suitcase carry",
+      "Woodchop al cavo"
+     ],
+     "tipo": "controllo",
+     "progr": "carico",
+     "kgInizio": 12,
+     "unita": "cavo",
+     "incremento": 2.5,
+     "gruppo": "core",
+     "funzione": "anti-rotazione"
+    },
+    {
+     "id": "a10",
+     "nome": "Plank laterale con gamba sollevata",
+     "nomeEN": "Side plank with leg raise",
+     "serie": 3,
+     "ripetizioni": "30 s per lato",
+     "recuperoSec": 30,
+     "intensita": "corpo fermo, bacino alto",
+     "alternativa": "Plank laterale classico",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Plank laterale classico",
+      "Plank laterale sulle ginocchia",
+      "Suitcase carry 3 x 30 m per lato"
+     ],
+     "tipo": "controllo",
+     "progr": "tempo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-flessione laterale"
+    },
+    {
+     "id": "a11",
+     "nome": "Lancio rotazionale della palla medica al muro",
+     "nomeEN": "Rotational med ball scoop toss",
+     "serie": 3,
+     "ripetizioni": "5 per lato",
+     "recuperoSec": 60,
+     "intensita": "massima esplosività",
+     "alternativa": "Lancio laterale in passo",
+     "contatti": 0,
+     "note": "come una schiacciata o una difesa: spinta dalle anche",
+     "alternative": [
+      "Lancio laterale in passo",
+      "Woodchop esplosivo al cavo leggero",
+      "Rotazione esplosiva con elastico"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": 4,
+     "unita": "palla medica",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "rotazione esplosiva"
+    }
+   ]
+  },
+  "B": {
+   "nome": "Parte superiore",
+   "durataMin": 66,
+   "esercizi": [
+    {
+     "id": "b1",
+     "nome": "Lancio palla medica a terra",
+     "nomeEN": "Med ball slam",
+     "serie": 3,
+     "ripetizioni": "6",
+     "recuperoSec": 60,
+     "intensita": "massima esplosività",
+     "alternativa": "Passaggio al petto contro il muro",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Passaggio al petto contro il muro",
+      "Lancio rotazionale al muro",
+      "Lancio all'indietro sopra la testa"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": 6,
+     "unita": "palla medica",
+     "incremento": 0
+    },
+    {
+     "id": "b2",
+     "nome": "Panca piana con manubri",
+     "nomeEN": "Dumbbell bench press",
+     "serie": 4,
+     "ripetizioni": "6",
+     "recuperoSec": 120,
+     "intensita": "RIR 2",
+     "alternativa": "Panca piana con bilanciere",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Panca piana con bilanciere",
+      "Chest press alla macchina",
+      "Panca inclinata con manubri",
+      "Piegamenti con zavorra"
+     ],
+     "tipo": "forza",
+     "progr": "carico",
+     "kgInizio": 26,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "b3",
+     "nome": "Trazioni alla sbarra",
+     "nomeEN": "Pull-up",
+     "serie": 4,
+     "ripetizioni": "6-8",
+     "recuperoSec": 120,
+     "intensita": "RIR 2",
+     "alternativa": "Lat machine",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Lat machine",
+      "Trazioni assistite (elastico o macchina)",
+      "Lat machine presa neutra",
+      "Trazioni negative lente"
+     ],
+     "tipo": "forza",
+     "progr": "reps",
+     "kgInizio": 0,
+     "unita": "corpo libero (poi zavorra)",
+     "incremento": 2.5
+    },
+    {
+     "id": "b4",
+     "nome": "Rematore con manubrio",
+     "nomeEN": "One-arm dumbbell row",
+     "serie": 3,
+     "ripetizioni": "10 per braccio",
+     "recuperoSec": 90,
+     "intensita": "RIR 2",
+     "alternativa": "Pulley basso",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Pulley basso",
+      "Rematore con bilanciere",
+      "Rematore su panca inclinata",
+      "Rematore con KB"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 26,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "b5",
+     "nome": "Lento a una mano in ginocchio",
+     "nomeEN": "Half-kneeling single-arm press",
+     "serie": 3,
+     "ripetizioni": "8 per braccio",
+     "recuperoSec": 90,
+     "intensita": "RIR 2",
+     "alternativa": "Landmine press",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Landmine press",
+      "Lento con manubri seduto",
+      "Arnold press",
+      "Push press con KB"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 14,
+     "unita": "manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "b6",
+     "nome": "Face pull al cavo",
+     "nomeEN": "Cable face pull",
+     "serie": 3,
+     "ripetizioni": "15",
+     "recuperoSec": 45,
+     "intensita": "RIR 2",
+     "alternativa": "Alzate posteriori con manubri",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Alzate posteriori con manubri",
+      "Reverse fly alla macchina",
+      "Band pull-apart"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 20,
+     "unita": "cavo",
+     "incremento": 2.5
+    },
+    {
+     "id": "b7",
+     "nome": "Curl manubri + push-down tricipiti",
+     "nomeEN": "Dumbbell curl + triceps pushdown",
+     "serie": 2,
+     "ripetizioni": "12 + 12",
+     "recuperoSec": 60,
+     "intensita": "RIR 1-2",
+     "alternativa": "Curl e French press al cavo",
+     "contatti": 0,
+     "note": "superserie",
+     "alternative": [
+      "Curl e French press al cavo",
+      "Curl a martello + dip alla panca",
+      "Curl con bilanciere EZ + estensioni sopra la testa"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 12,
+     "unita": "per manubrio (push-down al cavo circa 20 kg)",
+     "incremento": 2
+    },
+    {
+     "id": "b8",
+     "nome": "Farmer walk con kettlebell",
+     "nomeEN": "KB farmer carry",
+     "serie": 3,
+     "ripetizioni": "30 m",
+     "recuperoSec": 60,
+     "intensita": "pesante",
+     "alternativa": "Suitcase carry (un lato alla volta)",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Suitcase carry (un lato alla volta)",
+      "Front rack carry con 2 KB",
+      "Farmer walk con manubri"
+     ],
+     "tipo": "condizionamento",
+     "progr": "distanza",
+     "kgInizio": 24,
+     "unita": "per mano",
+     "incremento": 4,
+     "gruppo": "core",
+     "funzione": "presa e anti-flessione laterale"
+    },
+    {
+     "id": "b9",
+     "nome": "Dead bug",
+     "nomeEN": "Dead bug",
+     "serie": 3,
+     "ripetizioni": "8 per lato",
+     "recuperoSec": 45,
+     "intensita": "lento",
+     "alternativa": "Ab rollout",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Ab rollout",
+      "Plank con tocco della spalla",
+      "Hollow hold",
+      "Crunch al cavo in ginocchio"
+     ],
+     "tipo": "controllo",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-estensione"
+    },
+    {
+     "id": "b10",
+     "nome": "Lancio della palla medica sopra la testa al muro",
+     "nomeEN": "Overhead med ball throw",
+     "serie": 3,
+     "ripetizioni": "6",
+     "recuperoSec": 60,
+     "intensita": "massima esplosività",
+     "alternativa": "Slam sopra la testa",
+     "contatti": 0,
+     "note": "il gesto della schiacciata e della battuta",
+     "alternative": [
+      "Slam sopra la testa",
+      "Lancio in avanti dal petto in ginocchio",
+      "Pullover esplosivo con elastico"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": 4,
+     "unita": "palla medica",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "catena anteriore esplosiva"
+    },
+    {
+     "id": "b11",
+     "nome": "Ab rollout con ruota o bilanciere",
+     "nomeEN": "Ab wheel rollout",
+     "serie": 3,
+     "ripetizioni": "6-10",
+     "recuperoSec": 60,
+     "intensita": "RIR 2",
+     "alternativa": "Body saw su avambracci",
+     "contatti": 0,
+     "note": "schiena neutra: fermati prima che si inarchi",
+     "alternative": [
+      "Body saw su avambracci",
+      "Rollout con fitball",
+      "Plank con avambracci su panca, 30 s"
+     ],
+     "tipo": "controllo",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-estensione"
+    }
+   ]
+  },
+  "C": {
+   "nome": "Total body leggero",
+   "durataMin": 60,
+   "esercizi": [
+    {
+     "id": "c1",
+     "nome": "Saltelli laterali sulla linea",
+     "nomeEN": "Lateral line hops",
+     "serie": 3,
+     "ripetizioni": "8 per lato",
+     "recuperoSec": 60,
+     "intensita": "rapidi",
+     "alternativa": "A-skip",
+     "contatti": 16,
+     "note": "",
+     "alternative": [
+      "A-skip",
+      "Skater hops",
+      "Scaletta di agilità",
+      "Saltelli su ostacolini bassi"
+     ],
+     "tipo": "esplosivo",
+     "progr": "esplosivo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0
+    },
+    {
+     "id": "c2",
+     "nome": "Swing con kettlebell",
+     "nomeEN": "Kettlebell swing",
+     "serie": 4,
+     "ripetizioni": "12",
+     "recuperoSec": 60,
+     "intensita": "RPE 7",
+     "alternativa": "Hip thrust 3 x 10",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Hip thrust 3 x 10",
+      "Swing con manubrio",
+      "Pull-through al cavo",
+      "Clean con KB"
+     ],
+     "tipo": "esplosivo",
+     "progr": "carico",
+     "kgInizio": 20,
+     "unita": "kettlebell",
+     "incremento": 4
+    },
+    {
+     "id": "c3a",
+     "nome": "Goblet squat con kettlebell",
+     "nomeEN": "KB goblet squat",
+     "serie": 3,
+     "ripetizioni": "10",
+     "recuperoSec": 0,
+     "intensita": "RIR 3",
+     "alternativa": "Leg press",
+     "contatti": 0,
+     "note": "circuito 1, 90 s tra i giri",
+     "alternative": [
+      "Leg press",
+      "Squat con manubri",
+      "Box squat"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 20,
+     "unita": "kettlebell",
+     "incremento": 4
+    },
+    {
+     "id": "c3b",
+     "nome": "Piegamenti",
+     "nomeEN": "Push-up",
+     "serie": 3,
+     "ripetizioni": "10-15",
+     "recuperoSec": 0,
+     "intensita": "RIR 2-3",
+     "alternativa": "Chest press",
+     "contatti": 0,
+     "note": "circuito 1",
+     "alternative": [
+      "Chest press",
+      "Piegamenti con piedi rialzati",
+      "Dip alle parallele",
+      "Panca con manubri leggera"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0
+    },
+    {
+     "id": "c3c",
+     "nome": "Rematore inverso",
+     "nomeEN": "Inverted row",
+     "serie": 3,
+     "ripetizioni": "10",
+     "recuperoSec": 90,
+     "intensita": "RIR 2",
+     "alternativa": "Lat machine presa stretta",
+     "contatti": 0,
+     "note": "circuito 1",
+     "alternative": [
+      "Lat machine presa stretta",
+      "Pulley basso",
+      "Rematore agli anelli o TRX"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0
+    },
+    {
+     "id": "c4a",
+     "nome": "Affondi in camminata",
+     "nomeEN": "Walking lunge",
+     "serie": 3,
+     "ripetizioni": "8 per gamba",
+     "recuperoSec": 0,
+     "intensita": "RIR 3",
+     "alternativa": "Step-up",
+     "contatti": 0,
+     "note": "circuito 2, 90 s tra i giri",
+     "alternative": [
+      "Step-up",
+      "Affondo indietro",
+      "Affondo laterale",
+      "Split squat"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 12,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "c4b",
+     "nome": "Alzate laterali",
+     "nomeEN": "Lateral raise",
+     "serie": 3,
+     "ripetizioni": "15",
+     "recuperoSec": 0,
+     "intensita": "RIR 1-2",
+     "alternativa": "Alzate laterali al cavo",
+     "contatti": 0,
+     "note": "circuito 2",
+     "alternative": [
+      "Alzate laterali al cavo",
+      "Alzate laterali alla macchina",
+      "Y-raise su panca inclinata"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 7,
+     "unita": "per manubrio",
+     "incremento": 1
+    },
+    {
+     "id": "c4c",
+     "nome": "Copenhagen plank",
+     "nomeEN": "Copenhagen plank",
+     "serie": 3,
+     "ripetizioni": "20 s per lato",
+     "recuperoSec": 90,
+     "intensita": "controllato",
+     "alternativa": "Plank laterale",
+     "contatti": 0,
+     "note": "circuito 2",
+     "alternative": [
+      "Plank laterale",
+      "Adductor machine leggera",
+      "Copenhagen plank con ginocchio appoggiato"
+     ],
+     "tipo": "controllo",
+     "progr": "tempo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "funzione": "adduttori e anti-flessione laterale"
+    },
+    {
+     "id": "c5",
+     "nome": "Clean & press kettlebell alternati",
+     "nomeEN": "KB clean and press",
+     "serie": 6,
+     "ripetizioni": "30 s on / 30 s off",
+     "recuperoSec": 30,
+     "intensita": "RPE 7-8",
+     "alternativa": "Vogatore 6 x 30 s",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Vogatore 6 x 30 s",
+      "Thruster con manubri",
+      "Burpee",
+      "Air bike 6 x 30 s"
+     ],
+     "tipo": "condizionamento",
+     "progr": "carico",
+     "kgInizio": 12,
+     "unita": "kettlebell",
+     "incremento": 4
+    },
+    {
+     "id": "c6",
+     "nome": "Woodchop al cavo dall'alto in basso",
+     "nomeEN": "High-to-low cable woodchop",
+     "serie": 3,
+     "ripetizioni": "10 per lato",
+     "recuperoSec": 45,
+     "intensita": "RIR 2, controllato",
+     "alternativa": "Woodchop con elastico",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Woodchop con elastico",
+      "Woodchop con palla medica",
+      "Rotazione al cavo da basso ad alto"
+     ],
+     "tipo": "controllo",
+     "progr": "carico",
+     "kgInizio": 15,
+     "unita": "cavo",
+     "incremento": 2.5,
+     "gruppo": "core",
+     "funzione": "rotazione controllata"
+    },
+    {
+     "id": "c7",
+     "nome": "Suitcase carry con kettlebell",
+     "nomeEN": "Suitcase carry",
+     "serie": 3,
+     "ripetizioni": "30 m per lato",
+     "recuperoSec": 45,
+     "intensita": "busto dritto, non piegarti",
+     "alternativa": "Suitcase carry con manubrio",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Suitcase carry con manubrio",
+      "Plank laterale 3 x 30 s",
+      "Marcia sul posto con KB in mano, 40 s"
+     ],
+     "tipo": "controllo",
+     "progr": "distanza",
+     "kgInizio": 20,
+     "unita": "un kettlebell",
+     "incremento": 4,
+     "gruppo": "core",
+     "funzione": "anti-flessione laterale"
+    },
+    {
+     "id": "c8",
+     "nome": "Plank su avambracci con tocco alternato",
+     "nomeEN": "Plank shoulder tap",
+     "serie": 3,
+     "ripetizioni": "30 s",
+     "recuperoSec": 30,
+     "intensita": "bacino fermo",
+     "alternativa": "Plank su avambracci classico",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Plank su avambracci classico",
+      "Dead bug",
+      "Hollow hold"
+     ],
+     "tipo": "controllo",
+     "progr": "tempo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-estensione e anti-rotazione"
+    }
+   ]
+  }
+ },
+ "ondaSettimanale": {
+  "1": "RIR 3",
+  "2": "RIR 2, +2,5/5 kg se pulito",
+  "3": "RIR 1-2",
+  "4": "scarico: metà serie, RIR 4, salti al 50%, test salto"
+ },
+ "blocchi": [
+  {
+   "n": 1,
+   "nome": "Base",
+   "inizio": "2026-12-07",
+   "fine": "2027-01-03",
+   "contattiA": 55,
+   "contattiC": 48,
+   "modifiche": {}
+  },
+  {
+   "n": 2,
+   "nome": "Forza",
+   "inizio": "2027-01-04",
+   "fine": "2027-01-31",
+   "contattiA": 64,
+   "contattiC": 48,
+   "modifiche": {
+    "a4": "5 x 4",
+    "a5": "4 x 5",
+    "+A": "Drop landing 3 x 3",
+    "b2": "4 x 5",
+    "b3": "zavorrate 4 x 5",
+    "c2": "5 x 10"
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Potenza",
+   "inizio": "2027-02-01",
+   "fine": "2027-02-28",
+   "contattiA": 75,
+   "contattiC": 54,
+   "modifiche": {
+    "a4": "4 x 3 + 3 squat jump (contrasto)",
+    "a1": "Depth jump 30 cm 3 x 4",
+    "a2": "Salto con rincorsa 3 passi 3 x 3",
+    "b2": "4 x 4",
+    "+B": "Med ball chest pass 3 x 5",
+    "c1": "Hops a una gamba 3 x 6 per lato"
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Potenza + definizione",
+   "inizio": "2027-03-01",
+   "fine": "2027-03-28",
+   "contattiA": 80,
+   "contattiC": 54,
+   "modifiche": {
+    "a4": "3 x 3",
+    "+A": "Jump squat manubri 10 kg 4 x 3",
+    "a1": "Depth jump 4 x 4",
+    "accessori": "+1 serie",
+    "c5": "8 minuti"
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Trasferimento",
+   "inizio": "2027-03-29",
+   "fine": "2027-04-25",
+   "contattiA": 70,
+   "contattiC": 40,
+   "modifiche": {
+    "a4": "3 x 3 a RIR 3",
+    "a2": "Salti con rincorsa 4 x 4",
+    "a1": "Depth jump 3 x 4",
+    "B": "volume -20%",
+    "C": "solo circuito 1 + reattività"
+   }
+  }
+ ],
+ "dopoAprile": "2 sedute a settimana: A ridotta + B",
+ "autoregolazione": [
+  "Dormito <6 h o gambe pesanti: togli 1 serie per esercizio e sali di 1 RIR",
+  "Dolore a ginocchio/tendine >3/10: niente salti, resto della seduta OK",
+  "Partita persa/spostata: rilancia il pianificatore del passo 1",
+  "Alcol la sera prima: niente seduta A, fai C o B"
+ ],
+ "log": {
+  "campi": [
+   "data",
+   "seduta",
+   "esercizioId",
+   "serie",
+   "ripetizioni",
+   "kg",
+   "rirPercepito",
+   "note"
+  ]
+ },
+ "tipiRipetizioni": {
+  "esplosivo": {
+   "nome": "Esplosive",
+   "testo": "Poche ripetizioni (3-6) alla massima velocità, recupero completo. Mai a fatica: appena il salto o il lancio rallenta, la serie è finita. Allenano il salto e lo scatto."
+  },
+  "forza": {
+   "nome": "Forza",
+   "testo": "Carico pesante, 3-6 ripetizioni, recupero di 2-3 minuti. Si sale di peso piano, settimana dopo settimana. Danno la base per saltare più in alto."
+  },
+  "ipertrofia": {
+   "nome": "Massa muscolare",
+   "testo": "8-15 ripetizioni controllate (2 secondi in discesa), recupero di 60-90 secondi, si arriva vicino alla fatica (RIR 1-2). Costruiscono muscolo e definizione."
+  },
+  "controllo": {
+   "nome": "Controllo e core",
+   "testo": "Lente e precise, contano la tecnica e la stabilità, non il peso. Proteggono schiena, spalle, ginocchia e caviglie."
+  },
+  "condizionamento": {
+   "nome": "Condizionamento",
+   "testo": "A tempo o a distanza, con ritmo sostenuto. Allenano il fiato e la resistenza tra uno scambio e l'altro."
+  }
+ },
+ "progressione": [
+  "RIR = ripetizioni che ti restano in canna a fine serie. RIR 2 vuol dire che ne avresti fatte ancora 2 con buona tecnica.",
+  "Prima volta: parti dal peso consigliato e fai una serie di prova. Se ti restano più di 4 ripetizioni sali di uno scatto, se ne resta meno di 1 scendi.",
+  "Se chiudi tutte le serie con tutte le ripetizioni e il RIR richiesto, la volta dopo sali di uno scatto (2,5 kg bilanciere e macchine, 2 kg manubri, 4 kg kettlebell).",
+  "Se in una o più serie non chiudi le ripetizioni, ripeti lo stesso peso. Se succede due volte di fila, scendi del 5-10%.",
+  "Esercizi a corpo libero: aggiungi 1-2 ripetizioni per serie; quando arrivi in cima all'intervallo passa alla versione più difficile o aggiungi zavorra.",
+  "Esplosivi: non si aumenta il peso. Si alza il box di 5 cm o si allunga il salto quando atterri morbido e controllato in tutte le ripetizioni."
+ ],
+ "core": {
+  "perche": "Nel beach volley il core trasmette la forza delle gambe alla schiacciata e alla battuta, e tiene stabile il busto negli atterraggi e nei cambi di direzione sulla sabbia.",
+  "funzioni": {
+   "anti-estensione": "non lasciare che la schiena si inarchi (plank, rollout, dead bug)",
+   "anti-rotazione": "resistere a una forza che ti fa ruotare (Pallof press, tocchi in plank)",
+   "anti-flessione laterale": "non piegarti di lato (plank laterale, suitcase carry)",
+   "rotazione": "ruotare con forza e controllo partendo dalle anche (woodchop, lanci rotazionali)"
+  }
+ }
+}

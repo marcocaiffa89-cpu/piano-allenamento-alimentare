@@ -1,0 +1,40 @@
+{
+  "versione": "1.0",
+  "aggiornato": "2026-12-07",
+  "giorni": ["lun", "mar", "mer", "gio", "ven", "sab", "dom"],
+  "tipiGiornata": {
+    "riposo":         { "kcal": 2200, "proteine": 155, "carboidrati": 225, "grassi": 75 },
+    "palestra":       { "kcal": 2400, "proteine": 155, "carboidrati": 290, "grassi": 70 },
+    "sport":          { "kcal": 2600, "proteine": 155, "carboidrati": 350, "grassi": 65 },
+    "partita":        { "kcal": 2700, "proteine": 155, "carboidrati": 375, "grassi": 65 },
+    "palestraSport":  { "kcal": 2900, "proteine": 160, "carboidrati": 420, "grassi": 65 }
+  },
+  "costanti": { "fibraMin": 30, "acquaBaseL": 2.5, "pasti": 4, "proteinePerPasto": [30, 40] },
+  "sedute": {
+    "A": { "nome": "Gambe pesanti + salti", "intensita": "alta", "gambe": true },
+    "B": { "nome": "Parte superiore", "intensita": "media", "gambe": false },
+    "C": { "nome": "Total body leggero", "intensita": "bassa-media", "gambe": true }
+  },
+  "eventi": {
+    "beachAllenamento": { "giorno": "ven", "fisso": true },
+    "partita": { "giorniPossibili": ["mar", "dom"], "opzionale": true },
+    "calcetto": { "giorniPossibili": ["lun", "mar", "mer", "gio"], "opzionale": true }
+  },
+  "regoleFisse": [
+    "nessuna palestra nel giorno della partita",
+    "A e C solo in giorni senza sport",
+    "A e C non il giorno prima della partita",
+    "A non il giorno prima del calcetto",
+    "A e C non in giorni consecutivi (settimana ciclica)",
+    "almeno 1 giorno senza palestra né sport"
+  ],
+  "penalita": {
+    "B_con_sport": 3,
+    "A_giorno_dopo_partita_o_calcetto": 2,
+    "A_giorno_prima_beachAllenamento": 2,
+    "C_giorno_prima_calcetto_o_beachAllenamento": 1,
+    "per_giorno_attivo_oltre_3_consecutivi": 2,
+    "palestra_in_giorni_consecutivi": 1
+  },
+  "classificazioneGiorno": "partita se c'è la partita; palestraSport se seduta + calcetto/beach; palestra se solo seduta; sport se solo calcetto/beach; altrimenti riposo"
+}
