@@ -11,8 +11,8 @@
   "background_color": "#f3f5fa",
   "theme_color": "#1a3fd6",
   "icons": [
-    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icone/stacco-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/stacco-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/stacco-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

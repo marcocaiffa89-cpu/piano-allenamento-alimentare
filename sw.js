@@ -1,11 +1,11 @@
 // Service worker: rende la web app disponibile offline.
 // build.py aggiorna VERSIONE a ogni build: il telefono scarica la nuova versione alla prossima apertura.
-const VERSIONE = '3420bcfe55';
-const CACHE = 'piano-' + VERSIONE;
+const VERSIONE = '5ae01343a1';
+const CACHE = 'piano-stacco-' + VERSIONE;
 const FILE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'menu.js', 'pianifica.js', 'manifest.webmanifest', 'pwa.js', 'font/font.css',
   'font/barlow-400.woff2', 'font/barlow-500.woff2', 'font/barlow-600.woff2', 'font/barlow-700.woff2',
   'font/barlow-condensed-600.woff2', 'font/barlow-condensed-700.woff2',
-  'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png'];
+  'icone/stacco-32.png', 'icone/stacco-192.png', 'icone/stacco-512.png', 'icone/stacco-maskable-512.png', 'icone/stacco-apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
