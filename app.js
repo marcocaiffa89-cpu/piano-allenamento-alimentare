@@ -273,6 +273,13 @@ function bloccoTxt(b) {
   if (!b) return null;
   return `Blocco ${b.n} · ${esc(b.nome)} · settimana ${b.sett} di 4 · ${esc(SCHEDA.ondaSettimanale[b.sett])}`;
 }
+// Anello del giorno: proteine, carboidrati e grassi in proporzione alle calorie, totale al centro.
+function anello(g) {
+  const k = [g.proteine * 4, g.carboidrati * 4, g.grassi * 9], tot = k.reduce((a, b) => a + b, 0) || 1, C = 2 * Math.PI * 50, gap = 4;
+  const col = ['#fff', '#ff8a70', '#9fb2ff']; let off = 0;
+  const arc = k.map((v, i) => { const l = Math.max(0, v / tot * C - gap); const a = `<circle cx="60" cy="60" r="50" fill="none" stroke="${col[i]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${l.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`; off += v / tot * C; return a; }).join('');
+  return `<div class="ring" role="img" aria-label="${g.kcal} kcal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/>${arc}</svg><div><b>${g.kcal}</b><span>kcal</span></div></div>`;
+}
 const V = {};
 V.giorno = c => {
   const g = c.p.giorni[ui.g], m = c.menu[ui.g], d = addD(parse(ui.wk), ui.g), b = bloccoDi(d);
@@ -282,8 +289,8 @@ V.giorno = c => {
   <div class="two"><div>
   <section class="hero t-${g.tipo}">
     <div class="row" style="justify-content:space-between"><h2>${NOMIG[ui.g]} ${d.getDate()} ${MESIL[d.getMonth()]}</h2><span class="tipo">${TIPI[g.tipo]}</span></div>
-    <div class="big num">${g.kcal} <small>kcal</small></div>
-    <div class="macro"><div><b>${g.proteine} g</b><span class="mut">proteine</span></div><div><b>${g.carboidrati} g</b><span class="mut">carboidrati</span></div><div><b>${g.grassi} g</b><span class="mut">grassi</span></div><div><b>${acqua} L</b><span class="mut">acqua</span></div></div>
+    <div class="anello">${anello(g)}
+    <div class="macro"><div><i style="background:#fff"></i><span>Proteine</span><b class="num">${g.proteine} g</b></div><div><i style="background:#ff8a70"></i><span>Carboidrati</span><b class="num">${g.carboidrati} g</b></div><div><i style="background:#9fb2ff"></i><span>Grassi</span><b class="num">${g.grassi} g</b></div><div><i style="background:#7fd6ff;border-radius:2px"></i><span>Acqua</span><b class="num">${acqua} L</b></div></div></div>
     ${g.eventi.length ? `<div class="ev">${g.eventi.map(e => `<span>${esc(orarioEv(e))}</span>`).join('')}</div>` : ''}
   </section>
   <section class="card">

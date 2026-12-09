@@ -1,4 +1,4 @@
-# Piano allenamento e pasti
+# Salto · allenamento e pasti
 
 Web app personale (PWA): settimana di allenamento, scheda palestra con diario dei carichi, menu, lista della spesa. Nessun server: i dati che inserisci restano nel browser del telefono (localStorage) e funziona anche offline.
 
