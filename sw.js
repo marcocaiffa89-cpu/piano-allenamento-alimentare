@@ -1,8 +1,10 @@
 // Service worker: rende la web app disponibile offline.
 // build.py aggiorna VERSIONE a ogni build: il telefono scarica la nuova versione alla prossima apertura.
-const VERSIONE = 'f0fa9e1e5f';
+const VERSIONE = '0fac9e781f';
 const CACHE = 'piano-' + VERSIONE;
-const FILE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'menu.js', 'pianifica.js', 'manifest.webmanifest',
+const FILE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'menu.js', 'pianifica.js', 'manifest.webmanifest', 'pwa.js', 'font/font.css',
+  'font/barlow-400.woff2', 'font/barlow-500.woff2', 'font/barlow-600.woff2', 'font/barlow-700.woff2',
+  'font/barlow-condensed-600.woff2', 'font/barlow-condensed-700.woff2',
   'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,17 +20,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Font di Google: dalla cache se ci sono, altrimenti dalla rete e poi in cache.
-  if (url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com') {
-    e.respondWith(caches.open('piano-font').then(async c => {
-      const hit = await c.match(req);
-      if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok || res.type === 'opaque') c.put(req, res.clone());
-      return res;
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return;
   // File dell'app: prima la cache (veloce e offline), la nuova versione arriva col nuovo service worker.
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() =>

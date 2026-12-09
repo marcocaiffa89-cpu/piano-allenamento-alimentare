@@ -30,8 +30,20 @@ const PRINCIPALI = ['a4', 'a5', 'a1', 'b2', 'b3', 'b4', 'c2'];
 
 // ---------- Stato ----------
 const KEY = 'piano-marco-v1';
+// Sicurezza: ripulisce i dati letti dal browser, da un backup incollato o dalla sincronizzazione.
+// Toglie i caratteri che potrebbero iniettare HTML e le chiavi che alterano i prototipi degli oggetti.
+const VIETATE = new Set(['__proto__', 'constructor', 'prototype']);
+const pulisci = (x, p = 0) => {
+  if (p > 10) return null;
+  if (typeof x === 'string') return x.replace(/[<>"`]/g, '').slice(0, 500);
+  if (typeof x === 'number') return Number.isFinite(x) ? x : 0;
+  if (typeof x === 'boolean' || x === null) return x;
+  if (Array.isArray(x)) return x.slice(0, 5000).map(v => pulisci(v, p + 1));
+  if (typeof x === 'object') { const o = {}; for (const k of Object.keys(x)) { const kk = pulisci(k); if (!VIETATE.has(k) && !VIETATE.has(kk)) o[kk] = pulisci(x[k], p + 1); } return o; }
+  return null;
+};
 const vuoto = () => ({ v: 1, settimane: {}, log: {}, ultima: { calcetto: null, partita: null }, test: [], tAltro: 0, orari: { palestra: '18:30', calcetto: '21:00' }, varianti: {} });
-let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { const x = Object.assign(vuoto(), s); x.orari = Object.assign(vuoto().orari, s.orari); return x; } } catch (e) {} return vuoto(); })();
+let S = (() => { try { const s = pulisci(JSON.parse(localStorage.getItem(KEY))); if (s && s.v === 1) { const x = Object.assign(vuoto(), s); x.orari = Object.assign(vuoto().orari, s.orari); return x; } } catch (e) {} return vuoto(); })();
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const sett = wk => S.settimane[wk] || (S.settimane[wk] = { calcetto: S.ultima.calcetto, partita: S.ultima.partita, scelte: {}, spesa: {}, drink: [], t: 0 });
 
@@ -67,7 +79,7 @@ async function flush() {
 }
 function unisci(docs) {
   const rem = {};
-  for (const d of docs) { const x = d.data(); if (x) rem[d.id] = x; }
+  for (const d of docs) { const x = pulisci(d.data()); if (x && !VIETATE.has(d.id)) rem[d.id] = x; }
   const ri = rem.impostazioni || {};
   for (const [wk, r] of Object.entries(ri.settimane || {})) { const l = S.settimane[wk]; if (!l || (r.t || 0) > (l.t || 0)) S.settimane[wk] = clone(r); }
   if ((ri.tAltro || 0) > (S.tAltro || 0)) { S.ultima = clone(ri.ultima || S.ultima); S.test = clone(ri.test || []); S.orari = Object.assign(vuoto().orari, clone(ri.orari || {})); S.varianti = clone(ri.varianti || {}); S.tAltro = ri.tAltro; }
@@ -329,7 +341,7 @@ V.palestra = c => {
       <div class="cons">${tr ? `<span class="tipor tr-${e.tipo}">${esc(tr.nome)}</span>` : ''}<b>Oggi: ${cs.testo}</b><span class="sm mut">${cs.perche}</span></div>
       ${e.nomeEN ? `<div class="en">${esc(e.nomeEN)}</div>` : ''}
       <p class="sm" style="margin:6px 0">${[/RIR|RPE/.test(e.intensita || '') ? '' : e.intensita, e.recuperoSec ? `recupero ${e.recuperoSec} s` : '', e.contatti ? `${e.contatti} contatti` : '', e.note].filter(Boolean).map(esc).join(' · ')}</p>
-      <div class="row vid"><a class="lnk" href="${yt(e.nome + ' esecuzione corretta')}" target="_blank" rel="noopener">Video: come si fa</a>${e.nomeEN ? `<a class="lnk" href="${yt(e.nomeEN + ' proper form')}" target="_blank" rel="noopener">Video in inglese</a>` : ''}</div>
+      <div class="row vid"><a class="lnk" href="${yt(e.nome + ' esecuzione corretta')}" target="_blank" rel="noopener noreferrer">Video: come si fa</a>${e.nomeEN ? `<a class="lnk" href="${yt(e.nomeEN + ' proper form')}" target="_blank" rel="noopener noreferrer">Video in inglese</a>` : ''}</div>
       ${e.alternative ? `<label class="var"><span class="sm mut">Esercizio da fare</span><select data-variante="${esc(e.id)}" aria-label="Variante di ${esc(e.orig)}"><option value="0">${esc(e.orig)} (scheda)</option>${e.alternative.map((a, i) => `<option value="${i + 1}"${e.var === i + 1 ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>` : ''}
       ${e.funzione ? `<span class="tag core">Core · ${esc(e.funzione)}</span> ` : ''}${e.mod ? `<span class="tag">Blocco ${b.n}: ${esc(e.mod)}</span>` : ''}${e.nuovo ? '<span class="tag">Nuovo in questo blocco</span>' : ''}
       ${pv ? `<p class="prev">Ultima volta (${fmtD(parse(pv.d))}${pv.e.nome && pv.e.nome !== e.nome ? ', ' + esc(pv.e.nome) : ''}): ${esc(serieTxt(pv.e.s))}</p>` : ''}
@@ -348,7 +360,7 @@ V.palestra = c => {
   ${note.map(n => `<div class="nota">${esc(n)}</div>`).join('')}
   ${g.tipo === 'partita' && sid !== 'P' ? '<div class="nota">Oggi c\'è la partita: niente palestra.</div>' : ''}
   <details><summary>Come scegliere peso e ripetizioni</summary>${Object.values(SCHEDA.tipiRipetizioni).map(t => `<p><b>${esc(t.nome)}.</b> ${esc(t.testo)}</p>`).join('')}<ul class="ing">${SCHEDA.progressione.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Core.</b> ${esc(SCHEDA.core.perche)}</p><ul class="ing">${Object.entries(SCHEDA.core.funzioni).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul><p class="sm mut">Il peso consigliato si aggiorna da solo con quello che scrivi nel diario. Se la tecnica peggiora, scendi di peso anche se il consiglio dice di salire.</p></details>
-  ${sid !== 'P' ? `<details><summary>Riscaldamento · ${SCHEDA.riscaldamento.durataMin} minuti</summary><ul class="ing">${risc.map(e => `<li><a class="lnk-in" href="${yt((e.nomeEN || e.nome) + ' exercise')}" target="_blank" rel="noopener">${esc(e.nome)}</a> · ${e.serie > 1 ? e.serie + ' × ' : ''}${esc(e.ripetizioni)}${e.intensita ? ' · ' + esc(e.intensita) : ''}</li>`).join('')}</ul></details>` : ''}
+  ${sid !== 'P' ? `<details><summary>Riscaldamento · ${SCHEDA.riscaldamento.durataMin} minuti</summary><ul class="ing">${risc.map(e => `<li><a class="lnk-in" href="${yt((e.nomeEN || e.nome) + ' exercise')}" target="_blank" rel="noopener noreferrer">${esc(e.nome)}</a> · ${e.serie > 1 ? e.serie + ' × ' : ''}${esc(e.ripetizioni)}${e.intensita ? ' · ' + esc(e.intensita) : ''}</li>`).join('')}</ul></details>` : ''}
   ${es.map((e, i) => (e.gruppo === 'core' && (!es[i - 1] || es[i - 1].gruppo !== 'core') ? `<h3 class="sez">Core</h3><p class="sm mut" style="margin-top:2px">${esc(SCHEDA.core.perche)}</p>` : '') + card(e)).join('')}
   <details><summary>Quando adattare la seduta</summary><ul class="ing">${SCHEDA.autoregolazione.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
   <p class="sm mut">Le serie si salvano mentre scrivi. Il numero grigio è quello dell'ultima volta.</p>`;
@@ -365,7 +377,7 @@ V.pasti = c => {
     <select data-scelta="${k}" aria-label="Opzione per ${SLOTN[k]}">${PASTI.pasti[k].map(o => `<option value="${esc(o.id)}"${o.id === p.id ? ' selected' : ''}>${esc(o.id)} · ${esc(o.nome)}${o.fuori ? ' (fuori casa)' : ''}</option>`).join('')}</select>
     <ul class="ing">${p.righe.map(r => `<li>${esc(r.nome)} <span class="q">${qty(r)}</span>${r.extraRiposo ? ' <span class="mut sm">(extra giorno di riposo)</span>' : ''}</li>`).join('')}</ul>
     <p class="sm mut" style="margin:0">${esc(p.prep)}</p>
-    ${(() => { const o = PASTI.pasti[k].find(x => x.id === p.id) || {}, r = o.ricetta; return r ? `<details class="ric"><summary>Ricetta e procedimento</summary><p class="sm mut">Tempo: ${esc(r.tempo)} · dosi per una persona, già calcolate per oggi</p><ul class="ing">${p.righe.map(x => `<li>${esc(x.nome)} <span class="q">${qty(x)}</span></li>`).join('')}</ul><ol class="passi">${r.passi.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${o.video ? `<a class="lnk" href="${yt(o.video)}" target="_blank" rel="noopener">Video della ricetta su YouTube</a>` : ''}</details>` : ''; })()}</section>`; }).join('')}
+    ${(() => { const o = PASTI.pasti[k].find(x => x.id === p.id) || {}, r = o.ricetta; return r ? `<details class="ric"><summary>Ricetta e procedimento</summary><p class="sm mut">Tempo: ${esc(r.tempo)} · dosi per una persona, già calcolate per oggi</p><ul class="ing">${p.righe.map(x => `<li>${esc(x.nome)} <span class="q">${qty(x)}</span></li>`).join('')}</ul><ol class="passi">${r.passi.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${o.video ? `<a class="lnk" href="${yt(o.video)}" target="_blank" rel="noopener noreferrer">Video della ricetta su YouTube</a>` : ''}</details>` : ''; })()}</section>`; }).join('')}
   </div><div>
   <section class="card"><h3>Totale del giorno</h3><div style="margin-top:10px">${barre(m.totale, m.obiettivo)}</div>
   <p class="sm mut">Le porzioni di pasta, riso, pane, patate e avena si ricalcolano da sole quando cambi opzione o tipo di giornata.</p>
@@ -484,7 +496,7 @@ document.addEventListener('click', ev => {
     case 'bk-copia': return copia(JSON.stringify(S), 'Backup copiato: salvalo in una nota o mandalo a te stesso via email.');
     case 'bk-scarica': return file(`backup-piano-${oggiK}.json`, JSON.stringify(S), 'application/json');
     case 'bk-import': {
-      let x; try { x = JSON.parse($('#bk-txt').value); } catch (e) { x = null; }
+      let x; try { x = pulisci(JSON.parse($('#bk-txt').value)); } catch (e) { x = null; }
       if (!x || x.v !== 1 || typeof x.log !== 'object') { msg('Il testo incollato non è un backup valido.'); return; }
       const txt = $('#bk-txt').value;
       if (!conferma('import')) { $('#bk-txt').value = txt; $('#bk-txt').closest('details').open = true; return; }

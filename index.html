@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Piano allenamento e pasti</title>
 <meta name="theme-color" content="#0b4f71">
@@ -13,9 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Piano">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Dashboard personale per pianificare la settimana di allenamento e alimentazione. Si scelgono i giorni di calcetto e partita e si ottengono calendario con calorie, scheda palestra a blocchi con diario dei carichi e timer di recupero, menu con porzioni calcolate e lista della spesa per reparto con spunte. Interfaccia mobile in blu oceano e sabbia, simile a un'app di allenamento.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="font/font.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,21 +48,6 @@
 <script src="pianifica.js"></script>
 <script src="menu.js"></script>
 <script src="app.js"></script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  const giaAttivo = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(r => {
-    r.addEventListener('updatefound', () => {
-      const n = r.installing;
-      n && n.addEventListener('statechange', () => {
-        if (n.state === 'activated' && giaAttivo) {
-          const b = document.getElementById('sync');
-          if (b) { b.textContent = 'Nuova versione pronta: tocca qui per aggiornare'; b.style.cursor = 'pointer'; b.onclick = () => location.reload(); }
-        }
-      });
-    });
-  }).catch(() => {});
-}
-</script>
+<script src="pwa.js"></script>
 </body>
 </html>
