@@ -1,5 +1,7 @@
 // Pianificatore settimana tipo (passo 1). Input: giorno calcetto e partita (indice 0=lun..6=dom, o null).
 // Prova tutte le 210 sistemazioni di A, B, C, scarta quelle che violano le regole fisse e tiene la penalità minima.
+// Le sedute con un giorno fisso (D: spalle e addominali leggera, giovedì) tengono quel giorno. A, B, C ci vanno solo se
+// nessun'altra sistemazione rispetta le regole: in quel caso la seduta fissa salta per quella settimana.
 function pianifica(cfg, calcetto, partita) {
   const sport = {}; // giorno -> Set di eventi
   const add = (d, e) => { if (d === null || d === undefined) return; (sport[d] = sport[d] || new Set()).add(e); };
@@ -7,6 +9,8 @@ function pianifica(cfg, calcetto, partita) {
   const has = (d, e) => !!(sport[(d + 7) % 7] && sport[(d + 7) % 7].has(e));
   const anySport = d => !!(sport[d] && sport[d].size);
   const P = cfg.penalita;
+  const fisse = {}; // giorno -> seduta fissa
+  for (const [k, v] of Object.entries(cfg.sedute)) if (v.giornoFisso) fisse[cfg.giorni.indexOf(v.giornoFisso)] = k;
   let best = null;
   for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) for (let c = 0; c < 7; c++) {
     if (a === b || a === c || b === c) continue;
@@ -15,6 +19,7 @@ function pianifica(cfg, calcetto, partita) {
     for (const [ds, s] of Object.entries(g)) {
       const d = +ds;
       if (has(d, 'PB')) ok = false;
+      if (fisse[d]) pen += P.seduta_nel_giorno_fisso; // solo se non c'è altra scelta: la seduta fissa salta
       if ((s === 'A' || s === 'C') && anySport(d)) ok = false;
       if ((s === 'A' || s === 'C') && has(d + 1, 'PB')) ok = false;
       if (s === 'A' && has(d + 1, 'CA')) ok = false;
@@ -25,7 +30,7 @@ function pianifica(cfg, calcetto, partita) {
       if (g[(d + 1) % 7]) pen += P.palestra_in_giorni_consecutivi;
     }
     if ([1, 6].includes(Math.abs(a - c))) ok = false;
-    const att = [...Array(7).keys()].map(d => !!g[d] || anySport(d));
+    const att = [...Array(7).keys()].map(d => !!g[d] || !!fisse[d] || anySport(d));
     if (att.every(x => x)) ok = false;
     if (!ok) continue;
     let run = 0, mx = 0;
@@ -35,9 +40,10 @@ function pianifica(cfg, calcetto, partita) {
   }
   if (!best) return null;
   const giorni = [...Array(7).keys()].map(d => {
-    const s = best.g[d] || null, ev = [...(sport[d] || [])];
+    const s = best.g[d] || null, ev = [...(sport[d] || [])], extra = fisse[d] && !s && !has(d, 'PB') ? fisse[d] : null;
     const tipo = ev.includes('PB') ? 'partita' : s && ev.length ? 'palestraSport' : s ? 'palestra' : ev.length ? 'sport' : 'riposo';
-    return { giorno: cfg.giorni[d], seduta: s, eventi: ev, tipo, ...cfg.tipiGiornata[tipo] };
+    // La seduta D è leggera (30 minuti): non cambia il tipo di giornata né le calorie.
+    return { giorno: cfg.giorni[d], seduta: s || extra, leggera: !s && !!extra, eventi: ev, tipo, ...cfg.tipiGiornata[tipo] };
   });
   const media = Math.round(giorni.reduce((t, x) => t + x.kcal, 0) / 7);
   return { penalita: best.pen, giorni, mediaKcal: media };

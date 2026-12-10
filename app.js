@@ -25,7 +25,7 @@ const EV = { BT: 'Allenamento beach', CA: 'Calcetto', PB: 'Partita beach' };
 const SLOTS = ['colazione', 'preSport', 'pranzo', 'spuntino', 'cena'];
 const SLOTN = { colazione: 'Colazione', preSport: 'Pre-sport', pranzo: 'Pranzo', spuntino: 'Spuntino', cena: 'Cena' };
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-const SEDN = { A: 'Seduta A', B: 'Seduta B', C: 'Seduta C', P: 'Prehab' };
+const SEDN = { A: 'Seduta A', B: 'Seduta B', C: 'Seduta C', D: 'Seduta D', P: 'Prehab' };
 const PRINCIPALI = ['a4', 'a5', 'a1', 'b2', 'b3', 'b4', 'c2'];
 
 // ---------- Stato ----------
@@ -229,8 +229,8 @@ function orariGiorno(g, s, conPre) {
   if (g.seduta) {
     let a = toMin(S.orari.palestra), nota = '';
     const sera = g.eventi.some(e => oraEv(e, s) >= 960);
-    if (sera && a >= 840) { a = 420; nota = ' (al mattino: almeno 6 ore prima dello sport)'; }
-    const b = a + DUR.G;
+    if (sera && a >= 840 && !g.leggera) { a = 420; nota = ' (al mattino: almeno 6 ore prima dello sport)'; }
+    const b = a + (g.leggera ? SCHEDA.sedute[g.seduta].durataMin + 10 : DUR.G);
     ev.push({ n: `Palestra · seduta ${g.seduta}${nota}`, a, b });
     if (a >= 960) { t.spuntino = a - 90; t.cena = Math.max(t.cena, b + 45); }
     else if (a >= 660) { t.spuntino = a - 75; t.pranzo = b + 30; t.spuntino = Math.min(t.spuntino, t.pranzo - 120); }
@@ -317,9 +317,10 @@ V.settimana = c => {
       ${s.calcetto != null ? `<label>Calcetto alle<input type="time" step="900" data-ora="calcetto" value="${esc(s.oraCalcetto || S.orari.calcetto)}"></label>` : ''}
       ${s.partita != null ? `<label>Partita alle<input type="time" step="900" data-ora="partita" value="${hh2(oraEv('PB', s))}"></label>` : ''}
     </div>
-    <p class="sm mut">L'allenamento di beach del venerdì è sempre incluso. Le sedute A, B e C si spostano da sole secondo le regole del passo 1. La scelta resta anche per le settimane successive finché non la cambi.</p>
+    <p class="sm mut">L'allenamento di beach del venerdì è sempre incluso. Le sedute A, B e C si spostano da sole secondo le regole del passo 1; la seduta D (spalle e addominali leggera) resta sempre il giovedì. La scelta resta anche per le settimane successive finché non la cambi.</p>
   </section>
   <section class="card"><ul class="lista">${c.p.giorni.map((g, i) => { const d = addD(mon, i); return `<li><button class="giornata t-${g.tipo}${ymd(d) === oggiK ? ' oggi' : ''}" data-act="vai-giorno" data-i="${i}"><span class="st"></span><span class="gd">${g.giorno}<small>${fmtD(d)}</small></span><span><b>${TIPI[g.tipo]}</b><br><span class="sm mut">${[g.seduta ? 'Seduta ' + g.seduta : '', ...g.eventi.map(e => EV[e])].filter(Boolean).join(' · ') || 'Recupero'}</span></span><span class="k">${g.kcal}</span></button></li>`; }).join('')}</ul>
+  ${c.p.giorni[3].seduta && c.p.giorni[3].seduta !== 'D' ? `<p class="nota">Questa settimana giovedì serve per la seduta ${c.p.giorni[3].seduta}: con queste partite non c'è altro posto. La seduta D salta, riprende la settimana prossima.</p>` : ''}
   <p class="sm mut" style="margin-bottom:0">Media della settimana: <b>${c.p.mediaKcal} kcal</b> al giorno.</p></section></div>`;
 };
 V.palestra = c => {
@@ -329,7 +330,7 @@ V.palestra = c => {
   es.forEach(e => { e.orig = e.nome; const vi = S.varianti[e.id]; if (vi && e.alternative && e.alternative[vi - 1]) { e.nome = e.alternative[vi - 1]; e.nomeEN = ''; e.var = vi; } });
   ultimiEs = Object.fromEntries(es.map(e => [e.id, e]));
   const L = S.log[dk] || { es: {} };
-  const risc = SCHEDA.riscaldamento.esercizi.filter(e => !(sid === 'A' && SCHEDA.sedute.A.saltaPogoRiscaldamento && e.id === 'r8'));
+  const risc = SCHEDA.riscaldamento.esercizi.filter(e => !(sid !== 'P' && SCHEDA.sedute[sid].saltaPogoRiscaldamento && e.id === 'r8'));
   const contatti = b && (sid === 'A' || sid === 'C') ? b['contatti' + sid] : null;
   const rir = '<option value=""></option>' + [0, 1, 2, 3, 4].map(n => `<option>${n}</option>`).join('');
   const card = e => {
@@ -358,12 +359,13 @@ V.palestra = c => {
     </article>`;
   };
   return `${chips(c)}
-  <div class="seg" role="group" aria-label="Seduta">${['A', 'B', 'C', 'P'].map(x => `<button data-act="seduta" data-s="${x}" aria-pressed="${x === sid}">${SEDN[x]}${x === g.seduta ? ' ·  oggi' : ''}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Seduta">${['A', 'B', 'C', 'D', 'P'].map(x => `<button data-act="seduta" data-s="${x}" aria-pressed="${x === sid}">${SEDN[x]}${x === g.seduta ? ' ·  oggi' : ''}</button>`).join('')}</div>
   <h2>${sid === 'P' ? 'Prehab a casa' : `${SEDN[sid]} · ${esc(SCHEDA.sedute[sid].nome)}`}</h2>
   <p class="mut">${NOMIG[ui.g]} ${fmtD(d)}${sid !== 'P' ? ` · circa ${SCHEDA.sedute[sid].durataMin + SCHEDA.riscaldamento.durataMin} minuti` : ''}${b && sid !== 'P' ? `<br>${bloccoTxt(b)}` : ''}${contatti ? ` · salti: circa ${contatti} contatti in totale` : ''}</p>
   ${sid !== 'P' ? '<div class="nota"><b>Cos\'è il RIR?</b> Vuol dire "ripetizioni in riserva": quante ripetizioni potresti ancora fare a fine serie, con buona tecnica. RIR 2 = ti fermi quando ne avresti ancora 2. RIR 0 = non ne faresti neanche una in più. Dopo ogni serie segna il tuo RIR: serve alla dashboard per consigliarti il peso.</div>' : ''}
   ${!b && sid !== 'P' ? `<div class="nota">Questa data è fuori dai blocchi (7 dicembre - 25 aprile). Dopo aprile: ${esc(SCHEDA.dopoAprile)}.</div>` : ''}
   ${b && b.sett === 4 && sid !== 'P' ? '<div class="nota">Settimana di scarico: serie già dimezzate, RIR 4, salti al 50%. A fine settimana fai il test del salto e segnalo nel Diario.</div>' : ''}
+  ${sid !== 'P' && SCHEDA.sedute[sid].perche ? `<div class="nota"><b>Perché è leggera.</b> ${esc(SCHEDA.sedute[sid].perche)}<ul class="ing">${(SCHEDA.sedute[sid].regole || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
   ${note.map(n => `<div class="nota">${esc(n)}</div>`).join('')}
   ${g.tipo === 'partita' && sid !== 'P' ? '<div class="nota">Oggi c\'è la partita: niente palestra.</div>' : ''}
   <details><summary>Come scegliere peso e ripetizioni</summary>${Object.values(SCHEDA.tipiRipetizioni).map(t => `<p><b>${esc(t.nome)}.</b> ${esc(t.testo)}</p>`).join('')}<ul class="ing">${SCHEDA.progressione.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Core.</b> ${esc(SCHEDA.core.perche)}</p><ul class="ing">${Object.entries(SCHEDA.core.funzioni).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul><p class="sm mut">Il peso consigliato si aggiorna da solo con quello che scrivi nel diario. Se la tecnica peggiora, scendi di peso anche se il consiglio dice di salire.</p></details>

@@ -1,6 +1,6 @@
 {
- "versione": "1.3",
- "aggiornato": "2026-12-09",
+ "versione": "1.4",
+ "aggiornato": "2026-12-10",
  "riscaldamento": {
   "durataMin": 12,
   "esercizi": [
@@ -996,6 +996,206 @@
      "funzione": "anti-estensione e anti-rotazione"
     }
    ]
+  },
+  "D": {
+   "nome": "Spalle e addominali leggera",
+   "durataMin": 30,
+   "saltaPogoRiscaldamento": true,
+   "giornoFisso": "gio",
+   "leggera": true,
+   "perche": "Seduta breve per spalle (deltoidi laterali e posteriori, cuffia dei rotatori) e addominali. Leggera perché il giorno dopo c'è l'allenamento di beach: si chiude ogni serie con 2-3 ripetizioni in riserva e si esce freschi.",
+   "regole": [
+    "Sempre di giovedì. Se giovedì c'è il calcetto va bene lo stesso: falla anche poche ore prima, è leggera.",
+    "Riscaldamento ridotto: salta i salti sul posto (pogo).",
+    "Se una settimana il pianificatore deve mettere A, B o C di giovedì, la seduta D salta.",
+    "Niente cedimento: le spalle devono arrivare fresche alla schiacciata del venerdì."
+   ],
+   "esercizi": [
+    {
+     "id": "d1",
+     "nome": "Alzate laterali con manubri",
+     "nomeEN": "Dumbbell lateral raise",
+     "serie": 3,
+     "ripetizioni": "15",
+     "recuperoSec": 45,
+     "intensita": "RIR 3",
+     "alternativa": "Alzate laterali al cavo",
+     "contatti": 0,
+     "note": "superserie con d2: niente slancio, gomiti morbidi",
+     "alternative": [
+      "Alzate laterali al cavo",
+      "Alzate laterali alla macchina",
+      "Alzate laterali con elastico"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 8,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "d2",
+     "nome": "Alzate posteriori su panca inclinata",
+     "nomeEN": "Chest-supported reverse fly",
+     "serie": 3,
+     "ripetizioni": "15",
+     "recuperoSec": 60,
+     "intensita": "RIR 3",
+     "alternativa": "Reverse fly alla macchina",
+     "contatti": 0,
+     "note": "superserie con d1, 60 s dopo la coppia",
+     "alternative": [
+      "Reverse fly alla macchina",
+      "Face pull al cavo",
+      "Band pull-apart con elastico"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 6,
+     "unita": "per manubrio",
+     "incremento": 2
+    },
+    {
+     "id": "d3",
+     "nome": "Rotazione esterna su un fianco con manubrio",
+     "nomeEN": "Side-lying dumbbell external rotation",
+     "serie": 2,
+     "ripetizioni": "15 per braccio",
+     "recuperoSec": 45,
+     "intensita": "RIR 3",
+     "alternativa": "Rotazione esterna al cavo",
+     "contatti": 0,
+     "note": "cuffia dei rotatori: lento, 2 s in discesa",
+     "alternative": [
+      "Rotazione esterna al cavo",
+      "Rotazione esterna con elastico",
+      "Rotazione esterna a 90° al cavo"
+     ],
+     "tipo": "controllo",
+     "progr": "carico",
+     "kgInizio": 4,
+     "unita": "manubrio",
+     "incremento": 1
+    },
+    {
+     "id": "d4",
+     "nome": "Landmine press a un braccio in ginocchio",
+     "nomeEN": "Half-kneeling landmine press",
+     "serie": 3,
+     "ripetizioni": "10 per braccio",
+     "recuperoSec": 60,
+     "intensita": "RIR 3",
+     "alternativa": "Arnold press seduto leggero",
+     "contatti": 0,
+     "note": "leggero: domani c'è il beach, niente serie dure sopra la testa",
+     "alternative": [
+      "Arnold press seduto leggero",
+      "Lento con manubri seduto leggero",
+      "Piegamenti pike"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 15,
+     "unita": "dischi sul bilanciere",
+     "incremento": 2.5
+    },
+    {
+     "id": "d5",
+     "nome": "Crunch al cavo in ginocchio",
+     "nomeEN": "Kneeling cable crunch",
+     "serie": 3,
+     "ripetizioni": "12",
+     "recuperoSec": 45,
+     "intensita": "RIR 2",
+     "alternativa": "Crunch alla macchina",
+     "contatti": 0,
+     "note": "superserie con d6",
+     "alternative": [
+      "Crunch alla macchina",
+      "Crunch a terra con disco",
+      "Crunch su fitball"
+     ],
+     "tipo": "ipertrofia",
+     "progr": "carico",
+     "kgInizio": 30,
+     "unita": "cavo",
+     "incremento": 2.5,
+     "gruppo": "core",
+     "funzione": "flessione del busto"
+    },
+    {
+     "id": "d6",
+     "nome": "Sollevamento gambe alla sbarra",
+     "nomeEN": "Hanging knee raise",
+     "serie": 3,
+     "ripetizioni": "10-12",
+     "recuperoSec": 60,
+     "intensita": "RIR 2",
+     "alternativa": "Sollevamento ginocchia allo schienale (captain's chair)",
+     "contatti": 0,
+     "note": "superserie con d5: bacino che si arrotola, niente oscillazioni",
+     "alternative": [
+      "Sollevamento ginocchia allo schienale (captain's chair)",
+      "Reverse crunch a terra",
+      "Sollevamento gambe su panca"
+     ],
+     "tipo": "controllo",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "flessione del busto e controllo del bacino"
+    },
+    {
+     "id": "d7",
+     "nome": "Plank laterale",
+     "nomeEN": "Side plank",
+     "serie": 2,
+     "ripetizioni": "30 s per lato",
+     "recuperoSec": 30,
+     "intensita": "fianchi alti",
+     "alternativa": "Plank laterale con ginocchio a terra",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Plank laterale con ginocchio a terra",
+      "Copenhagen plank breve",
+      "Suitcase carry"
+     ],
+     "tipo": "controllo",
+     "progr": "tempo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-flessione laterale"
+    },
+    {
+     "id": "d8",
+     "nome": "Hollow hold",
+     "nomeEN": "Hollow body hold",
+     "serie": 2,
+     "ripetizioni": "25 s",
+     "recuperoSec": 30,
+     "intensita": "zona lombare a terra",
+     "alternativa": "Dead bug",
+     "contatti": 0,
+     "note": "",
+     "alternative": [
+      "Dead bug",
+      "Plank su avambracci",
+      "Hollow hold a gambe piegate"
+     ],
+     "tipo": "controllo",
+     "progr": "tempo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "incremento": 0,
+     "gruppo": "core",
+     "funzione": "anti-estensione"
+    }
+   ]
   }
  },
  "ondaSettimanale": {
@@ -1132,7 +1332,8 @@
    "anti-estensione": "non lasciare che la schiena si inarchi (plank, rollout, dead bug)",
    "anti-rotazione": "resistere a una forza che ti fa ruotare (Pallof press, tocchi in plank)",
    "anti-flessione laterale": "non piegarti di lato (plank laterale, suitcase carry)",
-   "rotazione": "ruotare con forza e controllo partendo dalle anche (woodchop, lanci rotazionali)"
+   "rotazione": "ruotare con forza e controllo partendo dalle anche (woodchop, lanci rotazionali)",
+   "flessione del busto": "arrotolare il busto o il bacino con controllo (crunch al cavo, sollevamento gambe)"
   }
  }
 }
