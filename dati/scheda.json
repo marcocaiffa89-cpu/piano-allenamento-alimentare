@@ -1,5 +1,5 @@
 {
- "versione": "1.5",
+ "versione": "1.6",
  "aggiornato": "2026-12-10",
  "riscaldamento": {
   "durataMin": 12,
@@ -14,7 +14,18 @@
     "intensita": "ritmo che sale",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Ritmo che sale piano, respiro tranquillo",
+      "Sellino all'altezza dell'anca"
+     ],
+     "no": [
+      "Partire forte",
+      "Sellino troppo basso"
+     ]
+    },
+    "foto": "bicycling-stationary"
    },
    {
     "id": "r2",
@@ -26,7 +37,17 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Piede a una spanna dal muro, tallone a terra",
+      "Porta il ginocchio a toccare il muro sopra le dita"
+     ],
+     "no": [
+      "Alzare il tallone",
+      "Far cadere il ginocchio verso l'interno"
+     ]
+    }
    },
    {
     "id": "r3",
@@ -38,7 +59,18 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Affondo lungo, mano a terra vicino al piede davanti",
+      "Ruota il busto e porta il braccio verso il soffitto"
+     ],
+     "no": [
+      "Appoggiare il ginocchio dietro",
+      "Ruotare solo il braccio senza il busto"
+     ]
+    },
+    "foto": "worlds-greatest-stretch"
    },
    {
     "id": "r4",
@@ -50,7 +82,18 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Spingi con il tallone, sali fino a fare una linea spalle-anca-ginocchio",
+      "Bacino dritto, non inclinato"
+     ],
+     "no": [
+      "Inarcare la schiena in alto",
+      "Spingere con la punta del piede"
+     ]
+    },
+    "foto": "single-leg-glute-bridge"
    },
    {
     "id": "r5",
@@ -62,7 +105,18 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Mezzo squat, passi laterali corti",
+      "Ginocchia che spingono contro l'elastico"
+     ],
+     "no": [
+      "Ginocchia che si chiudono",
+      "Busto che oscilla a ogni passo"
+     ]
+    },
+    "foto": "monster-walk"
    },
    {
     "id": "r6",
@@ -74,7 +128,18 @@
     "intensita": "leggero",
     "alternativa": "Elastico",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Gomito al fianco, piegato a 90 gradi",
+      "Ruota verso l'esterno lento"
+     ],
+     "no": [
+      "Staccare il gomito",
+      "Ruotare il busto"
+     ]
+    },
+    "foto": "external-rotation-with-cable"
    },
    {
     "id": "r7",
@@ -86,7 +151,17 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 0,
-    "note": ""
+    "note": "",
+    "tecnica": {
+     "si": [
+      "Petto sulla panca, pollici in su",
+      "Spalle basse e lontane dalle orecchie"
+     ],
+     "no": [
+      "Alzare le spalle",
+      "Usare slancio"
+     ]
+    }
    },
    {
     "id": "r8",
@@ -98,7 +173,17 @@
     "intensita": "",
     "alternativa": "",
     "contatti": 30,
-    "note": "saltare nella seduta A"
+    "note": "saltare nella seduta A",
+    "tecnica": {
+     "si": [
+      "Saltelli piccoli sugli avampiedi",
+      "Ginocchia morbide, contatto breve"
+     ],
+     "no": [
+      "Atterrare sui talloni",
+      "Saltare troppo alto"
+     ]
+    }
    }
   ]
  },
@@ -159,7 +244,6 @@
     "unita": "corpo libero",
     "incremento": 0,
     "foto": "bodyweight-squat",
-    "schema": "squat",
     "tecnica": {
      "si": [
       "Schiena al muro, ginocchia a 90 gradi",
@@ -190,7 +274,17 @@
     "progr": "tempo",
     "kgInizio": null,
     "unita": "corpo libero",
-    "incremento": 0
+    "incremento": 0,
+    "tecnica": {
+     "si": [
+      "Bacino orizzontale, busto fermo",
+      "Ginocchio della gamba d'appoggio leggermente morbido"
+     ],
+     "no": [
+      "Far cadere il bacino dal lato della gamba alzata",
+      "Agitare le braccia"
+     ]
+    }
    },
    {
     "id": "p4",
@@ -211,7 +305,17 @@
     "progr": "tempo",
     "kgInizio": null,
     "unita": "corpo libero",
-    "incremento": 0
+    "incremento": 0,
+    "tecnica": {
+     "si": [
+      "Spalla sotto il corpo, gomito all'altezza della spalla",
+      "Spingi piano il polso verso terra, 30 secondi"
+     ],
+     "no": [
+      "Spingere forte fino al dolore",
+      "Ruotare il busto all'indietro"
+     ]
+    }
    }
   ]
  },
@@ -244,7 +348,6 @@
      "unita": "box 50 cm",
      "incremento": 0,
      "foto": "front-box-jump",
-     "schema": "atterraggio",
      "tecnica": {
       "si": [
        "Parti a mezzo squat e lancia le braccia in alto",
@@ -279,7 +382,6 @@
      "unita": "corpo libero",
      "incremento": 0,
      "foto": "standing-long-jump",
-     "schema": "atterraggio",
      "tecnica": {
       "si": [
        "Anche indietro, braccia dietro, poi spingi avanti e in alto",
@@ -347,7 +449,6 @@
      "unita": "bilanciere, peso totale",
      "incremento": 2.5,
      "foto": "barbell-full-squat",
-     "schema": "squat",
      "tecnica": {
       "si": [
        "Petto alto, bilanciere sopra il centro del piede",
@@ -383,7 +484,6 @@
      "unita": "bilanciere, peso totale",
      "incremento": 2.5,
      "foto": "romanian-deadlift",
-     "schema": "anca",
      "tecnica": {
       "si": [
        "Ginocchia morbide, spingi le anche indietro",
@@ -419,7 +519,6 @@
      "unita": "per manubrio",
      "incremento": 2,
      "foto": "split-squat-with-dumbbells",
-     "schema": "affondo",
      "tecnica": {
       "si": [
        "Piede davanti abbastanza lontano dalla panca",
@@ -977,7 +1076,6 @@
      "gruppo": "core",
      "funzione": "anti-estensione",
      "foto": "barbell-ab-rollout---on-knees",
-     "schema": "plank",
      "tecnica": {
       "si": [
        "Addominali contratti, bacino in retroversione",
@@ -1018,7 +1116,6 @@
      "unita": "corpo libero",
      "incremento": 0,
      "foto": "lateral-cone-hops",
-     "schema": "atterraggio",
      "tecnica": {
       "si": [
        "Saltelli bassi e veloci, sugli avampiedi",
@@ -1053,7 +1150,6 @@
      "unita": "kettlebell",
      "incremento": 4,
      "foto": "one-arm-kettlebell-swings",
-     "schema": "anca",
      "tecnica": {
       "si": [
        "Movimento di anca: spingi il sedere indietro, poi scatta in avanti",
@@ -1087,7 +1183,6 @@
      "unita": "kettlebell",
      "incremento": 4,
      "foto": "goblet-squat",
-     "schema": "squat",
      "tecnica": {
       "si": [
        "Kettlebell al petto, gomiti tra le ginocchia",
@@ -1122,7 +1217,6 @@
      "unita": "corpo libero",
      "incremento": 0,
      "foto": "pushups",
-     "schema": "plank",
      "tecnica": {
       "si": [
        "Corpo in linea dalla testa ai talloni",
@@ -1190,7 +1284,6 @@
      "unita": "per manubrio",
      "incremento": 2,
      "foto": "bodyweight-walking-lunge",
-     "schema": "affondo",
      "tecnica": {
       "si": [
        "Passo lungo, busto dritto",
@@ -1224,7 +1317,6 @@
      "unita": "per manubrio",
      "incremento": 1,
      "foto": "side-lateral-raise",
-     "schema": "alzate",
      "tecnica": {
       "si": [
        "Spalle basse, gomiti leggermente piegati",
@@ -1396,7 +1488,6 @@
      "gruppo": "core",
      "funzione": "anti-estensione e anti-rotazione",
      "foto": "plank",
-     "schema": "plank",
      "tecnica": {
       "si": [
        "Plank alto, piedi un po' larghi",
@@ -1446,7 +1537,6 @@
      "unita": "per manubrio",
      "incremento": 2,
      "foto": "side-lateral-raise",
-     "schema": "alzate",
      "tecnica": {
       "si": [
        "Spalle basse, gomiti morbidi",

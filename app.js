@@ -325,15 +325,15 @@ V.settimana = c => {
 };
 // Come si fa: foto animata (due pose che si alternano), omini giusto/sbagliato e punti da ricordare.
 // Se hai scelto una variante, foto e omini non valgono più e non si mostrano.
-function tecnica(e) {
+function tecnica(e, aperto = true) {
   if (e.var) return '';
   const foto = e.foto ? `<div class="foto" aria-label="Animazione: ${esc(e.orig || e.nome)}" role="img"><img src="anim/${esc(e.foto)}-0.webp" alt="" loading="lazy" width="240" height="160"><img class="f2" src="anim/${esc(e.foto)}-1.webp" alt="" loading="lazy" width="240" height="160"></div>` : '';
-  const om = e.schema && typeof OMINI !== 'undefined' ? OMINI.testo(e.schema) : null;
-  const omini = om ? `<div class="omini"><figure class="si">${OMINI.svg(e.schema, true)}<figcaption><b>Giusto</b> ${esc(om.si)}</figcaption></figure><figure class="no">${OMINI.svg(e.schema, false)}<figcaption><b>Sbagliato</b> ${esc(om.no)}</figcaption></figure></div>` : '';
+  const oid = e.oid || e.id, om = typeof OMINI !== 'undefined' ? OMINI.testo(oid) : null;
+  const omini = om ? `<div class="omini"><figure class="si">${OMINI.svg(oid, true)}<figcaption><b>Giusto</b> ${esc(om.si)}</figcaption></figure><figure class="no">${OMINI.svg(oid, false)}<figcaption><b>Sbagliato</b> ${esc(om.no)}</figcaption></figure></div>` : '';
   const t = e.tecnica;
   const liste = t ? `<div class="tec2"><div><b class="ok">Fai così</b><ul>${t.si.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b class="ko">Evita</b><ul>${t.no.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : '';
   if (!foto && !omini && !liste) return '';
-  return `${foto}<details class="tec"><summary>Giusto e sbagliato</summary>${omini}${liste}${foto ? `<p class="sm mut">${esc(SCHEDA.fotoFonte)}</p>` : ''}</details>`;
+  return `${aperto ? foto : ''}<details class="tec"${aperto ? ' open' : ''}><summary>${aperto ? 'Giusto e sbagliato' : 'Come si fa'}</summary>${aperto ? '' : foto}${omini}${liste}${foto ? `<p class="sm mut">${esc(SCHEDA.fotoFonte)}</p>` : ''}</details>`;
 }
 V.palestra = c => {
   const g = c.p.giorni[ui.g], d = addD(parse(ui.wk), ui.g), dk = ymd(d), b = bloccoDi(d);
@@ -382,7 +382,7 @@ V.palestra = c => {
   ${note.map(n => `<div class="nota">${esc(n)}</div>`).join('')}
   ${g.tipo === 'partita' && sid !== 'P' ? '<div class="nota">Oggi c\'è la partita: niente palestra.</div>' : ''}
   <details><summary>Come scegliere peso e ripetizioni</summary>${Object.values(SCHEDA.tipiRipetizioni).map(t => `<p><b>${esc(t.nome)}.</b> ${esc(t.testo)}</p>`).join('')}<ul class="ing">${SCHEDA.progressione.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Core.</b> ${esc(SCHEDA.core.perche)}</p><ul class="ing">${Object.entries(SCHEDA.core.funzioni).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul><p class="sm mut">Il peso consigliato si aggiorna da solo con quello che scrivi nel diario. Se la tecnica peggiora, scendi di peso anche se il consiglio dice di salire.</p></details>
-  ${sid !== 'P' ? `<details><summary>Riscaldamento · ${SCHEDA.riscaldamento.durataMin} minuti</summary><ul class="ing">${risc.map(e => `<li><a class="lnk-in" href="${yt((e.nomeEN || e.nome) + ' exercise')}" target="_blank" rel="noopener noreferrer">${esc(e.nome)}</a> · ${e.serie > 1 ? e.serie + ' × ' : ''}${esc(e.ripetizioni)}${e.intensita ? ' · ' + esc(e.intensita) : ''}</li>`).join('')}</ul></details>` : ''}
+  ${sid !== 'P' ? `<details><summary>Riscaldamento · ${SCHEDA.riscaldamento.durataMin} minuti</summary><ul class="ing">${risc.map(e => `<li class="rsc"><a class="lnk-in" href="${yt((e.nomeEN || e.nome) + ' exercise')}" target="_blank" rel="noopener noreferrer">${esc(e.nome)}</a> · ${e.serie > 1 ? e.serie + ' × ' : ''}${esc(e.ripetizioni)}${e.intensita ? ' · ' + esc(e.intensita) : ''}${tecnica(e, false)}</li>`).join('')}</ul></details>` : ''}
   ${es.map((e, i) => (e.gruppo === 'core' && (!es[i - 1] || es[i - 1].gruppo !== 'core') ? `<h3 class="sez">Core</h3><p class="sm mut" style="margin-top:2px">${esc(SCHEDA.core.perche)}</p>` : '') + card(e)).join('')}
   <details><summary>Quando adattare la seduta</summary><ul class="ing">${SCHEDA.autoregolazione.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
   <p class="sm mut">Le serie si salvano mentre scrivi. Il numero grigio è quello dell'ultima volta.</p>`;

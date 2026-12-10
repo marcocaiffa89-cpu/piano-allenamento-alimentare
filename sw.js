@@ -1,6 +1,6 @@
 // Service worker: rende la web app disponibile offline.
 // build.py aggiorna VERSIONE a ogni build: il telefono scarica la nuova versione alla prossima apertura.
-const VERSIONE = '9269dc6226';
+const VERSIONE = '8df2764aff';
 const CACHE = 'piano-stacco-' + VERSIONE;
 const FILE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'menu.js', 'anim.js', 'pianifica.js', 'manifest.webmanifest', 'pwa.js', 'font/font.css',
   'font/barlow-400.woff2', 'font/barlow-500.woff2', 'font/barlow-600.woff2', 'font/barlow-700.woff2',
