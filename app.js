@@ -323,6 +323,18 @@ V.settimana = c => {
   ${c.p.giorni[3].seduta && c.p.giorni[3].seduta !== 'D' ? `<p class="nota">Questa settimana giovedì serve per la seduta ${c.p.giorni[3].seduta}: con queste partite non c'è altro posto. La seduta D salta, riprende la settimana prossima.</p>` : ''}
   <p class="sm mut" style="margin-bottom:0">Media della settimana: <b>${c.p.mediaKcal} kcal</b> al giorno.</p></section></div>`;
 };
+// Come si fa: foto animata (due pose che si alternano), omini giusto/sbagliato e punti da ricordare.
+// Se hai scelto una variante, foto e omini non valgono più e non si mostrano.
+function tecnica(e) {
+  if (e.var) return '';
+  const foto = e.foto ? `<div class="foto" aria-label="Animazione: ${esc(e.orig || e.nome)}" role="img"><img src="anim/${esc(e.foto)}-0.webp" alt="" loading="lazy" width="240" height="160"><img class="f2" src="anim/${esc(e.foto)}-1.webp" alt="" loading="lazy" width="240" height="160"></div>` : '';
+  const om = e.schema && typeof OMINI !== 'undefined' ? OMINI.testo(e.schema) : null;
+  const omini = om ? `<div class="omini"><figure class="si">${OMINI.svg(e.schema, true)}<figcaption><b>Giusto</b> ${esc(om.si)}</figcaption></figure><figure class="no">${OMINI.svg(e.schema, false)}<figcaption><b>Sbagliato</b> ${esc(om.no)}</figcaption></figure></div>` : '';
+  const t = e.tecnica;
+  const liste = t ? `<div class="tec2"><div><b class="ok">Fai così</b><ul>${t.si.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b class="ko">Evita</b><ul>${t.no.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : '';
+  if (!foto && !omini && !liste) return '';
+  return `${foto}<details class="tec"><summary>Giusto e sbagliato</summary>${omini}${liste}${foto ? `<p class="sm mut">${esc(SCHEDA.fotoFonte)}</p>` : ''}</details>`;
+}
 V.palestra = c => {
   const g = c.p.giorni[ui.g], d = addD(parse(ui.wk), ui.g), dk = ymd(d), b = bloccoDi(d);
   const sid = ui.sed || g.seduta || 'A';
@@ -348,6 +360,7 @@ V.palestra = c => {
       <div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(e.nome)}</h3><span class="pres">${e.serie} × ${esc(e.ripetizioni)}</span></div>
       <div class="cons">${tr ? `<span class="tipor tr-${e.tipo}">${esc(tr.nome)}</span>` : ''}<b>Oggi: ${cs.testo}</b><span class="sm mut">${cs.perche}</span></div>
       ${e.nomeEN ? `<div class="en">${esc(e.nomeEN)}</div>` : ''}
+      ${tecnica(e)}
       <p class="sm" style="margin:6px 0">${[/RIR|RPE/.test(e.intensita || '') ? '' : e.intensita, e.recuperoSec ? `recupero ${e.recuperoSec} s` : '', e.contatti ? `${e.contatti} contatti` : '', e.note].filter(Boolean).map(esc).join(' · ')}</p>
       <div class="row vid"><a class="lnk" href="${yt(e.nome + ' esecuzione corretta')}" target="_blank" rel="noopener noreferrer">Video: come si fa</a>${e.nomeEN ? `<a class="lnk" href="${yt(e.nomeEN + ' proper form')}" target="_blank" rel="noopener noreferrer">Video in inglese</a>` : ''}</div>
       ${e.alternative ? `<label class="var"><span class="sm mut">Esercizio da fare</span><select data-variante="${esc(e.id)}" aria-label="Variante di ${esc(e.orig)}"><option value="0">${esc(e.orig)} (scheda)</option>${e.alternative.map((a, i) => `<option value="${i + 1}"${e.var === i + 1 ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>` : ''}

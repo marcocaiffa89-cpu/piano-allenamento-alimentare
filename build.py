@@ -17,7 +17,7 @@ def j(nome):
 
 # Versione = impronta dei file dell'app: se cambia qualcosa, il telefono scarica la nuova versione.
 h = hashlib.sha256()
-for f in ["index.html", "pwa.js", "style.css", "app.js", "data.js", "menu.js", "pianifica.js", "manifest.webmanifest", "font/font.css"]:
+for f in ["index.html", "pwa.js", "style.css", "app.js", "data.js", "menu.js", "anim.js", "pianifica.js", "manifest.webmanifest", "font/font.css"]:
     h.update((qui / f).read_bytes())
 sw = qui / "sw.js"
 sw.write_text(re.sub(r"const VERSIONE = '[^']*';", f"const VERSIONE = '{h.hexdigest()[:10]}';", sw.read_text(encoding="utf-8")), encoding="utf-8")
