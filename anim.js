@@ -301,6 +301,41 @@ const OMINI = (() => {
   E.p4 = { v: 'l', sc: 0.85, err: 'sL', tsi: "Spalla sotto il corpo, spingi piano l'avambraccio verso terra", tno: "Spingi forte e ruoti il busto all'indietro",
     si: [sl, { bL: { ua: 180, fa: 75 } }], no: [sl, { t: 70, bL: { ua: 180, fa: 95 } }] };
 
+  // ---------- Seduta B petto + bicipiti, seduta C schiena + spalle + tricipiti (dicembre 2026) ----------
+  E.pb1 = { v: 'l', at: [{ k: 'palla', j: 'wL', dopo: 1 }], err: 'kL', tsi: 'Carichi le gambe e lanci con tutto il corpo', tno: 'Gambe ferme: lanci solo con le braccia',
+    si: [{ p: [54, 84], t: 8, gL: [62, 136], gR: [44, 136], bL: [70, 54], ehL: 200 }, { p: [60, 74], t: 10, fL: 140, bL: [100, 46] }],
+    no: [{ p: [56, 76], t: 0, gL: [62, 136], gR: [46, 136], bL: [70, 54], ehL: 200 }, { t: -6, bL: [96, 50] }] };
+  E.pb2 = { v: 'l', at: [panca, { k: 'bil', j: 'wL', d: [0, 2], dopo: 1 }], err: 'p', tsi: 'Scapole strette, il bilanciere tocca il petto basso e risale', tno: 'Glutei che si staccano e rimbalzo sul petto',
+    si: [{ p: [40, 100], t: 90, gL: [20, 136], khL: 0, ehL: 225, fL: 90, bL: [70, 88] }, { bL: [72, 62] }], no: [{ p: [40, 100], t: 90, gL: [20, 136], khL: 0, ehL: 225, fL: 90, bL: [70, 88] }, { p: [42, 88], t: 103, bL: [74, 60] }] };
+  E.pb3 = { v: 'l', at: [{ k: 'panca', x: 18, y: 104, w: 40 }, { k: 'man', j: 'wL', dopo: 1 }], err: 'n', tsi: 'Schienale a 30 gradi, spingi dal petto alto', tno: 'Schienale troppo dritto: lavorano le spalle',
+    si: [{ p: [40, 100], t: 62, gL: [20, 136], khL: 0, ehL: 220, fL: 90, bL: [74, 78] }, { bL: [76, 46] }], no: [{ p: [40, 100], t: 25, gL: [20, 136], khL: 0, ehL: 220, fL: 90, bL: [64, 66] }, { bL: [62, 30] }] };
+  E.pb4 = { v: 'l', at: [{ k: 'sbarra', x1: 56, x2: 82, y: 68 }], err: 'sL', tsi: 'Busto in avanti, scendi finché le spalle arrivano ai gomiti', tno: 'Scendi troppo in basso e la spalla va in avanti',
+    si: [{ p: [56, 64], t: 20, gL: { th: 195, sh: 250 }, fL: 160, bL: [68, 68], ehL: 270 }, { p: [52, 78], t: 30 }],
+    no: [{ p: [56, 64], t: 20, gL: { th: 195, sh: 250 }, fL: 160, bL: [68, 68], ehL: 270 }, { p: [50, 90], t: 34, se: -5 }] };
+  E.pb5 = { v: 'f', at: [{ k: 'cavo', da: [6, 132], j: 'wL' }, { k: 'cavo', da: [114, 132], j: 'wR' }], err: 'sL', tsi: 'Gomiti fermi e un po\' piegati, le mani salgono fino al mento', tno: 'Spalle alle orecchie e slancio del busto',
+    si: [Object.assign({}, FR, { bL: [30, 98] }), { bL: [55, 52] }], no: [Object.assign({}, FR, { bL: [30, 98] }), { se: -7, t: -6, bL: [52, 40] }] };
+  E.pb6 = { v: 'l', at: [{ k: 'panca', x: 40, y: 104, w: 34 }, { k: 'man', j: 'wL', dopo: 1 }], err: 'eL', tsi: 'Braccia dietro il busto, gomiti fermi', tno: 'Gomiti che vanno in avanti',
+    si: [{ p: [58, 100], t: -38, gL: [88, 136], khL: 0, fL: 90, bL: { ua: 186, fa: 184 } }, { bL: { ua: 186, fa: 40 } }], no: [{ p: [58, 100], t: -38, gL: [88, 136], khL: 0, fL: 90, bL: { ua: 186, fa: 184 } }, { bL: { ua: 120, fa: 20 } }] };
+  E.pb7 = Object.assign({}, E.b7, { tsi: 'Palmi che si guardano, gomiti ai fianchi', tno: 'Dondoli con il busto per alzare il peso' });
+  E.pb8 = Object.assign({}, E.r1, { tsi: '30 secondi forte, 60 piano: recupero vero', tno: 'Sellino basso e ginocchia che salgono troppo' });
+  E.sc1 = { v: 'l', at: [{ k: 'man', j: 'wL', dopo: 1 }], err: 'kL', tsi: 'Piccolo piegamento, poi le gambe lanciano il manubrio in alto', tno: 'Piegamento troppo profondo: diventa uno squat',
+    si: [Object.assign({}, ST, { gL: [58, 136], bL: [64, 44], ehL: 170 }), { p: [57, 84] }, { p: [58, 72], fL: 140, bL: [60, 4] }],
+    no: [Object.assign({}, ST, { gL: [58, 136], bL: [64, 44], ehL: 170 }), { p: [50, 102], t: 22 }, { p: [58, 74], t: -12, cv: -6, bL: [54, 6] }] };
+  E.sc2 = { v: 'l', at: [{ k: 'panca', x: 30, y: 104, w: 30 }, { k: 'man', j: 'wL', dopo: 1 }], err: 'n', tsi: 'Petto sulla panca, tiri i gomiti verso le anche', tno: 'Petto che si stacca per dare slancio',
+    si: [{ p: [40, 96], t: 52, gL: [24, 136], fL: 90, bL: { ua: 180, fa: 180 } }, { bL: [62, 86], ehL: 0 }],
+    no: [{ p: [40, 96], t: 52, gL: [24, 136], fL: 90, bL: { ua: 180, fa: 180 } }, { t: 22, bL: [52, 70], ehL: 0 }] };
+  E.sc3 = { v: 'l', at: [{ k: 'cavo', da: [114, 10], j: 'wL' }], err: 'eL', tsi: 'Braccia quasi tese, porti la barra alle cosce', tno: 'Gomiti piegati: diventa un push-down',
+    si: [{ p: [52, 78], t: 18, gL: [60, 136], gR: [44, 136], bL: [94, 26] }, { bL: [68, 84] }],
+    no: [{ p: [52, 78], t: 18, gL: [60, 136], gR: [44, 136], bL: [94, 26] }, { bL: [72, 70], ehL: 250 }] };
+  E.sc4 = Object.assign({}, E.c4b, { at: [{ k: 'cavo', da: [110, 136], j: 'wL' }, { k: 'man', j: 'wR', dopo: 1 }], tsi: 'Sali fino alla spalla, spalle basse', tno: 'Spalle alle orecchie e slancio' });
+  E.sc5 = { v: 'l', at: [{ k: 'cavo', da: [10, 60], j: 'wL' }], err: 'eL', tsi: 'Gomiti vicini alla testa e fermi, stendi del tutto', tno: 'Gomiti che si aprono e scendono',
+    si: [{ p: [56, 80], t: 18, gL: [66, 136], gR: [44, 136], bL: [56, 30], ehL: 20 }, { bL: [92, 4] }],
+    no: [{ p: [56, 80], t: 18, gL: [66, 136], gR: [44, 136], bL: [56, 30], ehL: 20 }, { t: 4, cv: -5, bL: [96, 22] }] };
+  E.sc6 = { v: 'l', at: [{ k: 'cavo', da: [100, 6], j: 'wL' }], err: 'eL', tsi: 'Gomiti attaccati ai fianchi, stendi del tutto', tno: 'Gomiti che vanno avanti e indietro',
+    si: [Object.assign({}, ST, { t: 6, gL: [62, 136], gR: [50, 136], bL: [74, 58], ehL: 190 }), { bL: [64, 92] }],
+    no: [Object.assign({}, ST, { t: 6, gL: [62, 136], gR: [50, 136], bL: [82, 40], ehL: 120 }), { t: 16, bL: [66, 92] }] };
+  E.sc7 = Object.assign({}, E.c2, { tsi: 'Ritmo che tieni fino alla fine, swing di anca', tno: 'Swing che diventano squat quando arriva la fatica' });
+
   // ---------- Disegno e animazione ----------
   const cache = {};
   function frame(ex, id, giusto, k) {

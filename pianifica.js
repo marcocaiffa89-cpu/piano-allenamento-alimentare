@@ -1,4 +1,5 @@
-// Pianificatore settimana tipo (passo 1). Input: giorno calcetto e partita (indice 0=lun..6=dom, o null).
+// Pianificatore settimana tipo (passo 1). Dal 16/12/2026: A gambe, B petto + bicipiti, C schiena + spalle + tricipiti (C non carica più le gambe).
+// Input: giorno calcetto e partita (indice 0=lun..6=dom, o null).
 // Prova tutte le 210 sistemazioni di A, B, C, scarta quelle che violano le regole fisse e tiene la penalità minima.
 // Le sedute con un giorno fisso (D: spalle e addominali leggera, giovedì) tengono quel giorno. A, B, C ci vanno solo se
 // nessun'altra sistemazione rispetta le regole: in quel caso la seduta fissa salta per quella settimana.
@@ -20,16 +21,19 @@ function pianifica(cfg, calcetto, partita) {
       const d = +ds;
       if (has(d, 'PB')) ok = false;
       if (fisse[d]) pen += P.seduta_nel_giorno_fisso; // solo se non c'è altra scelta: la seduta fissa salta
-      if ((s === 'A' || s === 'C') && anySport(d)) ok = false;
-      if ((s === 'A' || s === 'C') && has(d + 1, 'PB')) ok = false;
+      if (s === 'A' && anySport(d)) ok = false;
+      if (s === 'A' && has(d + 1, 'PB')) ok = false;
+      if (s === 'C' && anySport(d)) pen += has(d, 'BT') ? P.C_con_beach : P.B_con_sport; // spalle fresche per la schiacciata
+      if (s === 'B' && has(d + 1, 'PB')) pen += P.B_giorno_prima_partita;
+      if (s === 'C' && has(d + 1, 'PB')) pen += P.C_giorno_prima_partita;
+      if (s === 'C' && fisse[(d + 1) % 7]) pen += P.C_giorno_prima_di_D;
       if (s === 'A' && has(d + 1, 'CA')) ok = false;
       if (s === 'B' && anySport(d)) pen += P.B_con_sport;
       if (s === 'A' && (has(d - 1, 'PB') || has(d - 1, 'CA'))) pen += P.A_giorno_dopo_partita_o_calcetto;
       if (s === 'A' && has(d + 1, 'BT')) pen += P.A_giorno_prima_beachAllenamento;
-      if (s === 'C' && (has(d + 1, 'CA') || has(d + 1, 'BT'))) pen += P.C_giorno_prima_calcetto_o_beachAllenamento;
+      if (s === 'C' && has(d + 1, 'BT')) pen += P.C_giorno_prima_calcetto_o_beachAllenamento;
       if (g[(d + 1) % 7]) pen += P.palestra_in_giorni_consecutivi;
     }
-    if ([1, 6].includes(Math.abs(a - c))) ok = false;
     const att = [...Array(7).keys()].map(d => !!g[d] || !!fisse[d] || anySport(d));
     if (att.every(x => x)) ok = false;
     if (!ok) continue;

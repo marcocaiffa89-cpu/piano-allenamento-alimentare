@@ -26,7 +26,7 @@ const SLOTS = ['colazione', 'preSport', 'pranzo', 'spuntino', 'cena'];
 const SLOTN = { colazione: 'Colazione', preSport: 'Pre-sport', pranzo: 'Pranzo', spuntino: 'Spuntino', cena: 'Cena' };
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const SEDN = { A: 'Seduta A', B: 'Seduta B', C: 'Seduta C', D: 'Seduta D', P: 'Prehab' };
-const PRINCIPALI = ['a4', 'a5', 'a1', 'b2', 'b3', 'b4', 'c2'];
+const PRINCIPALI = ['a4', 'pb2', 'b3', 'a5', 'pb3', 'sc2', 'a1'];
 
 // ---------- Stato ----------
 const KEY = 'piano-marco-v1';
@@ -42,7 +42,7 @@ const pulisci = (x, p = 0) => {
   if (typeof x === 'object') { const o = {}; for (const k of Object.keys(x)) { const kk = pulisci(k); if (!VIETATE.has(k) && !VIETATE.has(kk)) o[kk] = pulisci(x[k], p + 1); } return o; }
   return null;
 };
-const vuoto = () => ({ v: 1, settimane: {}, log: {}, ultima: { calcetto: null, partita: null }, test: [], tAltro: 0, orari: { palestra: '18:30', calcetto: '21:00' }, varianti: {} });
+const vuoto = () => ({ v: 1, settimane: {}, log: {}, ultima: { calcetto: null, partita: null }, test: [], tAltro: 0, orari: { palestra: '18:30', calcetto: '21:00' }, varianti: {}, stagione: 'auto' });
 let S = (() => { try { const s = pulisci(JSON.parse(localStorage.getItem(KEY))); if (s && s.v === 1) { const x = Object.assign(vuoto(), s); x.orari = Object.assign(vuoto().orari, s.orari); return x; } } catch (e) {} return vuoto(); })();
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const sett = wk => S.settimane[wk] || (S.settimane[wk] = { calcetto: S.ultima.calcetto, partita: S.ultima.partita, scelte: {}, spesa: {}, drink: [], t: 0 });
@@ -63,7 +63,7 @@ function touchAltro() { S.tAltro = Date.now(); sync.dirty.add('impostazioni'); }
 function touchLog(dk) { S.log[dk].t = Date.now(); sync.dirty.add('log-' + dk.slice(0, 7)); }
 function save() { saveLocal(); clearTimeout(sync.timer); sync.timer = setTimeout(flush, 1200); }
 function corpo(k) {
-  if (k === 'impostazioni') return { v: 1, settimane: S.settimane, ultima: S.ultima, test: S.test, orari: S.orari, varianti: S.varianti, tAltro: S.tAltro };
+  if (k === 'impostazioni') return { v: 1, settimane: S.settimane, ultima: S.ultima, test: S.test, orari: S.orari, varianti: S.varianti, stagione: S.stagione, tAltro: S.tAltro };
   const m = k.slice(4);
   return { v: 1, giorni: Object.fromEntries(Object.entries(S.log).filter(([d]) => d.startsWith(m))) };
 }
@@ -82,7 +82,7 @@ function unisci(docs) {
   for (const d of docs) { const x = pulisci(d.data()); if (x && !VIETATE.has(d.id)) rem[d.id] = x; }
   const ri = rem.impostazioni || {};
   for (const [wk, r] of Object.entries(ri.settimane || {})) { const l = S.settimane[wk]; if (!l || (r.t || 0) > (l.t || 0)) S.settimane[wk] = clone(r); }
-  if ((ri.tAltro || 0) > (S.tAltro || 0)) { S.ultima = clone(ri.ultima || S.ultima); S.test = clone(ri.test || []); S.orari = Object.assign(vuoto().orari, clone(ri.orari || {})); S.varianti = clone(ri.varianti || {}); S.tAltro = ri.tAltro; }
+  if ((ri.tAltro || 0) > (S.tAltro || 0)) { S.ultima = clone(ri.ultima || S.ultima); S.test = clone(ri.test || []); S.orari = Object.assign(vuoto().orari, clone(ri.orari || {})); S.varianti = clone(ri.varianti || {}); S.stagione = ri.stagione || 'auto'; S.tAltro = ri.tAltro; }
   for (const [k, x] of Object.entries(rem)) if (k.startsWith('log-'))
     for (const [dk, r] of Object.entries(x.giorni || {})) { const l = S.log[dk]; if (!l || (r.t || 0) > (l.t || 0)) S.log[dk] = clone(r); }
   const rs = ri.settimane || {};
@@ -120,28 +120,62 @@ function calc() {
 function bloccoDi(d) {
   for (const b of SCHEDA.blocchi) {
     const i = parse(b.inizio), f = parse(b.fine);
-    if (d >= i && d <= f) return Object.assign({}, b, { sett: Math.min(4, Math.floor(giorniTra(i, d) / 7) + 1) });
+    if (d < i || d > f) continue;
+    const k = Math.floor(giorniTra(i, d) / 7) + 1;
+    // Mesocicli: ogni settimana ha la sua prescrizione. Blocchi normali: onda 3+1 (settimana 4 = scarico).
+    if (b.settimane) {
+      const w = b.settimane[Math.min(k, b.settimane.length) - 1];
+      return Object.assign({}, b, { sett: w.n, k, tot: b.settimane.length, w, onda: w.onda, scarico: !!w.scarico });
+    }
+    const sett = Math.min(4, k);
+    return Object.assign({}, b, { sett, onda: ({ 1: 1, 2: 0, 3: -0.5, 4: 2 })[sett], scarico: sett === 4 });
   }
   return null;
 }
-function parseMod(v) { const m = String(v).match(/^(.*?)\s*(\d+)\s*x\s*(.+)$/); return m ? { nome: m[1].trim(), serie: +m[2], rip: m[3].trim() } : null; }
-function esercizi(sid, b) {
+// Stagione: automatica dal mese (Costruzione ottobre-febbraio, Definizione marzo-settembre) o scelta a mano.
+function stagioneDi(d) {
+  const k = S.stagione === 'costruzione' || S.stagione === 'definizione' ? S.stagione : SCHEDA.stagioni.definizione.mesi.includes(d.getMonth() + 1) ? 'definizione' : 'costruzione';
+  return Object.assign({ k, auto: !(S.stagione === 'costruzione' || S.stagione === 'definizione') }, SCHEDA.stagioni[k]);
+}
+function parseMod(v) {
+  const m = String(v).match(/^(.*?)\s*(\d+)\s*x\s*(.+)$/); if (!m) return null;
+  const p = m[3].match(/^(.*?)\s*@\s*(\d+(?:[.,]\d+)?)%\s*(.*)$/);
+  return { nome: m[1].trim(), serie: +m[2], rip: (p ? `${p[1]}${p[3] ? ' ' + p[3] : ''}` : m[3]).trim(), pct: p ? parseFloat(p[2].replace(',', '.')) : null };
+}
+// Applica una modifica ("4 x 5", "Step-up alto 3 x 8", "4 x 2+2 @78%") a un esercizio.
+function applica(e, v, etichetta) {
+  const m = parseMod(v); e.mod = v; e.modDa = etichetta;
+  if (!m) { if (e.progr === 'tempo') { e.serie = 1; e.ripetizioni = v; } return; }
+  e.serie = m.serie; e.ripetizioni = m.rip; e.pct = m.pct;
+  if (m.nome) { e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; if (/^[A-Z]/.test(m.nome)) { e.oid = '-'; e.foto = null; e.nomeEN = ''; } }
+}
+function esercizi(sid, b, st) {
   if (sid === 'P') return { es: SCHEDA.prehabCasa.esercizi.map(e => Object.assign({ ripBase: e.ripetizioni }, e)), note: [`${SCHEDA.prehabCasa.frequenzaSettimana} volte a settimana, a casa, nei giorni leggeri o di riposo.`] };
   const es = SCHEDA.sedute[sid].esercizi.map(e => Object.assign({ ripBase: e.ripetizioni }, e)), note = [];
+  const nuovo = (id, v, da) => { const m = parseMod(v) || {}; es.push({ id, nome: m.nome || v, nomeEN: '', serie: m.serie || 3, ripetizioni: m.rip || '', recuperoSec: 90, intensita: '', alternativa: '', contatti: 0, note: '', nuovo: da, tipo: 'esplosivo', progr: 'esplosivo' }); };
   if (b) {
-    for (const [k, v] of Object.entries(b.modifiche)) {
-      if (k === '+' + sid) {
-        const m = parseMod(v) || {};
-        es.push({ id: sid.toLowerCase() + 'x' + b.n, nome: m.nome || v, nomeEN: '', serie: m.serie || 3, ripetizioni: m.rip || '', recuperoSec: 90, intensita: '', alternativa: '', contatti: 0, note: '', nuovo: true, tipo: 'esplosivo', progr: 'esplosivo' });
-      } else if (k === sid) { note.push(`In questo blocco: ${v}.`); if (sid === 'C' && /solo circuito 1/.test(v)) for (let i = es.length - 1; i >= 0; i--) if (/^c4|^c5/.test(es[i].id)) es.splice(i, 1); }
+    for (const [k, v] of Object.entries(b.modifiche || {})) {
+      if (k === '+' + sid) nuovo(sid.toLowerCase() + 'x' + b.n, v, `Nuovo nel blocco ${b.n}`);
+      else if (k === sid) note.push(`In questo blocco: ${v}.`);
       else if (k === 'accessori') note.push(`Esercizi accessori: ${v}.`);
-      else {
-        const e = es.find(x => x.id === k); if (!e) continue;
-        const m = parseMod(v); e.mod = v;
-        if (m) { e.serie = m.serie; e.ripetizioni = m.rip; if (m.nome) e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; }
-      }
+      else { const e = es.find(x => x.id === k); if (e) applica(e, v, `Blocco ${b.n}`); }
     }
-    if (b.sett === 4) es.forEach(e => { e.serie = Math.max(1, Math.ceil(e.serie / 2)); });
+    if (b.w) for (const [k, v] of Object.entries(b.w.prescr || {})) { const e = es.find(x => x.id === k); if (e) applica(e, v, `Settimana ${b.sett}`); }
+    if (b.scarico) es.forEach(e => { e.serie = Math.max(1, Math.ceil(e.serie / 2)); });
+  }
+  // Stagione Definizione: una serie in meno sugli accessori delle gambe, finisher in più, superserie sugli accessori.
+  if (st && st.k === 'definizione') {
+    es.forEach(e => { if ((st.menoUnaSerie || []).includes(e.id) && e.serie > 2) e.serie -= 1; });
+    const ag = (st.aggiunte || {})[sid]; if (ag) es.push(Object.assign({ ripBase: ag.ripetizioni, stag: true }, ag));
+    for (const [x, y] of (st.superserie || {})[sid] || []) {
+      const i = es.findIndex(e => e.id === x), j = es.findIndex(e => e.id === y);
+      if (i < 0 || j < 0) continue;
+      const [e2] = es.splice(j, 1), ii = es.findIndex(e => e.id === x);
+      es.splice(ii + 1, 0, e2);
+      es[ii].super = { con: e2.nome, primo: true }; e2.super = { con: es[ii].nome, primo: false };
+      es[ii].recuperoSec = 0; e2.recuperoSec = st.recuperoSuperserie;
+      e2.serie = es[ii].serie = Math.max(es[ii].serie, e2.serie);
+    }
   }
   return { es, note };
 }
@@ -169,14 +203,16 @@ function rirTarget(e, b) {
   const m = String(e.intensita || '').match(/RIR\s*(\d)(?:\s*-\s*(\d))?/);
   const base = m ? (m[2] ? (+m[1] + +m[2]) / 2 : +m[1]) : /RPE\s*7/.test(e.intensita || '') ? 3 : 2;
   if (!b) return base;
-  return Math.max(0, Math.min(5, base + ({ 1: 1, 2: 0, 3: -0.5, 4: 2 })[b.sett]));
+  return Math.max(0, Math.min(5, base + (b.onda || 0)));
 }
 function consiglio(e, dk, b) {
   const rr = ripRange(e.ripetizioni), T = rirTarget(e, b), u = e.unita || '', st = STEP(u);
-  const rirTxt = `RIR ${num(T)}`, scarico = b && b.sett === 4;
+  const rirTxt = `RIR ${num(T)}`, scarico = b && b.scarico;
   if (e.progr === 'esplosivo') return { kg: null, testo: `${e.kgInizio ? `Palla da ${e.kgInizio} kg · ` : ''}massima velocità`, perche: 'Ogni ripetizione deve essere veloce come la prima: quando rallenti, la serie è finita. Non si aumenta il peso: alza il box di 5 cm o allunga il salto quando atterri morbido in tutte le ripetizioni.' };
+  if (e.tipo === 'condizionamento' && e.progr === 'tempo') return { kg: null, testo: `${esc(e.ripetizioni)}`, perche: 'Ritmo che tieni fino alla fine, tecnica pulita anche nell\'ultimo giro. Scrivi nella nota quanti giri hai chiuso o com\'è andata: serve per il confronto ai test.' };
   if (e.progr === 'tempo' || !rr) return { kg: null, testo: `${esc(e.ripetizioni)} · fermo e preciso`, perche: 'Quando è facile in tutte le serie, aggiungi 5-10 secondi o passa alla versione più difficile.' };
   const pv = ultimo(e.id, dk, e.nome);
+  if (e.pct && e.progr === 'carico') return percentuale(e, dk, T, u);
   if (/\d+\s*(s|min|m)\b/.test(e.ripetizioni) && e.progr === 'carico') {
     const fatti = pv ? pv.e.s.filter(x => kgN(x.kg) > 0) : [];
     const kg = fatti.length ? Math.max(...fatti.map(x => kgN(x.kg))) : e.kgInizio;
@@ -213,6 +249,25 @@ function consiglio(e, dk, b) {
   else perche = `Calcolato dalle serie dell'ultima volta (${fmtD(parse(pv.d))}).`;
   kg = arrot(Math.min(Math.max(kg, last * (scarico ? 0.8 : 0.85)), last + 2 * st), u);
   return { kg, rip: rr[0], testo: `${num(kg)} kg × ${rr[0]} · ${rirTxt}`, perche };
+}
+// Mesocicli: chili = percentuale del massimo stimato (e1RM) dalle ultime 3 sedute registrate di quell'esercizio.
+function massimoStimato(e, dk) {
+  let best = 0, n = 0, prima = dk;
+  while (n < 3) {
+    const pv = ultimo(e.id, prima, e.orig || e.nome); if (!pv) break;
+    for (const x of pv.e.s) if (kgN(x.kg) > 0 && +x.rip > 0) best = Math.max(best, e1(kgN(x.kg), +x.rip, x.rir !== '' && x.rir != null ? +x.rir : 2));
+    prima = pv.d; n++;
+  }
+  if (best) return { kg: best, da: 'serie' };
+  if (e.kgInizio) { const r0 = (ripRange(e.ripBase) || [5])[0]; return { kg: e1(e.kgInizio, r0, 2), da: 'stima' }; }
+  return null;
+}
+function percentuale(e, dk, T, u) {
+  const m = massimoStimato(e, dk), rr = ripRange(e.ripetizioni) || [3];
+  if (!m) return { kg: null, rip: rr[0], testo: `${e.pct}% del massimo · ${esc(e.ripetizioni)}`, perche: 'Prima volta: trova un peso che ti lascia 3 ripetizioni in canna, la prossima volta l\'app calcola il resto.' };
+  const kg = arrot(m.kg * e.pct / 100, u);
+  const grappolo = /\+/.test(e.ripetizioni) ? ' Serie a grappolo: fai le ripetizioni prima del +, appoggia 20 secondi, poi le altre. Scrivi il totale nelle ripetizioni.' : '';
+  return { kg, rip: rr[0], testo: `${num(kg)} kg · ${esc(e.ripetizioni)} · ${num(e.pct)}% del massimo`, perche: `Massimo stimato ${num(Math.round(m.kg))} kg ${m.da === 'serie' ? 'dalle serie che hai registrato' : 'dal peso di partenza della scheda'}. Deve restare veloce e pulito: se la ripetizione rallenta molto (grind), scendi di 2,5-5 kg.${grappolo}` };
 }
 const serieTxt = s => s.filter(x => x.kg || x.rip).map(x => `${x.kg ? num(x.kg) : '–'}×${x.rip || '–'}`).join(' · ');
 const pieno = L => L && L.es && Object.values(L.es).some(e => (e.s || []).some(x => x.kg || x.rip));
@@ -271,6 +326,7 @@ function orarioEv(e) {
 }
 function bloccoTxt(b) {
   if (!b) return null;
+  if (b.w) return `${esc(b.nome)} · settimana ${b.sett} (${b.k} di ${b.tot}) · ${esc(b.w.titolo)}`;
   return `Blocco ${b.n} · ${esc(b.nome)} · settimana ${b.sett} di 4 · ${esc(SCHEDA.ondaSettimanale[b.sett])}`;
 }
 // Anello del giorno: proteine, carboidrati e grassi in proporzione alle calorie, totale al centro.
@@ -317,12 +373,19 @@ V.settimana = c => {
       ${s.calcetto != null ? `<label>Calcetto alle<input type="time" step="900" data-ora="calcetto" value="${esc(s.oraCalcetto || S.orari.calcetto)}"></label>` : ''}
       ${s.partita != null ? `<label>Partita alle<input type="time" step="900" data-ora="partita" value="${hh2(oraEv('PB', s))}"></label>` : ''}
     </div>
-    <p class="sm mut">L'allenamento di beach del venerdì è sempre incluso. Le sedute A, B e C si spostano da sole secondo le regole del passo 1; la seduta D (spalle e addominali leggera) resta sempre il giovedì. La scelta resta anche per le settimane successive finché non la cambi.</p>
+    <p class="sm mut">L'allenamento di beach del venerdì è sempre incluso. Le sedute A, B e C si spostano da sole secondo le regole del passo 1; la seduta D (spalle e addominali leggera) resta sempre il giovedì. Le gambe pesanti (A) restano lontane dalle partite; B (petto e bicipiti) e C (schiena, spalle e tricipiti) possono stare anche nei giorni di sport. La scelta resta anche per le settimane successive finché non la cambi.</p>
   </section>
   <section class="card"><ul class="lista">${c.p.giorni.map((g, i) => { const d = addD(mon, i); return `<li><button class="giornata t-${g.tipo}${ymd(d) === oggiK ? ' oggi' : ''}" data-act="vai-giorno" data-i="${i}"><span class="st"></span><span class="gd">${g.giorno}<small>${fmtD(d)}</small></span><span><b>${TIPI[g.tipo]}</b><br><span class="sm mut">${[g.seduta ? 'Seduta ' + g.seduta : '', ...g.eventi.map(e => EV[e])].filter(Boolean).join(' · ') || 'Recupero'}</span></span><span class="k">${g.kcal}</span></button></li>`; }).join('')}</ul>
   ${c.p.giorni[3].seduta && c.p.giorni[3].seduta !== 'D' ? `<p class="nota">Questa settimana giovedì serve per la seduta ${c.p.giorni[3].seduta}: con queste partite non c'è altro posto. La seduta D salta, riprende la settimana prossima.</p>` : ''}
   <p class="sm mut" style="margin-bottom:0">Media della settimana: <b>${c.p.mediaKcal} kcal</b> al giorno.</p></section></div>`;
 };
+// Riquadro della stagione con la scelta automatica o manuale.
+function stagioneBox(st) {
+  const b = (v, l) => `<button data-act="stagione" data-v="${v}" aria-pressed="${(S.stagione || 'auto') === v}">${l}</button>`;
+  return `<div class="nota stag st-${st.k}"><b>Stagione: ${esc(st.nome)}</b>${st.auto ? ' (automatica)' : ' (scelta da te)'}. ${esc(st.testo)}
+    ${st.regole ? `<details><summary>Cosa cambia</summary><ul class="ing">${st.regole.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+    <div class="seg" role="group" aria-label="Stagione"><span>Modalità</span>${b('auto', 'Automatica')}${b('costruzione', 'Costruzione')}${b('definizione', 'Definizione')}</div></div>`;
+}
 // Come si fa: foto animata (due pose che si alternano), omini giusto/sbagliato e punti da ricordare.
 // Se hai scelto una variante, foto e omini non valgono più e non si mostrano.
 function tecnica(e, aperto = true) {
@@ -338,12 +401,12 @@ function tecnica(e, aperto = true) {
 V.palestra = c => {
   const g = c.p.giorni[ui.g], d = addD(parse(ui.wk), ui.g), dk = ymd(d), b = bloccoDi(d);
   const sid = ui.sed || g.seduta || 'A';
-  const { es, note } = esercizi(sid, sid === 'P' ? null : b);
+  const st = stagioneDi(d), { es, note } = esercizi(sid, sid === 'P' ? null : b, sid === 'P' ? null : st);
   es.forEach(e => { e.orig = e.nome; const vi = S.varianti[e.id]; if (vi && e.alternative && e.alternative[vi - 1]) { e.nome = e.alternative[vi - 1]; e.nomeEN = ''; e.var = vi; } });
   ultimiEs = Object.fromEntries(es.map(e => [e.id, e]));
   const L = S.log[dk] || { es: {} };
   const risc = SCHEDA.riscaldamento.esercizi.filter(e => !(sid !== 'P' && SCHEDA.sedute[sid].saltaPogoRiscaldamento && e.id === 'r8'));
-  const contatti = b && (sid === 'A' || sid === 'C') ? b['contatti' + sid] : null;
+  const contatti = b && sid === 'A' ? Math.round(((b.w && b.w.contattiA) || b.contattiA) * (b.scarico && !(b.w && b.w.contattiA) ? 0.5 : 1)) : null;
   const rir = '<option value=""></option>' + [0, 1, 2, 3, 4].map(n => `<option>${n}</option>`).join('');
   const card = e => {
     const E = (L.es || {})[e.id] || { s: [], note: '' }, pv = ultimo(e.id, dk), cs = consiglio(e, dk, sid === 'P' ? null : b), tr = SCHEDA.tipiRipetizioni[e.tipo];
@@ -356,7 +419,7 @@ V.palestra = c => {
         <label><input inputmode="numeric" data-log="rip" ${at} value="${esc(v.rip || '')}" placeholder="${esc(cs.rip || p.rip || '')}" aria-label="Ripetizioni serie ${i + 1}"><small>rip</small></label>
         <label><select data-log="rir" ${at} aria-label="RIR serie ${i + 1}">${rir.replace(`<option>${v.rir}</option>`, `<option selected>${v.rir}</option>`)}</select><small title="Ripetizioni in riserva: quante ne avresti ancora a fine serie">RIR</small></label></div>`;
     }
-    return `<article class="card es${e.nuovo ? ' nuovo' : ''}">
+    return `<article class="card es${e.nuovo ? ' nuovo' : ''}${e.super ? ' ss' + (e.super.primo ? ' ss1' : ' ss2') : ''}">
       <div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(e.nome)}</h3><span class="pres">${e.serie} × ${esc(e.ripetizioni)}</span></div>
       <div class="cons">${tr ? `<span class="tipor tr-${e.tipo}">${esc(tr.nome)}</span>` : ''}<b>Oggi: ${cs.testo}</b><span class="sm mut">${cs.perche}</span></div>
       ${e.nomeEN ? `<div class="en">${esc(e.nomeEN)}</div>` : ''}
@@ -364,7 +427,8 @@ V.palestra = c => {
       <p class="sm" style="margin:6px 0">${[/RIR|RPE/.test(e.intensita || '') ? '' : e.intensita, e.recuperoSec ? `recupero ${e.recuperoSec} s` : '', e.contatti ? `${e.contatti} contatti` : '', e.note].filter(Boolean).map(esc).join(' · ')}</p>
       <div class="row vid"><a class="lnk" href="${yt(e.nome + ' esecuzione corretta')}" target="_blank" rel="noopener noreferrer">Video: come si fa</a>${e.nomeEN ? `<a class="lnk" href="${yt(e.nomeEN + ' proper form')}" target="_blank" rel="noopener noreferrer">Video in inglese</a>` : ''}</div>
       ${e.alternative ? `<label class="var"><span class="sm mut">Esercizio da fare</span><select data-variante="${esc(e.id)}" aria-label="Variante di ${esc(e.orig)}"><option value="0">${esc(e.orig)} (scheda)</option>${e.alternative.map((a, i) => `<option value="${i + 1}"${e.var === i + 1 ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>` : ''}
-      ${e.funzione ? `<span class="tag core">Core · ${esc(e.funzione)}</span> ` : ''}${e.mod ? `<span class="tag">Blocco ${b.n}: ${esc(e.mod)}</span>` : ''}${e.nuovo ? '<span class="tag">Nuovo in questo blocco</span>' : ''}
+      ${e.fascio ? `<span class="tag fascio">${esc(e.fascio)}</span> ` : ''}${e.funzione ? `<span class="tag core">${e.funzione === 'condizionamento' ? 'Finisher' : 'Core · ' + esc(e.funzione)}</span> ` : ''}${e.mod ? `<span class="tag">${esc(e.modDa)}: ${esc(e.mod)}</span> ` : ''}${e.nuovo ? `<span class="tag">${esc(e.nuovo)}</span> ` : ''}${e.stag ? '<span class="tag">Solo in Definizione</span>' : ''}
+      ${e.super ? `<p class="super">${e.super.primo ? `<b>Superserie</b> con ${esc(e.super.con)}: finita la serie passa subito all'altro esercizio.` : `<b>Superserie</b> con ${esc(e.super.con)}: dopo questa serie recupera ${e.recuperoSec} secondi e ricomincia.`}</p>` : ''}
       ${pv ? `<p class="prev">Ultima volta (${fmtD(parse(pv.d))}${pv.e.nome && pv.e.nome !== e.nome ? ', ' + esc(pv.e.nome) : ''}): ${esc(serieTxt(pv.e.s))}</p>` : ''}
       ${righe}
       <div class="row" style="margin-top:8px">${e.recuperoSec ? `<button class="mini" data-act="timer" data-s="${e.recuperoSec}">Avvia recupero ${e.recuperoSec} s</button>` : ''}
@@ -376,9 +440,12 @@ V.palestra = c => {
   <h2>${sid === 'P' ? 'Prehab a casa' : `${SEDN[sid]} · ${esc(SCHEDA.sedute[sid].nome)}`}</h2>
   <p class="mut">${NOMIG[ui.g]} ${fmtD(d)}${sid !== 'P' ? ` · circa ${SCHEDA.sedute[sid].durataMin + SCHEDA.riscaldamento.durataMin} minuti` : ''}${b && sid !== 'P' ? `<br>${bloccoTxt(b)}` : ''}${contatti ? ` · salti: circa ${contatti} contatti in totale` : ''}</p>
   ${sid !== 'P' ? '<div class="nota"><b>Cos\'è il RIR?</b> Vuol dire "ripetizioni in riserva": quante ripetizioni potresti ancora fare a fine serie, con buona tecnica. RIR 2 = ti fermi quando ne avresti ancora 2. RIR 0 = non ne faresti neanche una in più. Dopo ogni serie segna il tuo RIR: serve alla dashboard per consigliarti il peso.</div>' : ''}
-  ${!b && sid !== 'P' ? `<div class="nota">Questa data è fuori dai blocchi (7 dicembre - 25 aprile). Dopo aprile: ${esc(SCHEDA.dopoAprile)}.</div>` : ''}
-  ${b && b.sett === 4 && sid !== 'P' ? '<div class="nota">Settimana di scarico: serie già dimezzate, RIR 4, salti al 50%. A fine settimana fai il test del salto e segnalo nel Diario.</div>' : ''}
-  ${sid !== 'P' && SCHEDA.sedute[sid].perche ? `<div class="nota"><b>Perché è leggera.</b> ${esc(SCHEDA.sedute[sid].perche)}<ul class="ing">${(SCHEDA.sedute[sid].regole || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  ${!b && sid !== 'P' ? `<div class="nota">Questa data è fuori dai blocchi della scheda (7 dicembre 2026 - ${esc(SCHEDA.fineBlocchi)}): ${esc(SCHEDA.dopoAprile)}.</div>` : ''}
+  ${sid !== 'P' ? stagioneBox(st) : ''}
+  ${b && b.w && sid !== 'P' && b.obiettivo ? `<details class="meso"><summary>${esc(b.nome)}: come funziona</summary><p>${esc(b.obiettivo)}</p><ul class="ing">${SCHEDA.mesocicli.principi.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="sm mut">${esc(SCHEDA.mesocicli.rpe)} ${esc(SCHEDA.mesocicli.nonUsati)}</p><p class="sm mut">Fonte: ${esc(SCHEDA.mesocicli.fonte)}.</p></details>` : ''}
+  ${b && b.scarico && sid !== 'P' ? `<div class="nota">Settimana di scarico: serie già dimezzate, carichi più bassi, salti ridotti.${b.w ? '' : ' A fine settimana fai il test del salto e segnalo nel Diario.'}</div>` : ''}
+  ${b && b.w && b.w.test && sid !== 'P' ? `<div class="nota"><b>Settimana di test.</b> ${esc(b.w.test)}</div>` : ''}
+  ${sid !== 'P' && SCHEDA.sedute[sid].perche ? (SCHEDA.sedute[sid].leggera ? `<div class="nota"><b>Perché è leggera.</b> ${esc(SCHEDA.sedute[sid].perche)}<ul class="ing">${(SCHEDA.sedute[sid].regole || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : `<details><summary>Perché è fatta così</summary><p>${esc(SCHEDA.sedute[sid].perche)}</p></details>`) : ''}
   ${note.map(n => `<div class="nota">${esc(n)}</div>`).join('')}
   ${g.tipo === 'partita' && sid !== 'P' ? '<div class="nota">Oggi c\'è la partita: niente palestra.</div>' : ''}
   <details><summary>Come scegliere peso e ripetizioni</summary>${Object.values(SCHEDA.tipiRipetizioni).map(t => `<p><b>${esc(t.nome)}.</b> ${esc(t.testo)}</p>`).join('')}<ul class="ing">${SCHEDA.progressione.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Core.</b> ${esc(SCHEDA.core.perche)}</p><ul class="ing">${Object.entries(SCHEDA.core.funzioni).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul><p class="sm mut">Il peso consigliato si aggiorna da solo con quello che scrivi nel diario. Se la tecnica peggiora, scendi di peso anche se il consiglio dice di salire.</p></details>
@@ -501,6 +568,7 @@ document.addEventListener('click', ev => {
     case 'tab': return vai(t.dataset.t);
     case 'apri-seduta': ui.sed = t.dataset.s; return vai('palestra');
     case 'seduta': ui.sed = t.dataset.s; break;
+    case 'stagione': S.stagione = t.dataset.v; touchAltro(); save(); break;
     case 'vai-data': { const d = parse(t.dataset.d); setWk(lunedi(d)); ui.g = (d.getDay() + 6) % 7; const e = Object.values(S.log[t.dataset.d].es)[0]; ui.sed = e && e.sed || null; return vai('palestra'); }
     case 'imp': { const k = t.dataset.k, v = t.dataset.v === 'null' ? null : +t.dataset.v; c()[k] = v; S.ultima[k] = v; touchWeek(ui.wk); touchAltro(); save(); break; }
     case 'reset-scelte': { const g = calc().p.giorni[ui.g].giorno; delete c().scelte[g]; touchWeek(ui.wk); save(); break; }

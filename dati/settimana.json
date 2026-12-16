@@ -1,6 +1,6 @@
 {
-  "versione": "1.1",
-  "aggiornato": "2026-12-10",
+  "versione": "1.2",
+  "aggiornato": "2026-12-16",
   "giorni": [
     "lun",
     "mar",
@@ -58,14 +58,14 @@
       "gambe": true
     },
     "B": {
-      "nome": "Parte superiore",
+      "nome": "Petto + bicipiti",
       "intensita": "media",
       "gambe": false
     },
     "C": {
-      "nome": "Total body leggero",
-      "intensita": "bassa-media",
-      "gambe": true
+      "nome": "Schiena + spalle + tricipiti",
+      "intensita": "media",
+      "gambe": false
     },
     "D": {
       "nome": "Spalle e addominali leggera",
@@ -99,10 +99,9 @@
   },
   "regoleFisse": [
     "nessuna palestra nel giorno della partita",
-    "A e C solo in giorni senza sport",
-    "A e C non il giorno prima della partita",
+    "A solo in giorni senza sport",
+    "A non il giorno prima della partita",
     "A non il giorno prima del calcetto",
-    "A e C non in giorni consecutivi (settimana ciclica)",
     "almeno 1 giorno senza palestra né sport",
     "giovedì seduta D (spalle e addominali leggera); A, B o C di giovedì solo se nessun'altra settimana è possibile, e allora D salta"
   ],
@@ -113,7 +112,11 @@
     "C_giorno_prima_calcetto_o_beachAllenamento": 1,
     "per_giorno_attivo_oltre_3_consecutivi": 2,
     "palestra_in_giorni_consecutivi": 1,
-    "seduta_nel_giorno_fisso": 50
+    "seduta_nel_giorno_fisso": 50,
+    "C_giorno_prima_di_D": 2,
+    "C_con_beach": 5,
+    "B_giorno_prima_partita": 1,
+    "C_giorno_prima_partita": 3
   },
   "classificazioneGiorno": "partita se c'è la partita; palestraSport se seduta + calcetto/beach; palestra se solo seduta; sport se solo calcetto/beach; altrimenti riposo"
 }
