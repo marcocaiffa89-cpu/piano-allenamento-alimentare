@@ -521,6 +521,7 @@ V.diario = c => {
     <div class="row"><input type="date" id="test-d" value="${dk}" aria-label="Data del test" style="flex:1 1 150px"><input id="test-cm" inputmode="decimal" placeholder="cm" aria-label="Centimetri" style="flex:0 1 100px"><button class="btn" data-act="test-add">Salva</button></div>
     ${test.length ? `<ul class="ing">${test.map((t, i) => `<li>${fmtD(parse(t.d))} ${parse(t.d).getFullYear()}: <span class="q">${num(t.cm)} cm</span>${i < test.length - 1 ? ` <span class="mut sm">(${t.cm - test[i + 1].cm >= 0 ? '+' : ''}${num(Math.round((t.cm - test[i + 1].cm) * 10) / 10)})</span>` : ''}</li>`).join('')}</ul>` : ''}
   </section>
+  <section class="card"><h3>Versione dell'app</h3><p class="sm mut">Se non vedi le ultime novità (per esempio le sedute B Petto + bicipiti e C Schiena + spalle + tricipiti), forza l'aggiornamento: l'app scarica di nuovo tutti i file. Diario, settimane e pasti restano.</p><button class="btn sec" data-act="forza-agg">Forza aggiornamento</button></section>
   <section class="card"><h3>Esporta e backup</h3>
     <p class="sm mut">Il CSV ha i campi della scheda (data, seduta, esercizio, serie, ripetizioni, kg, RIR, note). Il backup contiene tutto: settimane, scelte dei pasti, spesa e diario.</p>
     <div class="row"><button class="btn sec" data-act="csv-copia">Copia CSV</button><button class="btn sec" data-act="csv-scarica">Scarica CSV</button><button class="btn sec" data-act="bk-copia">Copia backup</button><button class="btn sec" data-act="bk-scarica">Scarica backup</button></div>
@@ -579,6 +580,7 @@ document.addEventListener('click', ev => {
     case 'azzera-spesa': if (!conferma('spesa')) return; c().spesa = {}; touchWeek(ui.wk); save(); break;
     case 'timer': return avviaTimer(+t.dataset.s);
     case 'timer-stop': return stopTimer();
+    case 'forza-agg': if (typeof window.forzaAggiornamento === 'function') window.forzaAggiornamento(); else location.reload(); return;
     case 'del-giorno': { const d = t.dataset.d; if (!conferma('del-' + d)) return; S.log[d] = { es: {}, t: 0 }; touchLog(d); save(); break; }
     case 'test-add': { const d = $('#test-d').value, cm = parseFloat($('#test-cm').value.replace(',', '.')); if (!d || !(cm > 0)) { msg('Scrivi data e centimetri.'); return; } S.test = (S.test || []).filter(x => x.d !== d).concat([{ d, cm }]); touchAltro(); save(); break; }
     case 'csv-copia': return copia(csv(), 'CSV copiato.');
