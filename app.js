@@ -379,6 +379,30 @@ V.settimana = c => {
   ${c.p.giorni[3].seduta && c.p.giorni[3].seduta !== 'D' ? `<p class="nota">Questa settimana giovedì serve per la seduta ${c.p.giorni[3].seduta}: con queste partite non c'è altro posto. La seduta D salta, riprende la settimana prossima.</p>` : ''}
   <p class="sm mut" style="margin-bottom:0">Media della settimana: <b>${c.p.mediaKcal} kcal</b> al giorno.</p></section></div>`;
 };
+// Panoramica del programma: blocchi, mesocicli settimana per settimana, blocco e settimana attuali evidenziati.
+function panoramica(d) {
+  const nomi = {}; for (const [k, s] of Object.entries(SCHEDA.sedute)) s.esercizi.forEach(e => { nomi[e.id] = { n: e.nome, s: k }; });
+  const att = bloccoDi(d), f = x => fmtD(parse(x));
+  const cur = b => att && att.n === b.n;
+  const sett = b => b.settimane.map(w => {
+    const ini = addD(parse(b.inizio), 7 * (w.n - (b.settimanaIniziale || 1))), qui = cur(b) && att.sett === w.n;
+    const righe = Object.entries(w.prescr).map(([k, v]) => `<li><b>${nomi[k] ? esc(nomi[k].n) : esc(k)}</b> <span class="mut">(${nomi[k] ? 'seduta ' + nomi[k].s : ''})</span>: ${esc(v)}</li>`).join('');
+    return `<details class="msett${qui ? ' ora' : ''}"${qui ? ' open' : ''}><summary>Settimana ${w.n} · ${fmtD(ini)} · ${esc(w.titolo)}${w.scarico ? ' · scarico' : ''}${w.test ? ' · test' : ''}${qui ? ' · <b>questa settimana</b>' : ''}</summary><ul class="ing sm">${righe}</ul>${w.test ? `<p class="sm">${esc(w.test)}</p>` : ''}</details>`;
+  }).join('');
+  const blocchi = SCHEDA.blocchi.filter((b, i, a) => !(i > 0 && a[i - 1].nome === b.nome && !b.settimane));
+  const fine = n => { const xs = SCHEDA.blocchi.filter(x => x.nome === n); return xs[xs.length - 1].fine; };
+  const item = b => {
+    const rip = !b.settimane && SCHEDA.blocchi.filter(x => x.nome === b.nome).length > 1;
+    const qui = att && (att.n === b.n || (rip && att.nome === b.nome));
+    return `<li class="mblocco${qui ? ' ora' : ''}"><div class="row" style="justify-content:space-between"><b>${esc(b.nome)}</b><span class="sm mut">${f(b.inizio)} – ${f(rip ? fine(b.nome) : b.fine)}${b.settimane ? ` · ${b.settimane.length} settimane` : ''}</span></div>
+      ${qui ? '<span class="tag">Sei qui</span>' : ''}${b.obiettivo ? `<p class="sm" style="margin:4px 0">${esc(b.obiettivo)}</p>` : ''}${rip ? '<p class="sm mut" style="margin:4px 0">Blocchi di 4 settimane (3 di lavoro + 1 di scarico) fino a fine settembre.</p>' : ''}${b.settimane ? sett(b) : ''}</li>`;
+  };
+  const inMeso = att && att.settimane;
+  return `<details class="card programma"${inMeso ? '' : ' open'}><summary><b>Programma: mesocicli e blocchi</b>${att ? `&nbsp;· ora: ${esc(att.nome)}` : ''}</summary>
+    <p class="sm mut">Le prescrizioni di ogni settimana compaiono da sole dentro le sedute (squat e panca con la % del massimo, i chili li calcola l'app). Fonte: ${esc(SCHEDA.mesocicli.fonte)}.</p>
+    <ol class="mlista">${blocchi.map(item).join('')}</ol>
+    <details><summary>Principi dei mesocicli</summary><ul class="ing sm">${SCHEDA.mesocicli.principi.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="sm mut">${esc(SCHEDA.mesocicli.nonUsati)}</p></details></details>`;
+}
 // Riquadro della stagione con la scelta automatica o manuale.
 function stagioneBox(st) {
   const b = (v, l) => `<button data-act="stagione" data-v="${v}" aria-pressed="${(S.stagione || 'auto') === v}">${l}</button>`;
@@ -441,6 +465,7 @@ V.palestra = c => {
   <p class="mut">${NOMIG[ui.g]} ${fmtD(d)}${sid !== 'P' ? ` · circa ${SCHEDA.sedute[sid].durataMin + SCHEDA.riscaldamento.durataMin} minuti` : ''}${b && sid !== 'P' ? `<br>${bloccoTxt(b)}` : ''}${contatti ? ` · salti: circa ${contatti} contatti in totale` : ''}</p>
   ${sid !== 'P' ? '<div class="nota"><b>Cos\'è il RIR?</b> Vuol dire "ripetizioni in riserva": quante ripetizioni potresti ancora fare a fine serie, con buona tecnica. RIR 2 = ti fermi quando ne avresti ancora 2. RIR 0 = non ne faresti neanche una in più. Dopo ogni serie segna il tuo RIR: serve alla dashboard per consigliarti il peso.</div>' : ''}
   ${!b && sid !== 'P' ? `<div class="nota">Questa data è fuori dai blocchi della scheda (7 dicembre 2026 - ${esc(SCHEDA.fineBlocchi)}): ${esc(SCHEDA.dopoAprile)}.</div>` : ''}
+  ${panoramica(d)}
   ${sid !== 'P' ? stagioneBox(st) : ''}
   ${b && b.w && sid !== 'P' && b.obiettivo ? `<details class="meso"><summary>${esc(b.nome)}: come funziona</summary><p>${esc(b.obiettivo)}</p><ul class="ing">${SCHEDA.mesocicli.principi.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="sm mut">${esc(SCHEDA.mesocicli.rpe)} ${esc(SCHEDA.mesocicli.nonUsati)}</p><p class="sm mut">Fonte: ${esc(SCHEDA.mesocicli.fonte)}.</p></details>` : ''}
   ${b && b.scarico && sid !== 'P' ? `<div class="nota">Settimana di scarico: serie già dimezzate, carichi più bassi, salti ridotti.${b.w ? '' : ' A fine settimana fai il test del salto e segnalo nel Diario.'}</div>` : ''}

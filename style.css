@@ -168,3 +168,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px 4px;b
 .nota.stag.st-costruzione{border-left:4px solid var(--sea)}
 .nota.stag .seg{margin-bottom:0}
 details.meso{margin:10px 0}
+/* Programma: mesocicli e blocchi */
+details.programma{padding:12px 14px}
+details.programma>summary{font-size:16px}
+.mlista{list-style:none;padding:0;margin:8px 0}
+.mblocco{border-left:4px solid var(--line);padding:8px 10px;margin:6px 0;border-radius:6px}
+.mblocco.ora{border-left-color:var(--acc);background:var(--sea2)}
+.msett{margin:4px 0 4px 6px}.msett>summary{font-size:14px}
+.msett.ora>summary{color:var(--hi)}
