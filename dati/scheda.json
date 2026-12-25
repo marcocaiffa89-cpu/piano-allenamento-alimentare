@@ -1,6 +1,6 @@
 {
- "versione": "2.0",
- "aggiornato": "2026-12-16",
+ "versione": "2.1",
+ "aggiornato": "2026-12-25",
  "riscaldamento": {
   "durataMin": 12,
   "esercizi": [
@@ -1727,11 +1727,63 @@
      "titolo": "Accumulo · si impara il ritmo",
      "onda": 1,
      "prescr": {
-      "a4": "4 x 2+2 @78%",
-      "pb2": "4 x 2+2 @78%",
-      "b3": "5 x 4",
-      "a5": "4 x 6",
-      "pb1": "4 x 4",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "a4": "4 x 2+2 @78% rec 150",
+      "a5": {
+       "testo": "Stacco da terra 5 x 3 @80% rec 150",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "Affondo bulgaro 3 x 6 per gamba rec 75",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "12 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "4 x 4 rec 60",
+      "pb2": "4 x 2+2 @78% rec 150",
+      "pb3": "3 x 8 rec 75",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "6 x 2 min / 1 min piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 4 rec 120",
+      "sc2": "4 x 8 rec 75",
       "sc7": "EMOM 12 min · vogatore o bici 45 s / swing 12 / plank 35 s"
      },
      "contattiA": 55
@@ -1741,12 +1793,63 @@
      "titolo": "Accumulo · +1 serie",
      "onda": 1,
      "prescr": {
-      "a4": "5 x 2+2 @80%",
-      "pb2": "5 x 2+2 @80%",
-      "b3": "5 x 5",
-      "a5": "4 x 6",
-      "a6": "Step-up alto 3 x 8 per gamba",
-      "pb1": "Piegamenti pliometrici 4 x 3",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "a4": "5 x 2+2 @80% rec 150",
+      "a5": {
+       "testo": "Stacco da terra 5 x 3 @82% rec 150",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "Step-up alto 3 x 8 per gamba rec 75",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "14 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 4 x 3 rec 60",
+      "pb2": "5 x 2+2 @80% rec 150",
+      "pb3": "3 x 8 rec 75",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "6 x 2 min 30 s / 1 min piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 5 rec 120",
+      "sc2": "4 x 8 rec 75",
       "sc7": "EMOM 12 min · vogatore 45 s / swing 14 / plank laterale 30 s per lato"
      },
      "contattiA": 60
@@ -1756,11 +1859,63 @@
      "titolo": "Accumulo · sale il carico",
      "onda": 0.5,
      "prescr": {
-      "a4": "5 x 2+2 @82%",
-      "pb2": "5 x 2+2 @82%",
-      "b3": "5 x 5",
-      "a5": "Stacco rumeno con pausa 4 x 5",
-      "pb1": "Piegamenti pliometrici 5 x 3",
+      "a1": "3 x 3 rec 60",
+      "a2": "5 x 3 rec 75",
+      "a3": "2 x 10",
+      "a4": "5 x 2+2 @82% rec 150",
+      "a5": {
+       "testo": "Stacco da terra 5 x 3 @84% rec 150",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "Affondo bulgaro 3 x 7 per gamba rec 75",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "15 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "5 x 2+2 @82% rec 150",
+      "pb3": "4 x 8 rec 75",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "7 x 2 min 30 s / 1 min piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "6 x 3 per braccio rec 90",
+      "b3": "5 x 5 rec 120",
+      "sc2": "4 x 8 rec 75",
       "sc7": "EMOM 15 min · vogatore 45 s / swing 14 / plank 40 s"
      },
      "contattiA": 65
@@ -1770,12 +1925,63 @@
      "titolo": "Consolidamento",
      "onda": 0.5,
      "prescr": {
-      "a4": "5 x 2+2 @84%",
-      "pb2": "5 x 2+2 @84%",
-      "b3": "6 x 4",
-      "a5": "4 x 5",
-      "a6": "4 x 6 per gamba",
-      "pb1": "5 x 4",
+      "a1": "3 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "Hurdle hop 5 x 3 rec 75",
+      "a4": "5 x 2+2 @84% rec 150",
+      "a5": {
+       "testo": "Stacco da terra 6 x 2 @85% rec 150",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "Affondi in camminata 3 x 10 per gamba rec 75",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "16 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "5 x 4 rec 60",
+      "pb2": "5 x 2+2 @84% rec 150",
+      "pb3": "Floor press con manubri 3 x 6 rec 90",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "8 x 2 min / 45 s piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "6 x 2 per braccio rec 90",
+      "b3": "6 x 4 rec 120",
+      "sc2": "4 x 8 rec 75",
       "sc7": "EMOM 15 min · vogatore 45 s / clean con KB 6 per lato / hollow 30 s"
      },
      "contattiA": 65
@@ -1785,12 +1991,63 @@
      "titolo": "Picco di accumulo",
      "onda": 0,
      "prescr": {
-      "a4": "6 x 2+1 @86%",
-      "pb2": "6 x 2+1 @86%",
-      "b3": "6 x 4",
-      "a5": "Stacco rumeno con pausa 4 x 4",
-      "a6": "Step-up alto 3 x 8 per gamba",
-      "pb1": "Piegamenti pliometrici 5 x 2",
+      "a1": "5 x 2 rec 75",
+      "a2": "2 x 3",
+      "a3": "2 x 10",
+      "a4": "6 x 2+1 @86% rec 180",
+      "a5": {
+       "testo": "Stacco da terra 6 x 2 @87% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "Step-up alto 3 x 8 per gamba rec 75",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "12 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 2 rec 60",
+      "pb2": "6 x 2+1 @86% rec 180",
+      "pb3": "3 x 6 rec 90",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "6 x 3 min / 1 min piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "5 x 2 per braccio rec 90",
+      "b3": "6 x 4 rec 120",
+      "sc2": "4 x 6 rec 90",
       "sc7": "EMOM 12 min · vogatore 40 s / swing 16 / plank 45 s"
      },
      "contattiA": 60
@@ -1800,10 +2057,63 @@
      "titolo": "Test e scarico",
      "onda": 2,
      "prescr": {
-      "a4": "3 x 3 @70%",
-      "pb2": "3 x 3 @70%",
-      "b3": "3 x 5",
-      "a5": "2 x 6",
+      "a1": "Test: salto in alto (jump and reach) 3-5 x 1 rec 90",
+      "a2": "Test: salto in lungo 3-5 x 1 rec 90",
+      "a3": "1 x 10",
+      "a4": "3 x 3 @70% rec 120",
+      "a5": {
+       "testo": "Stacco da terra 2 x 3 @65% rec 120",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "+A": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "10 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "2 x 4",
+      "pb2": "3 x 3 @70% rec 120",
+      "pb3": "2 x 8",
+      "+B": {
+       "nome": "Vogatore o bici a intervalli",
+       "nomeEN": "Rower intervals",
+       "ripetizioni": "15 min continui piano",
+       "intensita": "RPE 6-7, andatura stabile",
+       "note": "Ritmo che tieni uguale dal primo all'ultimo intervallo.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "sc1": "3 x 3 per braccio",
+      "b3": "Trazioni a corpo libero 3 x 5 rec 90",
+      "sc2": "2 x 8",
       "sc7": "Test: 12 min di EMOM della settimana 1, segna quanti giri pulisci"
      },
      "scarico": true,
@@ -1811,7 +2121,7 @@
      "contattiA": 30
     }
    ],
-   "obiettivo": "Costruire forza su squat, panca e trazioni con serie a grappolo (2+2 con 20 s di pausa) e percentuali del tuo massimo stimato, più la base di condizionamento."
+   "obiettivo": "Costruire forza su squat, stacco, panca e trazioni con serie a grappolo (2+2: due ripetizioni, 20 s di pausa, altre due) e percentuali del tuo massimo, più la base aerobica. Come nel Word: S1 e S4 (gambe e stacco) diventano la seduta A, S2 (spinta e trazione) la seduta B e C, S3 (push press e metabolico) la seduta C."
   },
   {
    "n": 3,
@@ -1825,11 +2135,80 @@
      "titolo": "Transizione · forza minima efficace",
      "onda": 1,
      "prescr": {
-      "a4": "4 x 3 @80%",
-      "pb2": "4 x 3 @80%",
-      "b3": "5 x 4",
-      "a5": "3 x 5",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "10",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "4 x 3 @80% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 4 x 2 @82% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "10 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "4 x 3 @80% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 4 rec 120",
+      "sc2": "3 x 8",
+      "b8": "5 x 30 m rec 75",
       "sc7": "EMOM 12 min · vogatore 12 cal / swing 12 / farmer 35 s / hollow 35 s"
      },
      "contattiA": 65
@@ -1839,11 +2218,80 @@
      "titolo": "Volume utile",
      "onda": 0.5,
      "prescr": {
-      "a4": "5 x 3 @82%",
-      "pb2": "5 x 3 @82%",
-      "b3": "5 x 5",
-      "a5": "3 x 5",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "12",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "5 x 3 @82% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 5 x 2 @84% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "12 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "5 x 3 @82% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 5 rec 120",
+      "sc2": "3 x 8",
+      "b8": "5 x 30 m rec 75",
       "sc7": "EMOM 15 min · bici o vogatore 10 cal / swing 12 / plank 40 s"
      },
      "contattiA": 70
@@ -1853,11 +2301,80 @@
      "titolo": "Intensificazione",
      "onda": 0.5,
      "prescr": {
-      "a4": "4 x 2 @85%",
-      "pb2": "4 x 2 @85%",
-      "b3": "6 x 3-4",
-      "a5": "3 x 4",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "12",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "4 x 2 @85% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 4 x 2 @86% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "10 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "4 x 2 @85% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "6 x 3-4 rec 120",
+      "sc2": "3 x 8",
+      "b8": "6 x 30 m rec 75",
       "sc7": "AMRAP 14 min · vogatore 10 cal / swing 10 / farmer 20 m"
      },
      "contattiA": 75
@@ -1867,11 +2384,80 @@
      "titolo": "Alta densità",
      "onda": 0,
      "prescr": {
-      "a4": "5 x 2 @86%",
-      "pb2": "5 x 2 @86%",
-      "b3": "6 x 3",
-      "a5": "3 x 4",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "10",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "5 x 2 @86% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 4 x 2 @88% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "8 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "5 x 2 @86% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "6 x 3 rec 120",
+      "sc2": "3 x 8",
+      "b8": "6 x 40 m rec 75",
       "sc7": "EMOM 16 min · vogatore 12 cal / swing 12 / farmer 30 m / piegamenti 10"
      },
      "contattiA": 80
@@ -1881,11 +2467,80 @@
      "titolo": "Picco di intensità",
      "onda": 0,
      "prescr": {
-      "a4": "6 x 1 @88%",
-      "pb2": "6 x 1 @88%",
-      "b3": "5 x 3",
-      "a5": "3 x 3",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "8-10",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "6 x 1 @88% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 5 x 1 @88% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "8 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "6 x 1 @88% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 3 rec 120",
+      "sc2": "3 x 8",
+      "b8": "6 x 40 m rec 75",
       "sc7": "EMOM 18 min · bici 12 cal / swing 12 / plank 40 s / farmer 30 m"
      },
      "contattiA": 80
@@ -1895,11 +2550,80 @@
      "titolo": "Consolidamento e trasferimento",
      "onda": 0.5,
      "prescr": {
-      "a4": "4 x 2 @85%",
-      "pb2": "4 x 2 @85%",
-      "b3": "5 x 3-4",
-      "a5": "3 x 4",
-      "sc1": "5 x 3 per braccio",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "10",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "4 x 2 @85% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 4 x 2 @86% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "10 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "4 x 2 @85% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "5 x 3-4 rec 120",
+      "sc2": "3 x 8",
+      "b8": "5 x 40 m rec 75",
       "sc7": "Circuito 20 min · vogatore 250 m / swing 15 / farmer 40 m / piegamenti 10, a ritmo costante"
      },
      "contattiA": 70
@@ -1909,11 +2633,80 @@
      "titolo": "Scarico attivo",
      "onda": 2,
      "prescr": {
-      "a4": "3 x 3 @70%",
-      "pb2": "3 x 3 @70%",
-      "b3": "3 x 5",
-      "a5": "2 x 5",
-      "sc1": "3 x 3 per braccio",
+      "a1": "3 x 3 rec 60",
+      "a2": "2 x 3",
+      "a3": "1 x 10",
+      "+A": {
+       "nome": "Swing medio con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 3,
+       "ripetizioni": "8",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "3 x 3 @70% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 3 x 2 @72% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "1 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "10 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 3 x 3 rec 60",
+      "pb2": "3 x 3 @70% rec 165",
+      "pb3": "2 x 8",
+      "sc1": "3 x 3 per braccio rec 90",
+      "b3": "Trazioni a corpo libero 3 x 5 rec 120",
+      "sc2": "2 x 8",
+      "b8": "3 x 30 m rec 75",
       "sc7": "EMOM 10 min · vogatore piano / swing 10 / plank 30 s"
      },
      "scarico": true,
@@ -1924,10 +2717,80 @@
      "titolo": "Re-test",
      "onda": 1,
      "prescr": {
-      "a4": "3 x 2 @75% + 1-2 singole tecniche all'85-90%",
-      "pb2": "3 x 2 @75% + 1-2 singole tecniche all'85-90%",
-      "b3": "3 x max tecnico (senza cedimento)",
-      "a5": "2 x 5",
+      "a1": "4 x 3 rec 60",
+      "a2": "3 x 3",
+      "a3": "2 x 10",
+      "+A": {
+       "nome": "Swing pesante con kettlebell",
+       "nomeEN": "Heavy kettlebell swing",
+       "serie": 5,
+       "ripetizioni": "8-10",
+       "recuperoSec": 60,
+       "intensita": "RPE 7",
+       "tipo": "esplosivo",
+       "progr": "carico",
+       "kgInizio": 24,
+       "unita": "kettlebell",
+       "incremento": 4,
+       "foto": "one-arm-kettlebell-swings",
+       "oid": "c2",
+       "prima": "a4",
+       "note": "Anca veloce: trasferisce la forza nel salto.",
+       "tecnica": {
+        "si": [
+         "Sedere indietro, poi scatto di anca",
+         "Il kettlebell sale per lo slancio, fino al petto"
+        ],
+        "no": [
+         "Fare uno squat",
+         "Alzarlo con le braccia"
+        ]
+       }
+      },
+      "a4": "3 x 2 @75% + 1-2 singole all'85-90% rec 165",
+      "a5": {
+       "testo": "Stacco da terra 3 x 2 @80% rec 180",
+       "kgInizio": 85,
+       "ripBase": "5",
+       "unita": "bilanciere, peso totale",
+       "tecnica": {
+        "si": [
+         "Bilanciere sopra metà piede, schiena piatta",
+         "Spingi il pavimento con le gambe, poi chiudi le anche",
+         "Riparti da fermo a ogni ripetizione"
+        ],
+        "no": [
+         "Schiena che si arrotonda",
+         "Strappare il bilanciere da terra"
+        ]
+       },
+       "alternative": [
+        "Stacco con trap bar",
+        "Stacco rumeno",
+        "Stacco sumo"
+       ]
+      },
+      "a6": "2 x 6 per gamba",
+      "a7": "2 x 10",
+      "+A2": {
+       "nome": "Cyclette o vogatore lento (Z2)",
+       "nomeEN": "Easy bike or row",
+       "ripetizioni": "8 min continui",
+       "intensita": "RPE 6, riesci a parlare",
+       "note": "Defaticamento aerobico: respira col naso se riesci.",
+       "foto": "bicycling-stationary",
+       "oid": "r1",
+       "inFondo": true,
+       "funzione": "condizionamento",
+       "gruppo": "core"
+      },
+      "pb1": "Piegamenti pliometrici 5 x 3 rec 60",
+      "pb2": "3 x 2 @75% + 1-2 singole all'85-90% rec 165",
+      "pb3": "3 x 8",
+      "sc1": "5 x 3 per braccio rec 90",
+      "b3": "3 x max tecnico (senza cedimento) rec 120",
+      "sc2": "3 x 8",
+      "b8": "4 x 30 m rec 75",
       "sc7": "Test: stesso EMOM 12 min della settimana 6, confronta i giri"
      },
      "test": "Test del salto, salto in lungo e lancio della palla medica: 3-5 prove, segna la migliore. Confronta con la settimana 6.",
@@ -1935,11 +2798,8 @@
     }
    ],
    "settimanaIniziale": 7,
-   "modifiche": {
-    "a1": "Depth jump 30 cm 3 x 4",
-    "+A": "Jump squat con manubri 10 kg 4 x 3"
-   },
-   "obiettivo": "Tenere la forza con poche serie pesanti e senza fatica inutile, e trasformarla in potenza per il salto prima della stagione del beach."
+   "modifiche": {},
+   "obiettivo": "Forza minima efficace: poche serie pesanti su squat, stacco e panca, senza cedimento. Il resto va in potenza (salti, swing pesante, push press) e capacità di lavoro (farmer walk, finisher). Sled, corda e zaino del Word sono sostituiti da swing, carry e finisher."
   },
   {
    "n": 4,

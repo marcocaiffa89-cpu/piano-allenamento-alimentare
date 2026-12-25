@@ -176,3 +176,5 @@ details.programma>summary{font-size:16px}
 .mblocco.ora{border-left-color:var(--acc);background:var(--sea2)}
 .msett{margin:4px 0 4px 6px}.msett>summary{font-size:14px}
 .msett.ora>summary{color:var(--hi)}
+.mscheda{border-left:4px solid var(--acc)}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th,.mtab td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}.mtab th{font-weight:700}

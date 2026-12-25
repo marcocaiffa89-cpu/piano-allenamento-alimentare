@@ -138,16 +138,18 @@ function stagioneDi(d) {
   return Object.assign({ k, auto: !(S.stagione === 'costruzione' || S.stagione === 'definizione') }, SCHEDA.stagioni[k]);
 }
 function parseMod(v) {
+  let rec = null; v = String(v).replace(/\s+rec\s+(\d+)\s*s?$/, (_, x) => { rec = +x; return ''; });
   const m = String(v).match(/^(.*?)\s*(\d+)\s*x\s*(.+)$/); if (!m) return null;
   const p = m[3].match(/^(.*?)\s*@\s*(\d+(?:[.,]\d+)?)%\s*(.*)$/);
-  return { nome: m[1].trim(), serie: +m[2], rip: (p ? `${p[1]}${p[3] ? ' ' + p[3] : ''}` : m[3]).trim(), pct: p ? parseFloat(p[2].replace(',', '.')) : null };
+  return { nome: m[1].trim(), serie: +m[2], rip: (p ? `${p[1]}${p[3] ? ' ' + p[3] : ''}` : m[3]).trim(), pct: p ? parseFloat(p[2].replace(',', '.')) : null, rec };
 }
 // Applica una modifica ("4 x 5", "Step-up alto 3 x 8", "4 x 2+2 @78%") a un esercizio.
 function applica(e, v, etichetta) {
-  const m = parseMod(v); e.mod = v; e.modDa = etichetta;
+  if (v && typeof v === 'object') { const { testo, ...extra } = v; Object.assign(e, extra); v = testo; }
+  const m = parseMod(v); e.mod = String(v).replace(/\s+rec\s+\d+\s*s?$/, ''); e.modDa = etichetta;
   if (!m) { if (e.progr === 'tempo') { e.serie = 1; e.ripetizioni = v; } return; }
-  e.serie = m.serie; e.ripetizioni = m.rip; e.pct = m.pct;
-  if (m.nome) { e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; if (/^[A-Z]/.test(m.nome)) { e.oid = '-'; e.foto = null; e.nomeEN = ''; } }
+  e.serie = m.serie; e.ripetizioni = m.rip; e.pct = m.pct; if (m.rec) e.recuperoSec = m.rec;
+  if (m.nome && m.nome !== e.nome) { e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; if (/^[A-Z]/.test(m.nome)) { e.oid = '-'; e.foto = null; e.nomeEN = ''; } }
 }
 function esercizi(sid, b, st) {
   if (sid === 'P') return { es: SCHEDA.prehabCasa.esercizi.map(e => Object.assign({ ripBase: e.ripetizioni }, e)), note: [`${SCHEDA.prehabCasa.frequenzaSettimana} volte a settimana, a casa, nei giorni leggeri o di riposo.`] };
@@ -160,8 +162,13 @@ function esercizi(sid, b, st) {
       else if (k === 'accessori') note.push(`Esercizi accessori: ${v}.`);
       else { const e = es.find(x => x.id === k); if (e) applica(e, v, `Blocco ${b.n}`); }
     }
-    if (b.w) for (const [k, v] of Object.entries(b.w.prescr || {})) { const e = es.find(x => x.id === k); if (e) applica(e, v, `Settimana ${b.sett}`); }
-    if (b.scarico) es.forEach(e => { e.serie = Math.max(1, Math.ceil(e.serie / 2)); });
+    if (b.w) for (const [k, v] of Object.entries(b.w.prescr || {})) {
+      // "+A", "+A2"...: esercizio in più in questa settimana (oggetto completo). Altrimenti modifica di un esercizio della scheda.
+      if (k.startsWith('+' + sid)) { if (v && typeof v === 'object') { const x = Object.assign({ id: (sid + k.slice(2) + 'w').toLowerCase() + b.n, nomeEN: '', serie: 1, recuperoSec: 60, intensita: '', alternativa: '', contatti: 0, note: '', tipo: 'condizionamento', progr: 'tempo', nuovo: `Mesociclo · settimana ${b.sett}` }, v); x.ripBase = x.ripetizioni; if (x.prima) { const i = es.findIndex(e => e.id === x.prima); es.splice(i < 0 ? es.length : i, 0, x); } else { const i = es.findIndex(e => e.gruppo === 'core'); es.splice(x.inFondo || i < 0 ? es.length : i, 0, x); } x.wPres = true; } continue; }
+      const e = es.find(x => x.id === k); if (e) { applica(e, v, `Settimana ${b.sett}`); e.wPres = true; }
+    }
+    // Scarico: nei mesocicli le serie degli esercizi prescritti sono già quelle giuste, si dimezzano solo gli altri.
+    if (b.scarico) es.forEach(e => { if (!e.wPres) e.serie = Math.max(1, Math.ceil(e.serie / 2)); });
   }
   // Stagione Definizione: una serie in meno sugli accessori delle gambe, finisher in più, superserie sugli accessori.
   if (st && st.k === 'definizione') {
@@ -387,7 +394,7 @@ function panoramica(d) {
   const sett = b => b.settimane.map(w => {
     const ini = addD(parse(b.inizio), 7 * (w.n - (b.settimanaIniziale || 1))), qui = cur(b) && att.sett === w.n;
     const righe = Object.entries(w.prescr).map(([k, v]) => `<li><b>${nomi[k] ? esc(nomi[k].n) : esc(k)}</b> <span class="mut">(${nomi[k] ? 'seduta ' + nomi[k].s : ''})</span>: ${esc(v)}</li>`).join('');
-    return `<details class="msett${qui ? ' ora' : ''}"${qui ? ' open' : ''}><summary>Settimana ${w.n} · ${fmtD(ini)} · ${esc(w.titolo)}${w.scarico ? ' · scarico' : ''}${w.test ? ' · test' : ''}${qui ? ' · <b>questa settimana</b>' : ''}</summary><ul class="ing sm">${righe}</ul>${w.test ? `<p class="sm">${esc(w.test)}</p>` : ''}</details>`;
+    return `<details class="msett${qui ? ' ora' : ''}"${qui ? ' open' : ''}><summary>Settimana ${w.n} · ${fmtD(ini)} · ${esc(w.titolo)}${w.scarico ? ' · scarico' : ''}${w.test ? ' · test' : ''}${qui ? ' · <b>questa settimana</b>' : ''}</summary><ul class="ing sm">${righe}</ul>${w.test ? `<p class="sm">${esc(w.test)}</p>` : ''}<p><button class="mini" data-act="apri-sett" data-d="${ymd(ini)}">Apri le sedute di questa settimana</button></p></details>`;
   }).join('');
   const blocchi = SCHEDA.blocchi.filter((b, i, a) => !(i > 0 && a[i - 1].nome === b.nome && !b.settimane));
   const fine = n => { const xs = SCHEDA.blocchi.filter(x => x.nome === n); return xs[xs.length - 1].fine; };
@@ -475,7 +482,16 @@ V.palestra = c => {
   ${g.tipo === 'partita' && sid !== 'P' ? '<div class="nota">Oggi c\'è la partita: niente palestra.</div>' : ''}
   <details><summary>Come scegliere peso e ripetizioni</summary>${Object.values(SCHEDA.tipiRipetizioni).map(t => `<p><b>${esc(t.nome)}.</b> ${esc(t.testo)}</p>`).join('')}<ul class="ing">${SCHEDA.progressione.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p><b>Core.</b> ${esc(SCHEDA.core.perche)}</p><ul class="ing">${Object.entries(SCHEDA.core.funzioni).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul><p class="sm mut">Il peso consigliato si aggiorna da solo con quello che scrivi nel diario. Se la tecnica peggiora, scendi di peso anche se il consiglio dice di salire.</p></details>
   ${sid !== 'P' ? `<details><summary>Riscaldamento · ${SCHEDA.riscaldamento.durataMin} minuti</summary><ul class="ing">${risc.map(e => `<li class="rsc"><a class="lnk-in" href="${yt((e.nomeEN || e.nome) + ' exercise')}" target="_blank" rel="noopener noreferrer">${esc(e.nome)}</a> · ${e.serie > 1 ? e.serie + ' × ' : ''}${esc(e.ripetizioni)}${e.intensita ? ' · ' + esc(e.intensita) : ''}${tecnica(e, false)}</li>`).join('')}</ul></details>` : ''}
-  ${es.map((e, i) => (e.gruppo === 'core' && (!es[i - 1] || es[i - 1].gruppo !== 'core') ? `<h3 class="sez">Core</h3><p class="sm mut" style="margin-top:2px">${esc(SCHEDA.core.perche)}</p>` : '') + card(e)).join('')}
+  ${(() => {
+    // Nei mesocicli: prima la scheda del mesociclo (esercizi prescritti dal Word per questa settimana), poi i complementari, poi core e defaticamento.
+    if (!(b && b.w && sid !== 'P')) return es.map((e, i) => (e.gruppo === 'core' && (!es[i - 1] || es[i - 1].gruppo !== 'core') ? `<h3 class="sez">Core</h3><p class="sm mut" style="margin-top:2px">${esc(SCHEDA.core.perche)}</p>` : '') + card(e)).join('');
+    const meso = es.filter(e => e.wPres && e.gruppo !== 'core'), comp = es.filter(e => !e.wPres && e.gruppo !== 'core'), core = es.filter(e => e.gruppo === 'core');
+    const tab = meso.map(e => `<tr><td>${esc(e.nome)}</td><td class="num">${e.serie} × ${esc(e.ripetizioni)}</td><td>${e.pct ? num(e.pct) + '%' : ''}</td><td>${e.recuperoSec ? e.recuperoSec + ' s' : ''}</td></tr>`).join('');
+    return `<section class="card mscheda"><h3>Scheda ${esc(b.nome.split(' · ')[0])} · settimana ${b.sett}</h3><p class="sm mut">${esc(b.w.titolo)}. Questi sono gli esercizi del protocollo per questa settimana: serie, ripetizioni, % del massimo e recuperi già impostati. I chili per squat, stacco e panca li calcola l'app dalla percentuale.</p><table class="mtab"><thead><tr><th>Esercizio</th><th>Serie × rip.</th><th>%</th><th>Rec.</th></tr></thead><tbody>${tab}</tbody></table></section>
+      <h3 class="sez">Protocollo del mesociclo</h3>${meso.map(card).join('')}
+      ${comp.length ? `<h3 class="sez">Complementari</h3><p class="sm mut" style="margin-top:2px">Esercizi dello split (${esc(SCHEDA.sedute[sid].nome.toLowerCase())}) che completano la seduta. Se sei di corsa, sono i primi da accorciare.</p>${comp.map(card).join('')}` : ''}
+      ${core.length ? `<h3 class="sez">Core e defaticamento</h3>${core.map(card).join('')}` : ''}`;
+  })()}
   <details><summary>Quando adattare la seduta</summary><ul class="ing">${SCHEDA.autoregolazione.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
   <p class="sm mut">Le serie si salvano mentre scrivi. Il numero grigio è quello dell'ultima volta.</p>`;
 };
@@ -594,6 +610,7 @@ document.addEventListener('click', ev => {
     case 'tab': return vai(t.dataset.t);
     case 'apri-seduta': ui.sed = t.dataset.s; return vai('palestra');
     case 'seduta': ui.sed = t.dataset.s; break;
+    case 'apri-sett': { setWk(parse(t.dataset.d)); ui.g = 0; ui.sed = ui.sed || 'A'; render(); window.scrollTo(0, 0); return; }
     case 'stagione': S.stagione = t.dataset.v; touchAltro(); save(); break;
     case 'vai-data': { const d = parse(t.dataset.d); setWk(lunedi(d)); ui.g = (d.getDay() + 6) % 7; const e = Object.values(S.log[t.dataset.d].es)[0]; ui.sed = e && e.sed || null; return vai('palestra'); }
     case 'imp': { const k = t.dataset.k, v = t.dataset.v === 'null' ? null : +t.dataset.v; c()[k] = v; S.ultima[k] = v; touchWeek(ui.wk); touchAltro(); save(); break; }
