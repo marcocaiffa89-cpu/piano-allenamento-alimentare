@@ -178,3 +178,16 @@ details.programma>summary{font-size:16px}
 .msett.ora>summary{color:var(--hi)}
 .mscheda{border-left:4px solid var(--acc)}
 .mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab th,.mtab td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}.mtab th{font-weight:700}
+.seg.fase button[aria-pressed="true"]{font-weight:700}
+.altra{background:#fff4e5;border-radius:10px;padding:8px 12px;margin:6px 0 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.altra .fsett select{margin-left:4px}
+.seg.stg{font-size:13px}
+.seg.riga{flex-wrap:nowrap;gap:4px;margin:6px 0}
+.seg.riga>span{width:auto;flex:0 0 92px;font-size:13px;color:var(--mut,#667)}
+.seg.riga button{flex:1 1 0;min-width:0;padding:0 4px;font-size:14px;position:relative;white-space:nowrap}
+.seg.riga button i{position:absolute;top:-7px;right:2px;font-style:normal;font-size:10px;line-height:1;background:var(--acc);color:#fff;border-radius:6px;padding:2px 4px}
+.seg.stg button{font-size:13px;min-height:36px}
+@media(max-width:420px){.seg.riga>span{flex-basis:70px;font-size:12px}}
+.pres.lunga{white-space:normal;font-size:18px;line-height:1.2}
+.altra .fsett{display:flex;align-items:center;gap:6px}
+.altra .fsett select{min-height:36px;width:auto}
