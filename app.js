@@ -145,11 +145,12 @@ function parseMod(v) {
 }
 // Applica una modifica ("4 x 5", "Step-up alto 3 x 8", "4 x 2+2 @78%") a un esercizio.
 function applica(e, v, etichetta) {
-  if (v && typeof v === 'object') { const { testo, ...extra } = v; Object.assign(e, extra); v = testo; }
+  let extra = {}; if (v && typeof v === 'object') { const { testo, ...x } = v; extra = x; Object.assign(e, x); v = testo; }
   const m = parseMod(v); e.mod = String(v).replace(/\s+rec\s+\d+\s*s?$/, ''); e.modDa = etichetta;
   if (!m) { if (e.progr === 'tempo') { e.serie = 1; e.ripetizioni = v; } return; }
   e.serie = m.serie; e.ripetizioni = m.rip; e.pct = m.pct; if (m.rec) e.recuperoSec = m.rec;
-  if (m.nome && m.nome !== e.nome) { e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; if (/^[A-Z]/.test(m.nome)) { e.oid = '-'; e.foto = null; e.nomeEN = ''; } }
+  if (m.nome && m.nome !== e.nome) { e.nome = /^[a-zàèéìòù]/.test(m.nome) ? `${e.nome} ${m.nome}` : m.nome; if (/^[A-Z]/.test(m.nome) && e.progr === 'esplosivo' && !('kgInizio' in extra)) e.kgInizio = null;
+    if (/^[A-Z]/.test(m.nome) && !('oid' in extra)) { e.oid = '-'; e.foto = null; e.nomeEN = ''; } if ('oid' in extra && extra.oid === '-') e.tecnica = null; e.alternative = extra.alternative || (/^[A-Z]/.test(m.nome) ? null : e.alternative); }
 }
 function esercizi(sid, b, st) {
   if (sid === 'P') return { es: SCHEDA.prehabCasa.esercizi.map(e => Object.assign({ ripBase: e.ripetizioni }, e)), note: [`${SCHEDA.prehabCasa.frequenzaSettimana} volte a settimana, a casa, nei giorni leggeri o di riposo.`] };
@@ -160,12 +161,12 @@ function esercizi(sid, b, st) {
       if (k === '+' + sid) nuovo(sid.toLowerCase() + 'x' + b.n, v, `Nuovo nel blocco ${b.n}`);
       else if (k === sid) note.push(`In questo blocco: ${v}.`);
       else if (k === 'accessori') note.push(`Esercizi accessori: ${v}.`);
-      else { const e = es.find(x => x.id === k); if (e) applica(e, v, `Blocco ${b.n}`); }
+      else { const e = es.find(x => x.id === k); if (e) { e.base = e.nome; applica(e, v, b.settimane ? b.nome.split(' · ')[0] : `Blocco ${b.n}`); e.cambiato = e.nome !== e.base; } }
     }
     if (b.w) for (const [k, v] of Object.entries(b.w.prescr || {})) {
       // "+A", "+A2"...: esercizio in più in questa settimana (oggetto completo). Altrimenti modifica di un esercizio della scheda.
       if (k.startsWith('+' + sid)) { if (v && typeof v === 'object') { const x = Object.assign({ id: (sid + k.slice(2) + 'w').toLowerCase() + b.n, nomeEN: '', serie: 1, recuperoSec: 60, intensita: '', alternativa: '', contatti: 0, note: '', tipo: 'condizionamento', progr: 'tempo', nuovo: `Mesociclo · settimana ${b.sett}` }, v); x.ripBase = x.ripetizioni; if (x.prima) { const i = es.findIndex(e => e.id === x.prima); es.splice(i < 0 ? es.length : i, 0, x); } else { const i = es.findIndex(e => e.gruppo === 'core'); es.splice(x.inFondo || i < 0 ? es.length : i, 0, x); } x.wPres = true; } continue; }
-      const e = es.find(x => x.id === k); if (e) { applica(e, v, `Settimana ${b.sett}`); e.wPres = true; }
+      const e = es.find(x => x.id === k); if (e) { if (!e.base) e.base = e.nome; applica(e, v, `Settimana ${b.sett}`); e.wPres = true; e.cambiato = e.nome !== e.base; }
     }
     // Scarico: nei mesocicli le serie degli esercizi prescritti sono già quelle giuste, si dimezzano solo gli altri.
     if (b.scarico) es.forEach(e => { if (!e.wPres) e.serie = Math.max(1, Math.ceil(e.serie / 2)); });
@@ -393,7 +394,12 @@ function panoramica(d) {
   const cur = b => att && att.n === b.n;
   const sett = b => b.settimane.map(w => {
     const ini = addD(parse(b.inizio), 7 * (w.n - (b.settimanaIniziale || 1))), qui = cur(b) && att.sett === w.n;
-    const righe = Object.entries(w.prescr).map(([k, v]) => `<li><b>${nomi[k] ? esc(nomi[k].n) : esc(k)}</b> <span class="mut">(${nomi[k] ? 'seduta ' + nomi[k].s : ''})</span>: ${esc(v)}</li>`).join('');
+    const txt = v => String(v && typeof v === 'object' ? v.testo : v).replace(/\s+rec\s+(\d+)\s*s?$/, ' · recupero $1 s');
+    const righe = Object.entries(w.prescr).map(([k, v]) => {
+      if (k.startsWith('+')) return `<li><b>${esc(v.nome)}</b> <span class="mut">(seduta ${esc(k[1])}, in più)</span>: ${v.serie > 1 ? v.serie + ' x ' : ''}${esc(v.ripetizioni)}</li>`;
+      const n = nomi[k] || { n: k, s: '' };
+      return `<li><b>${esc(n.n)}</b> <span class="mut">(seduta ${esc(n.s)})</span>: ${esc(txt(v))}</li>`;
+    }).join('');
     return `<details class="msett${qui ? ' ora' : ''}"${qui ? ' open' : ''}><summary>Settimana ${w.n} · ${fmtD(ini)} · ${esc(w.titolo)}${w.scarico ? ' · scarico' : ''}${w.test ? ' · test' : ''}${qui ? ' · <b>questa settimana</b>' : ''}</summary><ul class="ing sm">${righe}</ul>${w.test ? `<p class="sm">${esc(w.test)}</p>` : ''}<p><button class="mini" data-act="apri-sett" data-d="${ymd(ini)}">Apri le sedute di questa settimana</button></p></details>`;
   }).join('');
   const blocchi = SCHEDA.blocchi.filter((b, i, a) => !(i > 0 && a[i - 1].nome === b.nome && !b.settimane));
@@ -402,7 +408,7 @@ function panoramica(d) {
     const rip = !b.settimane && SCHEDA.blocchi.filter(x => x.nome === b.nome).length > 1;
     const qui = att && (att.n === b.n || (rip && att.nome === b.nome));
     return `<li class="mblocco${qui ? ' ora' : ''}"><div class="row" style="justify-content:space-between"><b>${esc(b.nome)}</b><span class="sm mut">${f(b.inizio)} – ${f(rip ? fine(b.nome) : b.fine)}${b.settimane ? ` · ${b.settimane.length} settimane` : ''}</span></div>
-      ${qui ? '<span class="tag">Sei qui</span>' : ''}${b.obiettivo ? `<p class="sm" style="margin:4px 0">${esc(b.obiettivo)}</p>` : ''}${rip ? '<p class="sm mut" style="margin:4px 0">Blocchi di 4 settimane (3 di lavoro + 1 di scarico) fino a fine settembre.</p>' : ''}${b.settimane ? sett(b) : ''}</li>`;
+      ${qui ? '<span class="tag">Sei qui</span>' : ''}${b.obiettivo ? `<p class="sm" style="margin:4px 0">${esc(b.obiettivo)}</p>` : ''}${b.cambiBase ? `<details><summary class="sm">Esercizi diversi dalla Base per tutto il mesociclo</summary><ul class="ing sm">${Object.entries(b.modifiche).map(([k, v]) => { const n = nomi[k] || { n: k, s: '' }, t = String(v && typeof v === 'object' ? v.testo : v); return /^\d/.test(t) ? `<li>Seduta ${esc(n.s)}: ${esc(n.n)}, <b>${esc(t)}</b> (meno volume)</li>` : `<li>Seduta ${esc(n.s)}: ${esc(n.n)} → <b>${esc(t)}</b></li>`; }).join('')}</ul></details>` : ''}${rip ? '<p class="sm mut" style="margin:4px 0">Blocchi di 4 settimane (3 di lavoro + 1 di scarico) fino a fine settembre.</p>' : ''}${b.settimane ? sett(b) : ''}</li>`;
   };
   const inMeso = att && att.settimane;
   return `<details class="card programma"${inMeso ? '' : ' open'}><summary><b>Programma: mesocicli e blocchi</b>${att ? `&nbsp;· ora: ${esc(att.nome)}` : ''}</summary>
@@ -458,7 +464,7 @@ V.palestra = c => {
       <p class="sm" style="margin:6px 0">${[/RIR|RPE/.test(e.intensita || '') ? '' : e.intensita, e.recuperoSec ? `recupero ${e.recuperoSec} s` : '', e.contatti ? `${e.contatti} contatti` : '', e.note].filter(Boolean).map(esc).join(' · ')}</p>
       <div class="row vid"><a class="lnk" href="${yt(e.nome + ' esecuzione corretta')}" target="_blank" rel="noopener noreferrer">Video: come si fa</a>${e.nomeEN ? `<a class="lnk" href="${yt(e.nomeEN + ' proper form')}" target="_blank" rel="noopener noreferrer">Video in inglese</a>` : ''}</div>
       ${e.alternative ? `<label class="var"><span class="sm mut">Esercizio da fare</span><select data-variante="${esc(e.id)}" aria-label="Variante di ${esc(e.orig)}"><option value="0">${esc(e.orig)} (scheda)</option>${e.alternative.map((a, i) => `<option value="${i + 1}"${e.var === i + 1 ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>` : ''}
-      ${e.fascio ? `<span class="tag fascio">${esc(e.fascio)}</span> ` : ''}${e.funzione ? `<span class="tag core">${e.funzione === 'condizionamento' ? 'Finisher' : 'Core · ' + esc(e.funzione)}</span> ` : ''}${e.mod ? `<span class="tag">${esc(e.modDa)}: ${esc(e.mod)}</span> ` : ''}${e.nuovo ? `<span class="tag">${esc(e.nuovo)}</span> ` : ''}${e.stag ? '<span class="tag">Solo in Definizione</span>' : ''}
+      ${e.fascio ? `<span class="tag fascio">${esc(e.fascio)}</span> ` : ''}${e.funzione ? `<span class="tag core">${e.funzione === 'condizionamento' ? 'Finisher' : 'Core · ' + esc(e.funzione)}</span> ` : ''}${e.cambiato ? `<span class="tag">Al posto di: ${esc(e.base)}</span> ` : ''}${e.mod && !e.cambiato ? `<span class="tag">${esc(e.modDa)}: ${esc(e.mod)}</span> ` : ''}${e.nuovo ? `<span class="tag">${esc(e.nuovo)}</span> ` : ''}${e.stag ? '<span class="tag">Solo in Definizione</span>' : ''}
       ${e.super ? `<p class="super">${e.super.primo ? `<b>Superserie</b> con ${esc(e.super.con)}: finita la serie passa subito all'altro esercizio.` : `<b>Superserie</b> con ${esc(e.super.con)}: dopo questa serie recupera ${e.recuperoSec} secondi e ricomincia.`}</p>` : ''}
       ${pv ? `<p class="prev">Ultima volta (${fmtD(parse(pv.d))}${pv.e.nome && pv.e.nome !== e.nome ? ', ' + esc(pv.e.nome) : ''}): ${esc(serieTxt(pv.e.s))}</p>` : ''}
       ${righe}
@@ -487,7 +493,7 @@ V.palestra = c => {
     if (!(b && b.w && sid !== 'P')) return es.map((e, i) => (e.gruppo === 'core' && (!es[i - 1] || es[i - 1].gruppo !== 'core') ? `<h3 class="sez">Core</h3><p class="sm mut" style="margin-top:2px">${esc(SCHEDA.core.perche)}</p>` : '') + card(e)).join('');
     const meso = es.filter(e => e.wPres && e.gruppo !== 'core'), comp = es.filter(e => !e.wPres && e.gruppo !== 'core'), core = es.filter(e => e.gruppo === 'core');
     const tab = meso.map(e => `<tr><td>${esc(e.nome)}</td><td class="num">${e.serie} × ${esc(e.ripetizioni)}</td><td>${e.pct ? num(e.pct) + '%' : ''}</td><td>${e.recuperoSec ? e.recuperoSec + ' s' : ''}</td></tr>`).join('');
-    return `<section class="card mscheda"><h3>Scheda ${esc(b.nome.split(' · ')[0])} · settimana ${b.sett}</h3><p class="sm mut">${esc(b.w.titolo)}. Questi sono gli esercizi del protocollo per questa settimana: serie, ripetizioni, % del massimo e recuperi già impostati. I chili per squat, stacco e panca li calcola l'app dalla percentuale.</p><table class="mtab"><thead><tr><th>Esercizio</th><th>Serie × rip.</th><th>%</th><th>Rec.</th></tr></thead><tbody>${tab}</tbody></table></section>
+    return `<section class="card mscheda"><h3>Scheda ${esc(b.nome.split(' · ')[0])} · settimana ${b.sett}</h3><p class="sm mut">${esc(b.w.titolo)}. Questi sono gli esercizi del protocollo per questa settimana: serie, ripetizioni, % del massimo e recuperi già impostati. I chili per squat, stacco e panca li calcola l'app dalla percentuale.</p>${(() => { const ch = es.filter(e => e.cambiato || (e.nuovo && e.wPres)); return ch.length ? `<p class="sm"><b>Diverso dalla Base:</b> ${ch.map(e => e.base && e.cambiato ? `${esc(e.base)} → ${esc(e.nome)}` : `${esc(e.nome)} (in più)`).join(' · ')}</p>` : ''; })()}<table class="mtab"><thead><tr><th>Esercizio</th><th>Serie × rip.</th><th>%</th><th>Rec.</th></tr></thead><tbody>${tab}</tbody></table></section>
       <h3 class="sez">Protocollo del mesociclo</h3>${meso.map(card).join('')}
       ${comp.length ? `<h3 class="sez">Complementari</h3><p class="sm mut" style="margin-top:2px">Esercizi dello split (${esc(SCHEDA.sedute[sid].nome.toLowerCase())}) che completano la seduta. Se sei di corsa, sono i primi da accorciare.</p>${comp.map(card).join('')}` : ''}
       ${core.length ? `<h3 class="sez">Core e defaticamento</h3>${core.map(card).join('')}` : ''}`;

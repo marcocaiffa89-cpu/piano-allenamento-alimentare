@@ -1,6 +1,6 @@
 {
- "versione": "2.1",
- "aggiornato": "2026-12-25",
+ "versione": "2.2",
+ "aggiornato": "2026-12-26",
  "riscaldamento": {
   "durataMin": 12,
   "esercizi": [
@@ -1720,7 +1720,121 @@
    "inizio": "2027-01-04",
    "fine": "2027-02-14",
    "contattiA": 60,
-   "modifiche": {},
+   "modifiche": {
+    "a7": {
+     "testo": "Nordic curl assistito 3 x 5",
+     "foto": null,
+     "oid": "-",
+     "progr": "reps",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "nomeEN": "Assisted Nordic curl"
+    },
+    "a8": {
+     "testo": "Polpacci a una gamba con manubrio 3 x 10 per gamba",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 16,
+     "unita": "manubrio",
+     "nomeEN": "Single-leg calf raise"
+    },
+    "a10": {
+     "testo": "Copenhagen plank 3 x 20 s per lato",
+     "foto": null,
+     "oid": "-",
+     "progr": "tempo",
+     "nomeEN": "Copenhagen plank"
+    },
+    "pb4": {
+     "testo": "Dip zavorrati 3 x 6-8",
+     "foto": null,
+     "oid": "-",
+     "progr": "reps",
+     "kgInizio": 0,
+     "nomeEN": "Weighted dips"
+    },
+    "pb5": {
+     "testo": "Croci con manubri su panca inclinata 3 x 10-12",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 12,
+     "unita": "per manubrio",
+     "nomeEN": "Incline dumbbell fly"
+    },
+    "pb6": {
+     "testo": "Curl con bilanciere EZ 3 x 8-10",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 25,
+     "unita": "bilanciere EZ, peso totale",
+     "incremento": 2.5,
+     "nomeEN": "EZ bar curl"
+    },
+    "pb7": {
+     "testo": "Curl a martello incrociato 3 x 10 per braccio",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 12,
+     "unita": "per manubrio",
+     "nomeEN": "Cross-body hammer curl"
+    },
+    "b9": {
+     "testo": "Hollow hold 3 x 30 s",
+     "foto": null,
+     "oid": "-",
+     "progr": "tempo",
+     "nomeEN": "Hollow hold"
+    },
+    "b5": {
+     "testo": "Lento con manubri seduto 3 x 8",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 18,
+     "unita": "per manubrio",
+     "nomeEN": "Seated dumbbell press"
+    },
+    "sc3": {
+     "testo": "Lat machine presa stretta 3 x 10",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 50,
+     "unita": "macchina",
+     "incremento": 2.5,
+     "nomeEN": "Close-grip lat pulldown"
+    },
+    "sc4": {
+     "testo": "Alzate laterali con manubri 3 x 12",
+     "foto": "side-lateral-raise",
+     "oid": "c4b",
+     "kgInizio": 8,
+     "unita": "per manubrio",
+     "nomeEN": "Dumbbell lateral raise"
+    },
+    "sc5": {
+     "testo": "French press con bilanciere EZ su panca 3 x 8-10",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 25,
+     "unita": "bilanciere EZ, peso totale",
+     "incremento": 2.5,
+     "nomeEN": "EZ bar skull crusher"
+    },
+    "sc6": {
+     "testo": "Dip alla panca 3 x 12",
+     "foto": null,
+     "oid": "-",
+     "progr": "reps",
+     "kgInizio": 0,
+     "unita": "corpo libero",
+     "nomeEN": "Bench dips"
+    },
+    "b8": {
+     "testo": "Suitcase carry con kettlebell 3 x 30 m per lato",
+     "foto": "farmers-walk",
+     "oid": "c7",
+     "nomeEN": "Suitcase carry"
+    }
+   },
    "settimane": [
     {
      "n": 1,
@@ -2121,7 +2235,8 @@
      "contattiA": 30
     }
    ],
-   "obiettivo": "Costruire forza su squat, stacco, panca e trazioni con serie a grappolo (2+2: due ripetizioni, 20 s di pausa, altre due) e percentuali del tuo massimo, più la base aerobica. Come nel Word: S1 e S4 (gambe e stacco) diventano la seduta A, S2 (spinta e trazione) la seduta B e C, S3 (push press e metabolico) la seduta C."
+   "obiettivo": "Costruire forza su squat, stacco, panca e trazioni con serie a grappolo (2+2: due ripetizioni, 20 s di pausa, altre due) e percentuali del tuo massimo, più la base aerobica. Come nel Word: S1 e S4 (gambe e stacco) diventano la seduta A, S2 (spinta e trazione) la seduta B e C, S3 (push press e metabolico) la seduta C.",
+   "cambiBase": true
   },
   {
    "n": 3,
@@ -2798,8 +2913,103 @@
     }
    ],
    "settimanaIniziale": 7,
-   "modifiche": {},
-   "obiettivo": "Forza minima efficace: poche serie pesanti su squat, stacco e panca, senza cedimento. Il resto va in potenza (salti, swing pesante, push press) e capacità di lavoro (farmer walk, finisher). Sled, corda e zaino del Word sono sostituiti da swing, carry e finisher."
+   "modifiche": {
+    "a7": {
+     "testo": "Leg curl sdraiato 2 x 8",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 40,
+     "unita": "macchina",
+     "nomeEN": "Lying leg curl"
+    },
+    "a8": {
+     "testo": "Saltelli sugli avampiedi (pogo) 3 x 15",
+     "foto": null,
+     "oid": "-",
+     "progr": "esplosivo",
+     "tipo": "esplosivo",
+     "kgInizio": null,
+     "unita": "corpo libero",
+     "nomeEN": "Pogo jumps"
+    },
+    "a10": {
+     "testo": "Suitcase carry con kettlebell 3 x 30 m per lato",
+     "foto": "farmers-walk",
+     "oid": "c7",
+     "progr": "distanza",
+     "kgInizio": 24,
+     "unita": "per mano",
+     "nomeEN": "Suitcase carry"
+    },
+    "pb4": {
+     "testo": "Piegamenti con zavorra 3 x 8",
+     "foto": "pushups",
+     "oid": "c3b",
+     "progr": "reps",
+     "kgInizio": 0,
+     "unita": "corpo libero (poi zavorra)",
+     "nomeEN": "Weighted push-up"
+    },
+    "pb5": {
+     "testo": "Croci ai cavi dall'alto verso il basso 2 x 15",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 8,
+     "unita": "per cavo",
+     "nomeEN": "High-to-low cable fly"
+    },
+    "pb6": {
+     "testo": "Curl al cavo basso dietro il corpo (Bayesian) 2 x 12 per braccio",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 8,
+     "unita": "cavo",
+     "nomeEN": "Bayesian cable curl"
+    },
+    "pb7": "2 x 12",
+    "b11": {
+     "testo": "Ab wheel 4 x 8",
+     "foto": "barbell-ab-rollout---on-knees",
+     "oid": "b11",
+     "nomeEN": "Ab wheel rollout"
+    },
+    "b9": {
+     "testo": "Pallof press + plank laterale 3 x 10 per lato + 30 s",
+     "foto": "pallof-press",
+     "oid": "a9",
+     "progr": "tempo",
+     "nomeEN": "Pallof press + side plank"
+    },
+    "b5": {
+     "testo": "Landmine press a un braccio in ginocchio 3 x 8 per braccio",
+     "foto": null,
+     "oid": "d4",
+     "kgInizio": 15,
+     "unita": "dischi sul bilanciere",
+     "nomeEN": "Half-kneeling landmine press"
+    },
+    "sc3": {
+     "testo": "Rematore al cavo basso da seduto 3 x 10",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 45,
+     "unita": "cavo",
+     "incremento": 2.5,
+     "nomeEN": "Seated cable row"
+    },
+    "sc4": "2 x 15 per braccio",
+    "sc5": {
+     "testo": "Estensioni sopra la testa con manubrio 2 x 12",
+     "foto": null,
+     "oid": "-",
+     "kgInizio": 16,
+     "unita": "manubrio",
+     "nomeEN": "Dumbbell overhead triceps extension"
+    },
+    "sc6": "2 x 15"
+   },
+   "obiettivo": "Forza minima efficace: poche serie pesanti su squat, stacco e panca, senza cedimento. Il resto va in potenza (salti, swing pesante, push press) e capacità di lavoro (farmer walk, finisher). Sled, corda e zaino del Word sono sostituiti da swing, carry e finisher.",
+   "cambiBase": true
   },
   {
    "n": 4,
